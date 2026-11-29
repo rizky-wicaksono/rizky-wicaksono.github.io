@@ -48,6 +48,9 @@ header.site.is-scrolled .wrap { width:min(980px, 100% - 32px); padding:10px 12px
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { header.site.is-scrolled .wrap { background:#0e0e0e; } }
 .brand { font-weight:800; font-size:20px; text-decoration:none; letter-spacing:-0.01em; display:inline-flex; align-items:center; gap:10px; }
 .brand i { width:14px; height:14px; border-radius:50%; background:var(--accent-d); display:inline-block; }
+/* Reading progress: once scrolled, the logo dot in the header becomes a ring that fills as you read (--read set by assets/site.js) */
+header.site .brand i { width:20px; height:20px; margin:-3px; background:radial-gradient(circle, var(--accent-d) 0 7px, transparent 7.5px); transition:background .3s; }
+header.site.is-scrolled .brand i { background:radial-gradient(circle, var(--accent-d) 0 4px, #0e0e0e 4.6px 6.4px, transparent 7px), conic-gradient(var(--accent-d) 0 calc(var(--read, 0) * 1%), #3a3a3a 0); }
 nav ul { display:flex; flex-wrap:wrap; gap:8px 30px; list-style:none; margin:0; padding:0; }
 nav a { text-decoration:none; font-size:16px; font-weight:600; color:#d8d8d3; }
 nav a:hover, nav a[aria-current] { color:#fff; text-decoration:underline; text-decoration-color:var(--accent-d); text-decoration-thickness:2px; }
@@ -73,7 +76,18 @@ p { margin:0 0 16px; }
 /* soft dot texture and a blue glow behind the illustration, so the hero isn't a flat black block */
 .hero { background:radial-gradient(520px 420px at 80% 48%, rgba(108,196,255,.18), transparent 70%), radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) 0 0 / 22px 22px; }
 #marcomm { background:radial-gradient(640px 400px at 0% 100%, rgba(108,196,255,.14), transparent 70%), var(--dark); }
-#services { background:linear-gradient(180deg, var(--soft), #eaf3fb); }
+/* About: soft blue light behind the intro, and bold phrases get a blue highlighter stroke */
+#about { background:radial-gradient(560px 420px at 8% 20%, rgba(108,196,255,.22), transparent 70%), radial-gradient(520px 380px at 96% 90%, rgba(20,48,122,.08), transparent 70%), var(--paper); }
+#about .about strong { background:linear-gradient(transparent 58%, rgba(108,196,255,.45) 0); padding:0 2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+/* From "What I do" down, sections fade into each other instead of meeting at hard edges */
+#services { background:linear-gradient(var(--paper), var(--soft) 220px, #eaf3fb); }
+#work { background:linear-gradient(#eaf3fb, var(--paper) 240px); }
+#experience { background:linear-gradient(var(--paper), var(--soft) 220px); }
+#writing { background:linear-gradient(var(--soft), var(--paper) 220px); }
+#contact.talk.blue { padding-top:200px; background:linear-gradient(var(--paper), var(--accent) 200px); }
+#contact.talk.dark { padding-top:200px; background:linear-gradient(var(--paper), var(--dark) 200px); }
+main:has(#contact.talk.blue) + footer.site { border-top:0; padding-top:120px; background:linear-gradient(var(--accent), var(--dark) 160px); }
+main:has(#contact.talk.dark) + footer.site { border-top:0; }
 
 /* client logo strip under the hero (content/clients.yml); scrolls slowly, pauses on hover or with the button */
 .clients { background:var(--soft); border-bottom:1px solid var(--line); padding-block:22px; }
@@ -293,6 +307,12 @@ button.btn { font:inherit; font-weight:800; font-size:16px; line-height:inherit;
   header.site.is-scrolled { padding-top:8px; }
   header.site.is-scrolled .wrap { width:calc(100% - 16px); border-radius:20px; padding:10px 14px; gap:6px; }
   html { scroll-padding-top:112px; }
+  #services { background:linear-gradient(var(--paper), var(--soft) 140px, #eaf3fb); }
+  #experience { background:linear-gradient(var(--paper), var(--soft) 140px); }
+  #work { background:linear-gradient(#eaf3fb, var(--paper) 160px); }
+  #writing { background:linear-gradient(var(--soft), var(--paper) 140px); }
+  #contact.talk.blue { padding-top:150px; background:linear-gradient(var(--paper), var(--accent) 150px); }
+  #contact.talk.dark { padding-top:150px; background:linear-gradient(var(--paper), var(--dark) 150px); }
   .stats { gap:28px; }
   footer.site .cols3 { grid-template-columns:1fr; }
 }
