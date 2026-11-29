@@ -61,6 +61,8 @@ h3 { font-size:20px; line-height:1.3; margin:0 0 10px; font-weight:800; letter-s
 p { margin:0 0 16px; }
 .lead { font-size:clamp(18px, 2vw, 22px); color:var(--dark-muted); max-width:34em; }
 .label { font-size:14px; font-weight:700; color:var(--muted); margin:0 0 14px; }
+/* home hero: the name sits inside the H1 but keeps the look of the small label line above the heading */
+h1 > .label { display:block; line-height:1.65; letter-spacing:normal; }
 
 .btn { display:inline-block; padding:14px 26px; border-radius:999px; background:var(--accent-d); color:var(--btn-ink); text-decoration:none; font-weight:800; font-size:16px; border:2px solid var(--accent-d); transition:transform .15s, background .15s; }
 .btn:hover { transform:translateY(-2px); background:var(--accent-hover); border-color:var(--accent-hover); }
@@ -457,6 +459,10 @@ def tools_file(lang):
     return "/tools/index.html" if lang == "en" else "/id/tools/index.html"
 
 
+def about_file(lang):
+    return "/about/index.html" if lang == "en" else "/id/about/index.html"
+
+
 def article_file(a, lang):
     base = "/guides" if lang == "en" else "/id/guides"
     return f"{base}/{a['slug'][lang]}/index.html"
@@ -580,7 +586,8 @@ def foot(path, lang="en"):
       <li><a href="{rel(path, home + '#work')}">{C['work']}</a></li>
       <li><a href="{rel(path, tools_file(lang))}">{C['tools']}</a></li>
       <li><a href="{rel(path, guides_file(lang))}">{C['guides']}</a></li>
-      <li><a href="{rel(path, home + '#contact')}">{C['contact']}</a></li></ul></div>
+      <li><a href="{rel(path, home + '#contact')}">{C['contact']}</a></li>
+      <li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
     <div><h4>{C['elsewhere']}</h4><ul>
       <li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li>
       <li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li></ul></div>
@@ -592,6 +599,11 @@ def foot(path, lang="en"):
 """
 
 
+JOBSTREET = "https://id.jobstreet.com/id/profiles/muhammadrizky-wicaksono-xftgbpzbbf"
+PROFILES = [  # profile links on /about/, in display order
+    ("LinkedIn", LINKEDIN), ("GitHub", "https://github.com/rizky-wicaksono"), ("Medium", "https://rizky-wicaksono.medium.com/"),
+    ("Instagram", "https://www.instagram.com/rizkyow_"), ("Jobstreet", JOBSTREET), ("Notion", NOTION)]
+
 PERSON = {
     "@context": "https://schema.org",
     "@graph": [
@@ -599,6 +611,7 @@ PERSON = {
         {"@type": "ProfilePage", "@id": BASE + "/#profilepage", "url": BASE + "/", "inLanguage": "en", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": "2026-11-25"},
         {"@type": "ProfilePage", "@id": BASE + "/id/#profilepage", "url": BASE + "/id/", "inLanguage": "id", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": "2026-11-25"},
         {"@type": "Person", "@id": BASE + "/#person", "name": "Rizky Wicaksono", "givenName": "Rizky", "familyName": "Wicaksono",
+         "alternateName": ["Muhammad Rizky Wicaksono", "Rizky Wicaksono PR Consultant"],
          "jobTitle": "Public Relations Consultant",
          "image": BASE + "/assets/img/rizky-wicaksono.jpg",
          "worksFor": {"@type": "Organization", "name": "Image Dynamics PR"},
@@ -606,7 +619,7 @@ PERSON = {
          "url": BASE + "/", "address": {"@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID"},
          "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitas Sriwijaya"},
          "knowsAbout": ["Public Relations", "Media Relations", "Marketing Communications", "Corporate Communications", "Integrated Campaigns", "Integrated Marketing Communications", "Brand Storytelling", "Entertainment PR", "AI-assisted public relations"],
-         "sameAs": [LINKEDIN, NOTION, "https://www.instagram.com/rizkyow_", "https://github.com/rizky-wicaksono", "https://rizky-wicaksono.medium.com/"]},
+         "sameAs": [LINKEDIN, NOTION, "https://www.instagram.com/rizkyow_", "https://github.com/rizky-wicaksono", "https://rizky-wicaksono.medium.com/", JOBSTREET]},
     ],
 }
 
@@ -730,8 +743,7 @@ def home(lang="en"):
 </div></section>"""
     hero = f"""<section class="hero"><div class="wrap">
   <div>
-    <p class="label">Rizky Wicaksono</p>
-    <h1>{T['h1']}</h1>
+    <h1><span class="label">Rizky Wicaksono<span class="sr">, </span></span>{T['h1']}</h1>
     <p class="lead">{T['lead']}</p>
     <div class="actions">
       <a class="btn" href="#contact">{T['btn_cta']}</a>
@@ -1069,6 +1081,43 @@ def article(a, lang="en"):
     return head(f"{a['short'][lang]} | Rizky Wicaksono", X["desc"], cur, ld(ldobj), None, lang, alt) + top + body + foot(cur, lang)
 
 
+def about(lang="en"):
+    """Entity page: who Rizky Wicaksono is, in a few sentences, plus the profiles elsewhere that belong to the same person.
+    Linked only from the footer. Reuses facts from the home page; the Person node is the same #person as on the home page."""
+    C = CHROME[lang]
+    cur = dir_of(about_file(lang))
+    summary = "\n".join(f"<p>{p}</p>" for p in C["about_p"])
+    links = "\n".join(f'<li><a href="{url}" rel="me noopener">{name}</a></li>' for name, url in PROFILES)
+    top = f"""<section class="case-hero"><div class="wrap" style="grid-template-columns:1fr">
+  <div>
+    <a class="crumb" href="{rel(cur, home_file(lang))}">{C['home']}</a>
+    <h1>Rizky Wicaksono</h1>
+    <p class="lead">{C['about_lead']}</p>
+  </div>
+</div></section>
+</div>
+"""
+    body = f"""<section class="block"><div class="wrap"><div class="prose">
+{summary}
+<h2>{C['profiles_h']}</h2>
+<ul>
+{links}
+</ul>
+</div></div></section>
+</main>
+"""
+    page = public(about_file(lang))
+    ldobj = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "@id": page + "#profilepage", "url": page, "name": C["about_title"], "inLanguage": lang,
+         "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": "2026-11-29"},
+        next(n for n in PERSON["@graph"] if n["@type"] == "Person"),
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Rizky Wicaksono", "item": public(home_file(lang))},
+            {"@type": "ListItem", "position": 2, "name": C["profile"], "item": page}]}]}
+    alt = {"en": about_file("en"), "id": about_file("id")}
+    return head(C["about_title"], C["about_desc"], cur, ld(ldobj), None, lang, alt) + top + body + foot(cur, lang)
+
+
 def redirect_page(target_file):
     url = public(target_file)
     return f"""<!doctype html>
@@ -1103,6 +1152,7 @@ for i, c in enumerate(CASES):
 for lang in LANGS:
     write(guides_file(lang).lstrip("/"), guides_index(lang))
     write(tools_file(lang).lstrip("/"), tools_index(lang))
+    write(about_file(lang).lstrip("/"), about(lang))
     for a in arts(lang):
         write(article_file(a, lang).lstrip("/"), article(a, lang))
 # the first version of the guides lived under /writing/: keep those addresses working
@@ -1110,7 +1160,7 @@ write("writing/index.html", redirect_page(guides_file("en")))
 for a in arts("en", tool=False):
     write(f"writing/{a['slug']['en']}/index.html", redirect_page(article_file(a, "en")))
 
-pairs = [(home_file("en"), home_file("id")), (tools_file("en"), tools_file("id")), (guides_file("en"), guides_file("id"))] + [(article_file(a, "en"), article_file(a, "id")) for a in ARTICLES if all(l in a for l in LANGS)]
+pairs = [(home_file("en"), home_file("id")), (tools_file("en"), tools_file("id")), (guides_file("en"), guides_file("id")), (about_file("en"), about_file("id"))] + [(article_file(a, "en"), article_file(a, "id")) for a in ARTICLES if all(l in a for l in LANGS)]
 single = [f"/work/{c['slug']}/index.html" for c in CASES] + [article_file(a, l) for a in ARTICLES if not all(x in a for x in LANGS) for l in LANGS if l in a]
 # tools that live in this repo (a folder copied by STATIC, e.g. /meeting-minutes/) get their own sitemap entry
 single += [t["url"] + "index.html" for t in TOOLS if t["url"].startswith("/") and os.path.isdir(os.path.join(SRC_ROOT, t["url"].strip("/")))]

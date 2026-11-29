@@ -30,6 +30,17 @@ CHROME = {
         "tools_why": "Why I build these",
         "tool_guides_h": "Tool how-tos", "tool_guides_lead": "Step-by-step guides for the tools on the Tools page: what size to aim for, which settings to pick, and why.",
         "tool_guides_label": "Guides", "en_only": "", "related": "Related guides", "try_tool": "Try it free",
+        # /about/: entity page, linked from the footer only
+        "profile": "Profile",
+        "about_title": "About Rizky Wicaksono | Public Relations Consultant in Jakarta",
+        "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) is a Public Relations Consultant in Jakarta: media relations, integrated marketing communications and brand storytelling. Profiles on LinkedIn, GitHub, Medium and more.",
+        "about_lead": "Public Relations Consultant in Jakarta.",
+        "about_p": [
+            "Rizky Wicaksono is a Public Relations Consultant in Jakarta with 5+ years in public relations, working on media relations, integrated marketing communications and brand storytelling.",
+            "Rizky currently works at Image Dynamics PR, handling Netflix Indonesia, Suzuki Indonesia and Shell Indonesia, and holds a Bachelor of Arts in Communication from Universitas Sriwijaya.",
+            "Full name: Muhammad Rizky Wicaksono.",
+        ],
+        "profiles_h": "Profiles",
     },
     "id": {
         "skip": "Lompat ke konten", "tag": "Konsultan public relations di Jakarta.",
@@ -53,6 +64,17 @@ CHROME = {
         "tools_why": "Kenapa saya membuat ini",
         "tool_guides_h": "Panduan alat", "tool_guides_lead": "Panduan langkah demi langkah untuk alat di halaman Tools: ukuran yang perlu dikejar, pengaturan yang dipilih, dan alasannya.",
         "tool_guides_label": "Panduan", "en_only": " (English)", "related": "Panduan terkait", "try_tool": "Coba gratis",
+        # /id/about/: halaman entitas, hanya ditautkan dari footer
+        "profile": "Profil",
+        "about_title": "Tentang Rizky Wicaksono | Konsultan Public Relations di Jakarta",
+        "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) adalah Konsultan Public Relations di Jakarta: media relations, komunikasi pemasaran terpadu, dan brand storytelling. Profil di LinkedIn, GitHub, Medium, dan lainnya.",
+        "about_lead": "Konsultan Public Relations di Jakarta.",
+        "about_p": [
+            "Rizky Wicaksono adalah Konsultan Public Relations di Jakarta dengan pengalaman 5+ tahun di bidang public relations, menangani media relations, komunikasi pemasaran terpadu, dan brand storytelling.",
+            "Saat ini Rizky bekerja di Image Dynamics PR, menangani Netflix Indonesia, Suzuki Indonesia, dan Shell Indonesia, dan meraih gelar Bachelor of Arts di bidang Komunikasi dari Universitas Sriwijaya.",
+            "Nama lengkap: Muhammad Rizky Wicaksono.",
+        ],
+        "profiles_h": "Profil",
     },
 }
 
