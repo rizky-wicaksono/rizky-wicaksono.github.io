@@ -84,10 +84,10 @@ p { margin:0 0 16px; }
 #work { background:linear-gradient(#eaf3fb, var(--paper) 240px); }
 #experience { background:linear-gradient(var(--paper), var(--soft) 220px); }
 #writing { background:linear-gradient(var(--soft), var(--paper) 220px); }
-#contact.talk.blue { padding-top:200px; background:linear-gradient(var(--paper), var(--accent) 200px); }
-#contact.talk.dark { padding-top:200px; background:linear-gradient(var(--paper), var(--dark) 200px); }
-main:has(#contact.talk.blue) + footer.site { border-top:0; padding-top:120px; background:linear-gradient(var(--accent), var(--dark) 160px); }
-main:has(#contact.talk.dark) + footer.site { border-top:0; }
+/* Contact rises as a sheet with rounded top corners (no fade: white into navy turns grey); the black footer meets it at a straight edge */
+#contact.talk { border-radius:48px 48px 0 0; }
+#contact.talk.blue { background:radial-gradient(700px 380px at 90% 0%, rgba(108,196,255,.30), transparent 70%), var(--accent); box-shadow:0 -20px 50px rgba(20,48,122,.12); }
+main:has(#contact.talk) + footer.site { border-top:0; }
 
 /* client logo strip under the hero (content/clients.yml); scrolls slowly, pauses on hover or with the button */
 .clients { background:var(--soft); border-bottom:1px solid var(--line); padding-block:22px; }
@@ -311,8 +311,7 @@ button.btn { font:inherit; font-weight:800; font-size:16px; line-height:inherit;
   #experience { background:linear-gradient(var(--paper), var(--soft) 140px); }
   #work { background:linear-gradient(#eaf3fb, var(--paper) 160px); }
   #writing { background:linear-gradient(var(--soft), var(--paper) 140px); }
-  #contact.talk.blue { padding-top:150px; background:linear-gradient(var(--paper), var(--accent) 150px); }
-  #contact.talk.dark { padding-top:150px; background:linear-gradient(var(--paper), var(--dark) 150px); }
+  #contact.talk { border-radius:28px 28px 0 0; }
   .stats { gap:28px; }
   footer.site .cols3 { grid-template-columns:1fr; }
 }
