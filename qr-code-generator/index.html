@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<title>Free QR Code Generator: PNG and SVG, no watermark, nothing uploaded</title>
+<meta name="description" content="Make a QR code for a link or text, pick colours, error correction and a logo, and download PNG or SVG for print. Free, no watermark, and it runs in your browser.">
+<meta name="author" content="Rizky Wicaksono">
+<link rel="canonical" href="https://rizky-wicaksono.github.io/qr-code-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rizky Wicaksono">
+<meta property="og:title" content="QR Code Generator">
+<meta property="og:description" content="Make a QR code for a press kit, event or business card. PNG and SVG, optional logo, no watermark, nothing uploaded.">
+<meta property="og:url" content="https://rizky-wicaksono.github.io/qr-code-generator/">
+<meta property="og:image" content="https://rizky-wicaksono.github.io/share-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#0a0a0a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Generator", "url": "https://rizky-wicaksono.github.io/qr-code-generator/",
+ "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "id"],
+ "description": "Make a QR code for a link or text, with colours, error correction and an optional logo, and download it as PNG or SVG. Runs in the browser; nothing is uploaded.",
+ "author": {"@type": "Person", "name": "Rizky Wicaksono", "url": "https://rizky-wicaksono.github.io/"}}
+</script>
+<style>
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero-top .crumb { margin: 0; }
+.langs { display: inline-flex; border: 1px solid #3a3a3a; border-radius: 999px; padding: 3px; }
+.langs button { font: inherit; font-size: 13px; font-weight: 800; color: #d8d8d3; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); }
+body { accent-color: var(--accent); }
+main.wrap { display: grid; gap: 22px; margin-top: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "content preview" "look preview" "logo preview" "priv preview" "guide guide"; align-items: start; }
+#p-content { grid-area: content; } #p-look { grid-area: look; } #p-logo { grid-area: logo; } #p-preview { grid-area: preview; position: sticky; top: 16px; } #p-priv { grid-area: priv; } .guide { grid-area: guide; }
+.panel { background: var(--surface); border: 1px solid var(--line); }
+.panel > h2 { margin: 0 0 14px; text-transform: uppercase; }
+.panel > h2 .n { color: var(--accent); margin-right: 6px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 14px; padding: 0; margin-bottom: 6px; }
+.stack { display: grid; gap: 16px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span { display: block; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; transition: background-color .12s, border-color .12s; }
+.opt span:hover { border-color: var(--accent); }
+.opt input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.opt input:disabled + span { opacity: .4; cursor: not-allowed; }
+.opt small { font-weight: 500; opacity: .8; margin-left: 3px; }
+label.field { display: grid; gap: 5px; font-weight: 700; font-size: 14px; }
+label.field small, .sub { font-weight: 500; color: var(--muted); font-size: 13px; }
+input[type=text], input[type=url], select, textarea { font: inherit; font-size: 15px; color: var(--fg); background: var(--paper, #fff); border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 11px; width: 100%; min-width: 0; }
+:root[data-theme="dark"] :is(input, select, textarea) { background: var(--sunk); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(input, select, textarea) { background: var(--sunk); } }
+textarea { resize: vertical; line-height: 1.5; min-height: 92px; }
+#data { font-size: 16px; }
+.final { margin: 8px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.final code { color: var(--fg); background: var(--sunk); border-radius: 4px; padding: 1px 5px; }
+details.utm { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+details.utm summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+details.utm[open] summary { margin-bottom: 10px; }
+.utm-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.colors { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.color { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; font-weight: 700; font-size: 14px; }
+.color input[type=color] { width: 44px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); cursor: pointer; flex: none; }
+.color code { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ratio { font-size: 14px; margin: 10px 0 0; color: var(--muted); }
+.ratio b { color: var(--fg); }
+.range { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-weight: 700; font-size: 14px; }
+.range input { grid-column: 1 / -1; width: 100%; }
+.range output { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+.check input { width: 18px; height: 18px; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.filebtn:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.logo-thumb { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.stage { display: grid; place-items: center; background: var(--sunk); border-radius: var(--radius); padding: 18px; }
+.stage svg { width: 100%; max-width: 320px; height: auto; display: block; box-shadow: 0 1px 0 var(--line); }
+.stage .ph { color: var(--muted); font-size: 14px; text-align: center; padding: 60px 10px; }
+.meta { font-size: 13px; color: var(--muted); margin: 10px 0 0; text-align: center; font-variant-numeric: tabular-nums; }
+.hints { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.hints:empty { display: none; }
+.hint { margin: 0; padding: 8px 12px; background: var(--warn-soft); color: var(--warn); font-size: 14px; }
+.hint.bad { background: var(--danger-soft); color: var(--danger); }
+.hint.ok { font-weight: 600; }
+.dl { display: grid; gap: 10px; margin-top: 16px; }
+.dl .row { flex-wrap: nowrap; }
+.dl select { width: auto; flex: none; }
+.dl .btn { flex: 1; }
+.printsize { font-size: 13px; color: var(--muted); margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.printsize b { color: var(--fg); }
+.privacy p { margin: 0 0 10px; max-width: 70ch; font-size: 15px; }
+.guide { font-size: 15px; margin: 0; }
+.guide a { font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) {
+  main.wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "content" "preview" "look" "logo" "priv" "guide"; }
+  #p-preview { position: static; }
+}
+@media (max-width: 600px) {
+  main.wrap { gap: 16px; margin-top: 20px; }
+  .utm-grid, .colors { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to the tool</a>
+<header class="sitebar"><div class="wrap">
+  <a class="brand" href="https://rizky-wicaksono.github.io/" data-href="home"><i aria-hidden="true"></i>Rizky Wicaksono</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="navTools">Tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#work" data-href="work" data-i="navWork">Work</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/guides/" data-href="guides" data-i="navGuides">PR Guides</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#contact" data-href="contact" data-i="navContact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="hero-top">
+    <a class="crumb" href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="crumb">← All tools</a>
+    <div class="langs" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-ui-lang="id" aria-pressed="false" lang="id">ID</button>
+      <button type="button" data-ui-lang="en" aria-pressed="true" lang="en">EN</button>
+    </div>
+  </div>
+  <h1 data-i="h1">QR Code Generator</h1>
+  <p class="lead" data-i="lead">Make a QR code for a press kit, an event banner or a business card. Pick colours, error correction and a logo, then download PNG or SVG for print.</p>
+  <ul class="trust">
+    <li data-i="trust1">Free, no sign-up</li><li data-i="trust2">No watermark, no expiry</li><li data-i="trust3">Nothing is uploaded</li>
+  </ul>
+</div></div>
+<noscript><p class="wrap" style="margin-top:20px">This tool needs JavaScript. / Alat ini butuh JavaScript.</p></noscript>
+
+<main id="main" class="wrap">
+  <section class="panel" id="p-content" aria-labelledby="h-content">
+    <h2 id="h-content"><span class="n">1</span><span data-i="sContent">What the code opens</span></h2>
+    <div class="stack">
+      <fieldset>
+        <legend class="sr-only" data-i="kindLegend">Type</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="kind" value="url" checked><span data-i="kindUrl">Link</span></label>
+          <label class="opt"><input type="radio" name="kind" value="text"><span data-i="kindText">Plain text</span></label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="field" for="data"><span id="dataLabel" data-i="dataUrl">Link (URL)</span></label>
+        <textarea id="data" rows="3" spellcheck="false" autocomplete="off" data-i-ph="dataUrlPh" placeholder="https://example.com/press-kit"></textarea>
+        <p class="final" id="final" aria-live="polite"></p>
+      </div>
+      <details class="utm" id="utmBox">
+        <summary data-i="utmSum">Track scans with campaign tags (optional)</summary>
+        <p class="sub" style="margin:0 0 10px" data-i="utmHelp">Adds UTM tags so scans show up as their own line in Google Analytics or Plausible. Use a different source for each printed item. Longer links make denser codes.</p>
+        <div class="utm-grid">
+          <label class="field"><span>utm_source</span><input type="text" id="utm-source" spellcheck="false" data-i-ph="utmSourcePh" placeholder="e.g. press-kit"></label>
+          <label class="field"><span>utm_medium</span><input type="text" id="utm-medium" spellcheck="false" placeholder="qr"></label>
+          <label class="field"><span>utm_campaign</span><input type="text" id="utm-campaign" spellcheck="false" data-i-ph="utmCampaignPh" placeholder="e.g. launch-2026"></label>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" id="p-preview" aria-labelledby="h-preview">
+    <h2 id="h-preview"><span class="n">2</span><span data-i="sPreview">Preview and download</span></h2>
+    <div class="stage" id="stage" role="img" aria-label="QR code preview"><p class="ph" data-i="empty">Type a link or some text to make a code.</p></div>
+    <p class="meta" id="meta"></p>
+    <ul class="hints" id="hints" aria-live="polite"></ul>
+    <div class="dl">
+      <div class="row">
+        <label class="sr-only" for="pngSize" data-i="pngSize">PNG size</label>
+        <select id="pngSize">
+          <option value="512">512 px</option>
+          <option value="1024" selected>1024 px</option>
+          <option value="2048">2048 px</option>
+          <option value="4096">4096 px</option>
+        </select>
+        <button type="button" class="btn" id="dlPng" data-i="dlPng" disabled>Download PNG</button>
+      </div>
+      <button type="button" class="btn ghost" id="dlSvg" data-i="dlSvg" disabled>Download SVG (for print)</button>
+    </div>
+    <p class="status" id="status" role="status" style="margin:10px 0 0;font-size:14px;color:var(--ok);min-height:1.4em"></p>
+    <p class="printsize" id="printsize"></p>
+  </section>
+
+  <section class="panel" id="p-look" aria-labelledby="h-look">
+    <h2 id="h-look"><span class="n">3</span><span data-i="sLook">Look</span></h2>
+    <div class="stack">
+      <div>
+        <div class="colors">
+          <label class="color"><input type="color" id="fg" value="#0a0a0a"><span><span data-i="fg">Code colour</span><code id="fgHex">#0A0A0A</code></span></label>
+          <label class="color"><input type="color" id="bg" value="#ffffff"><span><span data-i="bg">Background</span><code id="bgHex">#FFFFFF</code></span></label>
+        </div>
+        <p class="ratio" id="ratio"></p>
+        <div class="row" style="margin-top:8px">
+          <button type="button" class="btn small ghost" id="swap" data-i="swap">Swap colours</button>
+          <button type="button" class="btn small ghost" id="resetColors" data-i="resetColors">Black on white</button>
+        </div>
+      </div>
+      <fieldset>
+        <legend data-i="eccLegend">Error correction</legend>
+        <div class="opts" id="ecc">
+          <label class="opt"><input type="radio" name="ecc" value="L"><span>L <small>7%</small></span></label>
+          <label class="opt"><input type="radio" name="ecc" value="M" checked><span>M <small>15%</small></span></label>
+          <label class="opt"><input type="radio" name="ecc" value="Q"><span>Q <small>25%</small></span></label>
+          <label class="opt"><input type="radio" name="ecc" value="H"><span>H <small>30%</small></span></label>
+        </div>
+        <p class="sub" style="margin:6px 0 0" data-i="eccHelp">How much of the code can be dirty, torn or covered and still scan. Higher means a denser code. M suits most print; use H for a logo or for banners outdoors.</p>
+      </fieldset>
+      <label class="range"><span id="marginLabel" data-i="margin">Quiet zone (white border)</span><output id="marginOut" for="margin">4</output>
+        <input type="range" id="margin" aria-labelledby="marginLabel" min="0" max="8" step="1" value="4"></label>
+    </div>
+  </section>
+
+  <section class="panel" id="p-logo" aria-labelledby="h-logo">
+    <h2 id="h-logo"><span class="n">4</span><span data-i="sLogo">Logo in the middle (optional)</span></h2>
+    <div class="stack">
+      <div class="row">
+        <span class="btn small ghost filebtn"><span data-i="logoPick">Choose logo image</span><input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-label="Choose logo image"></span>
+        <img class="logo-thumb" id="logoThumb" alt="" hidden>
+        <button type="button" class="btn small ghost" id="logoRemove" data-i="logoRemove" hidden>Remove logo</button>
+      </div>
+      <p class="sub" style="margin:0" data-i="logoHelp">A logo covers part of the code, so error correction switches to H while a logo is on. Keep it small. The image stays on this device.</p>
+      <label class="range"><span id="logoSizeLabel" data-i="logoSize">Logo size</span><output id="logoSizeOut" for="logoSize">18%</output>
+        <input type="range" id="logoSize" aria-labelledby="logoSizeLabel" min="10" max="24" step="1" value="18" disabled></label>
+      <label class="check"><input type="checkbox" id="logoPlate" checked disabled><span data-i="logoPlate">Put a background-colour box behind the logo</span></label>
+    </div>
+  </section>
+
+  <section class="panel privacy" id="p-priv" aria-labelledby="h-priv">
+    <h2 id="h-priv" data-i="sPrivacy">Privacy and limits</h2>
+    <p data-i="priv1">Everything happens in this browser tab. Your link, text and logo are not uploaded, and this page makes no network requests while you work. Nothing is saved.</p>
+    <p data-i="priv2">This is a static QR code: the link is written into the pattern itself. It never expires and needs no account, but you cannot change where it points after printing. Point it at a page you control.</p>
+    <p data-i="priv3">This page cannot scan its own code. Before you print, scan the downloaded file with two different phones, at the size you will print it.</p>
+  </section>
+
+  <p class="guide"><span data-i="guideLead">Printing a code for a press kit or an event? Read why a QR code is a promise, and how to keep it:</span> <a id="guideLink" href="https://rizky-wicaksono.github.io/guides/how-to-make-a-qr-code-for-press-kits-and-events/" data-i="guideLink">read the guide</a></p>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <p data-i="foot">QR Code Generator is made by Rizky Wicaksono, public relations engineer. Free to use, no watermark. Your link never leaves this browser.</p>
+  <ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="footTools">All tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/" data-href="home" data-i="footHome">Portfolio</a></li>
+    <li><a href="https://github.com/rizky-wicaksono/rizky-wicaksono.github.io/tree/main/qr-code-generator" data-i="footSrc">Source on GitHub</a></li>
+  </ul>
+</div></footer>
+
+<script src="qrcodegen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

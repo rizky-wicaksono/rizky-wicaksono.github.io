@@ -49,3 +49,26 @@ tools:
     - Gratis
     - Jalan di browser
     - Tanpa AI
+- name: QR Code Generator
+  url: /qr-code-generator/
+  slug: qr-code-generator
+  icons:
+  - qr
+  - print
+  guides:
+  - label: QR code
+    guide: how-to-make-a-qr-code-for-press-kits-and-events
+  english:
+    kinds: PNG · SVG · Logo
+    desc: Make a QR code for a press kit, event banner or business card, with your colours and logo, and download PNG or SVG for print. No watermark, no expiry, nothing uploaded.
+    tags:
+    - Free
+    - Runs in your browser
+    - No watermark
+  indonesian:
+    kinds: PNG · SVG · Logo
+    desc: Buat QR code untuk press kit, spanduk acara, atau kartu nama, dengan warna dan logo Anda, lalu unduh PNG atau SVG untuk dicetak. Tanpa watermark, tidak kedaluwarsa, tidak ada yang diunggah.
+    tags:
+    - Gratis
+    - Jalan di browser
+    - Tanpa watermark

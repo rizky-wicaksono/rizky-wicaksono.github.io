@@ -939,6 +939,8 @@ TOOL_ICONS = {  # 24px line icons, drawn in currentColor
     "audio": '<path d="M6.5 9v6M10 5v14M13.5 8v8M17 10.5v3"/>',
     "notes": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     "check": '<path d="M4 12.5 9 17.5 20 6.5"/>',
+    "qr": '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M14.5 20.5h.01M17.5 20.5h3v-3"/>',
+    "print": '<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 14h10v6.5H7z"/>',
 }
 
 
