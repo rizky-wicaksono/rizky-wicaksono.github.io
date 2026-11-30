@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<title>Remove metadata from PDF and Word files: free, nothing uploaded</title>
+<meta name="description" content="See and remove hidden author names, comments, tracked changes, dates and earlier versions from PDF and Word (.docx) files before you send them. Free, and your files never leave your browser.">
+<meta name="author" content="Rizky Wicaksono">
+<link rel="canonical" href="https://rizky-wicaksono.github.io/metadata-cleaner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rizky Wicaksono">
+<meta property="og:title" content="Metadata Cleaner for PDF and Word">
+<meta property="og:description" content="Check a press release or press kit for hidden names, comments and tracked changes, and remove them before it goes out. Nothing is uploaded.">
+<meta property="og:url" content="https://rizky-wicaksono.github.io/metadata-cleaner/">
+<meta property="og:image" content="https://rizky-wicaksono.github.io/share-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#0a0a0a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Metadata Cleaner", "url": "https://rizky-wicaksono.github.io/metadata-cleaner/",
+ "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "id"],
+ "description": "Shows and removes hidden metadata from PDF and Word (.docx) files: author and company names, dates, comments, tracked changes, template paths, photo location data and earlier saved versions. Runs in the browser; nothing is uploaded.",
+ "author": {"@type": "Person", "name": "Rizky Wicaksono", "url": "https://rizky-wicaksono.github.io/"}}
+</script>
+<style>
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero-top .crumb { margin: 0; }
+.langs { display: inline-flex; border: 1px solid #3a3a3a; border-radius: 999px; padding: 3px; }
+.langs button { font: inherit; font-size: 13px; font-weight: 800; color: #d8d8d3; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); }
+body { accent-color: var(--accent); }
+main.wrap { display: grid; gap: 22px; margin-top: 28px; }
+.panel { background: var(--surface); border: 1px solid var(--line); }
+.panel > h2 { margin: 0 0 14px; text-transform: uppercase; }
+.panel > h2 .n { color: var(--accent); margin-right: 6px; }
+.sub { font-weight: 500; color: var(--muted); font-size: 13px; }
+.drop { display: grid; place-items: center; gap: 6px; text-align: center; border: 2px dashed var(--line); border-radius: var(--radius); padding: 34px 16px; cursor: pointer; background: var(--sunk); transition: border-color .12s, background-color .12s; }
+.drop:hover, .drop.over { border-color: var(--accent); }
+.drop:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop strong { font-size: 18px; }
+.drop svg { width: 34px; height: 34px; color: var(--accent); }
+.opts { display: grid; gap: 10px; margin-top: 16px; }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: start; font-size: 15px; font-weight: 700; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 3px 0 0; }
+.check .sub { grid-column: 2; }
+#files { display: grid; gap: 18px; }
+#files:empty { display: none; }
+.file { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; }
+.file-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 4px; }
+.file-head h3 { margin: 0; font-size: 18px; font-weight: 800; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.file-head .tag { background: var(--sunk); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.summary { margin: 4px 0 14px; font-size: 15px; }
+.summary.warn { color: var(--warn); }
+.summary.ok { color: var(--ok); }
+.summary.bad { color: var(--danger); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 9px 10px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.tbl thead th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 800; }
+.tbl tbody th { font-weight: 700; width: 26%; }
+.tbl td.before { width: 44%; }
+.tbl .grp th { padding-top: 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); border-top: 0; }
+.tbl q { font-style: italic; color: var(--muted); }
+.tbl q::before, .tbl q::after { content: "“"; } .tbl q::after { content: "”"; }
+.ppl { display: block; color: var(--muted); font-size: 13px; }
+.gone { color: var(--ok); font-weight: 700; }
+.left { color: var(--warn); font-weight: 700; }
+.file .dl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.file .dl .btn { width: auto; }
+.file .dl .sub { margin: 0; }
+.busy { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.privacy p, .privacy li { max-width: 72ch; font-size: 15px; }
+.privacy p { margin: 0 0 10px; }
+.privacy ul { margin: 0 0 10px; padding-left: 20px; }
+.guide { font-size: 15px; margin: 0; }
+.guide a { font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  main.wrap { gap: 16px; margin-top: 20px; }
+  .file { padding: 18px 14px; }
+  .tbl thead { display: none; }
+  .tbl tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--line); padding: 8px 0; }
+  .tbl tr.grp { border-top: 0; }
+  .tbl th, .tbl td { border: 0; padding: 2px 4px; width: auto !important; }
+  .tbl td.before { grid-column: 1 / -1; grid-row: 2; }
+  .tbl td.after { grid-column: 2; grid-row: 1; text-align: right; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to the tool</a>
+<header class="sitebar"><div class="wrap">
+  <a class="brand" href="https://rizky-wicaksono.github.io/" data-href="home"><i aria-hidden="true"></i>Rizky Wicaksono</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="navTools">Tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#work" data-href="work" data-i="navWork">Work</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/guides/" data-href="guides" data-i="navGuides">PR Guides</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#contact" data-href="contact" data-i="navContact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="hero-top">
+    <a class="crumb" href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="crumb">← All tools</a>
+    <div class="langs" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-ui-lang="id" aria-pressed="false" lang="id">ID</button>
+      <button type="button" data-ui-lang="en" aria-pressed="true" lang="en">EN</button>
+    </div>
+  </div>
+  <h1 data-i="h1">Metadata Cleaner</h1>
+  <p class="lead" data-i="lead">Before a press release, press kit or draft leaves your hands, see the names, comments and tracked changes hidden inside it, and remove them. Works with PDF and Word (.docx).</p>
+  <ul class="trust">
+    <li data-i="trust1">Free, no sign-up</li><li data-i="trust2">PDF and Word (.docx)</li><li data-i="trust3">Files never leave your browser</li>
+  </ul>
+</div></div>
+<noscript><p class="wrap" style="margin-top:20px">This tool needs JavaScript. / Alat ini butuh JavaScript.</p></noscript>
+
+<main id="main" class="wrap">
+  <section class="panel" id="p-pick" aria-labelledby="h-pick">
+    <h2 id="h-pick"><span class="n">1</span><span data-i="sPick">Choose files</span></h2>
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 14.5l2 2 3.5-4"/></svg>
+      <strong data-i="dropBig">Drop PDF or Word files here</strong>
+      <span class="sub" data-i="dropSmall">or click to choose. You can pick several at once.</span>
+      <input type="file" id="pick" multiple accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    </label>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="optComments" checked><span data-i="optComments">Remove comments and notes</span><span class="sub" data-i="optCommentsSub">Word comments, and sticky notes, highlights and other markup in PDFs. Links and form fields stay.</span></label>
+      <label class="check"><input type="checkbox" id="optAccept" checked><span data-i="optAccept">Accept all tracked changes (Word)</span><span class="sub" data-i="optAcceptSub">Deleted text is removed for good and inserted text becomes normal text. Turn this off to keep the changes but hide who made them and when.</span></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-results" id="p-results">
+    <h2 id="h-results" class="sr-only" data-i="sResults">Results</h2>
+    <div id="files" aria-live="polite"></div>
+  </section>
+
+  <section class="panel privacy" id="p-priv" aria-labelledby="h-priv">
+    <h2 id="h-priv" data-i="sPrivacy">Privacy and limits</h2>
+    <p data-i="priv1">Your files are read and cleaned inside this browser tab. They are not uploaded anywhere, and nothing is saved after you close the page.</p>
+    <p data-i="privWhat">What is removed:</p>
+    <ul>
+      <li data-i="what1">Document properties: title, author, last saved by, company, manager, dates, revision count, editing time, keywords and custom properties.</li>
+      <li data-i="what2">Comments and their authors, and tracked changes (accepted, or kept with the names hidden).</li>
+      <li data-i="what3">Template file paths, document variables and editing-session IDs in Word files.</li>
+      <li data-i="what4">XMP metadata, the file ID, attached files, application data and earlier saved versions in PDFs.</li>
+      <li data-i="what5">Camera and location data (EXIF) in JPEG photos inside the file.</li>
+    </ul>
+    <p data-i="priv2">What it cannot see: words on the page itself, such as a client name in a header or footer, hidden (white or very small) text, and data inside PNG images or embedded charts. Old .doc files, Excel, PowerPoint and password-protected files are not supported.</p>
+    <p data-i="priv3">Always open the cleaned file and read it before you send it. If changes were accepted, check that the text says what you mean.</p>
+  </section>
+
+  <p class="guide" hidden><span data-i="guideLead">Why does this matter in PR? Read what a press release can say about you without a single visible word:</span> <a id="guideLink" href="https://rizky-wicaksono.github.io/guides/how-to-remove-hidden-metadata-before-sending-a-press-release/" data-i="guideLink">read the guide</a></p>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <p data-i="foot">Metadata Cleaner is made by Rizky Wicaksono, public relations engineer. Free to use. Your files never leave this browser.</p>
+  <ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="footTools">All tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/" data-href="home" data-i="footHome">Portfolio</a></li>
+    <li><a href="https://github.com/rizky-wicaksono/rizky-wicaksono.github.io/tree/main/metadata-cleaner" data-i="footSrc">Source on GitHub</a></li>
+  </ul>
+</div></footer>
+
+<script src="pdf-lib.min.js"></script>
+<script src="clean.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
