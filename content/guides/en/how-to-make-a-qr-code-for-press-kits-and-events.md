@@ -5,7 +5,7 @@ title: How to make a QR code for a press kit or event, and why it is a promise y
 short: How to make a QR code for a press kit or event
 desc: A printed QR code outlives the campaign. How to make one that scans, where to point it, what size to print it, and why the link behind it matters more than the pattern.
 summary: 'Point the QR code at a page on a domain you control, not at a trial “dynamic QR” link or a file someone can move. Use a dark code on a light background, keep a quiet zone of four modules around it, and print it at least 2 cm wide for close scanning, or about a tenth of the scanning distance for banners. Use error correction H if you add a logo. Print the short web address under the code so people can see where it goes, and scan the final file with two phones before anything goes to the printer.'
-date: '2026-12-06'
+date: '2026-12-07'
 minutes: 7
 tool:
   name: QR Code Generator
