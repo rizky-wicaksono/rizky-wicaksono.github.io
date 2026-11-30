@@ -38,6 +38,4 @@ licenses/      Manrope (OFL) and qrcodegen (MIT) licenses
 
 The folder is copied as-is into the site by `_src/build.py` (see `STATIC` in `_src/data.py`), so it is served at `/qr-code-generator/`. To try it locally, run a web server from the repository root, for example `python3 -m http.server`, and open `http://localhost:8000/qr-code-generator/`.
 
-Guide: [How to make a QR code for a press kit or event](https://rizky-wicaksono.github.io/guides/how-to-make-a-qr-code-for-press-kits-and-events/) · [Cara membuat QR code untuk press kit atau acara](https://rizky-wicaksono.github.io/id/guides/cara-membuat-qr-code-untuk-press-kit-dan-acara/)
-
 More tools: **[rizky-wicaksono.github.io/tools](https://rizky-wicaksono.github.io/tools/)**

@@ -55,9 +55,6 @@ tools:
   icons:
   - qr
   - print
-  guides:
-  - label: QR code
-    guide: how-to-make-a-qr-code-for-press-kits-and-events
   english:
     kinds: PNG · SVG · Logo
     desc: Make a QR code for a press kit, event banner or business card, with your colours and logo, and download PNG or SVG for print. No watermark, no expiry, nothing uploaded.
