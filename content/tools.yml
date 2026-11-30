@@ -84,6 +84,9 @@ tools:
   icons:
   - doc
   - eraser
+  guides:
+  - label: Press release
+    guide: how-to-remove-hidden-metadata-before-sending-a-press-release
   english:
     kinds: PDF · Word
     tagline: Strip hidden data from Word and PDF files
