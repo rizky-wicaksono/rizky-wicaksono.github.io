@@ -664,7 +664,7 @@ content:
       - name: icons
         label: Ikon / Icons
         type: string
-        description: 'Pilih dari: pdf, video, audio, notes, check. / Choose from: pdf, video, audio, notes, check.'
+        description: 'Pilih dari: pdf, video, audio, notes, check, qr, print. / Choose from: pdf, video, audio, notes, check, qr, print.'
         list: true
       - name: guides
         label: Tautan panduan / Guide links
@@ -813,7 +813,7 @@ content:
             label: Tool link
             type: string
           - name: kind
-            label: Kind (pdf, video, audio or notes)
+            label: Kind (pdf, video, audio, notes or qr)
             type: string
           - name: pitch
             label: One-line pitch
@@ -932,7 +932,7 @@ content:
             label: Tool link
             type: string
           - name: kind
-            label: Kind (pdf, video, audio or notes)
+            label: Kind (pdf, video, audio, notes or qr)
             type: string
           - name: pitch
             label: One-line pitch
