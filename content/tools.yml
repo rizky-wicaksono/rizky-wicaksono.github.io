@@ -69,3 +69,23 @@ tools:
     - Gratis
     - Jalan di browser
     - Tanpa watermark
+- name: Metadata Cleaner
+  url: /metadata-cleaner/
+  slug: metadata-cleaner
+  icons:
+  - doc
+  - eraser
+  english:
+    kinds: PDF · Word
+    desc: See and remove hidden author names, comments, tracked changes and earlier versions from a press release or press kit before it goes out. Nothing is uploaded.
+    tags:
+    - Free
+    - Runs in your browser
+    - Before and after
+  indonesian:
+    kinds: PDF · Word
+    desc: Lihat dan hapus nama penulis, komentar, lacak perubahan, dan versi lama yang tersembunyi di siaran pers atau press kit sebelum dikirim. Tidak ada yang diunggah.
+    tags:
+    - Gratis
+    - Jalan di browser
+    - Sebelum dan sesudah
