@@ -75,6 +75,9 @@ tools:
   icons:
   - doc
   - eraser
+  guides:
+  - label: Press release
+    guide: how-to-remove-hidden-metadata-before-sending-a-press-release
   english:
     kinds: PDF · Word
     desc: See and remove hidden author names, comments, tracked changes and earlier versions from a press release or press kit before it goes out. Nothing is uploaded.
