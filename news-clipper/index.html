@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<title>News Clipper: same-size news screenshots and a clipping list</title>
+<meta name="description" content="Paste a list of news links and get a same-size screenshot of each article (headline and main photo), filed by date and outlet, plus a CSV clipping list. Free, runs on your Mac, no AI.">
+<meta name="author" content="Rizky Wicaksono">
+<link rel="canonical" href="https://rizky-wicaksono.github.io/news-clipper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rizky Wicaksono">
+<meta property="og:title" content="News Clipper">
+<meta property="og:description" content="Same-size news screenshots from a list of links, filed by date and outlet, with a CSV clipping list. Free, runs on your Mac.">
+<meta property="og:url" content="https://rizky-wicaksono.github.io/news-clipper/">
+<meta property="og:image" content="https://rizky-wicaksono.github.io/news-clipper/images/example-compact.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#0a0a0a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "News Clipper", "url": "https://rizky-wicaksono.github.io/news-clipper/",
+ "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS", "downloadUrl": "https://rizky-wicaksono.github.io/news-clipper/news-clipper.zip",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "id"],
+ "description": "Takes a list of news links and saves a same-size screenshot of each article (headline, main photo and caption), filed by date and outlet, plus a CSV clipping list. Runs on your Mac with Chrome; no AI.",
+ "author": {"@type": "Person", "name": "Rizky Wicaksono", "url": "https://rizky-wicaksono.github.io/"}}
+</script>
+<style>
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero-top .crumb { margin: 0; }
+.langs { display: inline-flex; border: 1px solid #3a3a3a; border-radius: 999px; padding: 3px; }
+.langs button { font: inherit; font-size: 13px; font-weight: 800; color: #d8d8d3; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); }
+main.wrap { display: grid; gap: 22px; margin-top: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); grid-template-areas: "ex dl" "what dl" "how how" "lim lim"; align-items: start; }
+#p-ex { grid-area: ex; } #p-dl { grid-area: dl; position: sticky; top: 16px; } #p-what { grid-area: what; } #p-how { grid-area: how; } #p-lim { grid-area: lim; }
+.panel { background: var(--surface); border: 1px solid var(--line); }
+.panel > h2 { margin: 0 0 14px; text-transform: uppercase; }
+.tabs { display: inline-flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.shot { background: var(--sunk); border-radius: var(--radius); padding: 14px; display: grid; place-items: center; }
+.shot img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; box-shadow: 0 1px 3px rgba(0,0,0,.18); background: #fff; }
+.cap { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
+.list b { font-weight: 800; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: s; }
+.steps li { counter-increment: s; font-size: 15px; border-top: 3px solid var(--accent); padding-top: 10px; }
+.steps li::before { content: counter(s); display: block; font-weight: 800; font-size: 22px; color: var(--accent); margin-bottom: 4px; }
+.dl .btn { display: block; width: 100%; text-align: center; text-decoration: none; line-height: 1.3; }
+.req { font-size: 14px; color: var(--muted); margin: 12px 0 0; padding: 0 0 0 18px; display: grid; gap: 4px; }
+.term { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+pre { margin: 8px 0 0; background: var(--sunk); border-radius: 8px; padding: 10px 12px; font-size: 13px; overflow-x: auto; }
+code { font-family: ui-monospace, Menlo, monospace; }
+.lim p { margin: 0 0 10px; max-width: 75ch; font-size: 15px; }
+@media (max-width: 860px) {
+  main.wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ex" "dl" "what" "how" "lim"; }
+  #p-dl { position: static; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main.wrap { gap: 16px; margin-top: 20px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to the tool</a>
+<header class="sitebar"><div class="wrap">
+  <a class="brand" href="https://rizky-wicaksono.github.io/" data-href="home"><i aria-hidden="true"></i>Rizky Wicaksono</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="navTools">Tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#work" data-href="work" data-i="navWork">Work</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/guides/" data-href="guides" data-i="navGuides">PR Guides</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/#contact" data-href="contact" data-i="navContact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="hero-top">
+    <a class="crumb" href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="crumb">← All tools</a>
+    <div class="langs" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-ui-lang="id" aria-pressed="false" lang="id">ID</button>
+      <button type="button" data-ui-lang="en" aria-pressed="true" lang="en">EN</button>
+    </div>
+  </div>
+  <h1 data-i="h1">News Clipper</h1>
+  <p class="lead" data-i="lead">Paste a list of news links and get a screenshot of each article at the same size: headline, main photo and caption. Files are sorted by date and outlet, with a CSV clipping list for your report.</p>
+  <ul class="trust">
+    <li data-i="trust1">Free</li><li data-i="trust2">Runs on your Mac</li><li data-i="trust3">No AI, no account</li>
+  </ul>
+</div></div>
+<main id="main" class="wrap">
+  <section class="panel" id="p-ex" aria-labelledby="h-ex">
+    <h2 id="h-ex" data-i="sEx">What you get</h2>
+    <div class="tabs" role="group" aria-label="Example">
+      <button type="button" data-ex="padat" aria-pressed="true" data-i="exPadat">Compact (1200×1000)</button>
+      <button type="button" data-ex="halaman" aria-pressed="false" data-i="exHalaman">Page (1280×1600)</button>
+    </div>
+    <div class="shot"><img id="exImg" src="images/example-compact.png" width="1200" height="1000" alt="Example: compact clipping of a sample article, with headline, byline, photo and caption, and a line with outlet, date and link"></div>
+    <p class="cap" id="exCap" data-i="capPadat">Compact: only the headline, byline, main photo and caption, with a line for outlet, date and link. The article and outlet here are made up.</p>
+  </section>
+
+  <section class="panel dl" id="p-dl" aria-labelledby="h-dl">
+    <h2 id="h-dl" data-i="sDl">Download</h2>
+    <a class="btn" href="news-clipper.zip" download data-i="dlBtn">Download News Clipper (.zip, 18 KB)</a>
+    <ul class="req">
+      <li data-i="req1">macOS with Google Chrome</li>
+      <li data-i="req2">Python 3 (the tool installs the rest on first run)</li>
+      <li data-i="req3">About 5 to 15 seconds per link</li>
+    </ul>
+    <div class="term">
+      <span data-i="termLead">Prefer the Terminal? One command:</span>
+      <pre><code>cd ~/Documents/news-clipper
+./clipper.sh links.txt</code></pre>
+    </div>
+  </section>
+
+  <section class="panel" id="p-what" aria-labelledby="h-what">
+    <h2 id="h-what" data-i="sWhat">What it does</h2>
+    <ul class="list">
+      <li data-i="w1">Reads links from a text file (one per line) or a CSV with a url column, or from the paste box in its own page.</li>
+      <li data-i="w2">Opens each article in Chrome, accepts or closes cookie banners and pop-ups, and hides floating headers and empty ad boxes.</li>
+      <li data-i="w3">Uses the single-page version of multi-page articles (Kompas, Tribun, Detik) so nothing is cut off.</li>
+      <li data-i="w4">Saves every screenshot at the same size, named date_outlet_headline.png, in a folder per date and outlet.</li>
+      <li data-i="w5">Writes a CSV clipping list: link, outlet, publish date, headline, file and status. Failed links are listed, not skipped silently.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="p-how" aria-labelledby="h-how">
+    <h2 id="h-how" data-i="sHow">How to use it</h2>
+    <ol class="steps">
+      <li data-i="s1">Download the zip and unzip it, for example into Documents.</li>
+      <li data-i="s2">Right-click “News Clipper.command” and choose Open, then Open again. macOS asks once because the file came from the internet.</li>
+      <li data-i="s3">A page opens in your browser. Paste the links, one per line, and click Take screenshots.</li>
+      <li data-i="s4">Check the gallery, then click Download ZIP for the images and the CSV.</li>
+    </ol>
+  </section>
+
+  <section class="panel lim" id="p-lim" aria-labelledby="h-lim">
+    <h2 id="h-lim" data-i="sLim">Privacy and limits</h2>
+    <p data-i="l1">Everything runs on your own Mac. The page it opens is only reachable from that Mac (localhost), the links you paste are not sent to me or anyone else, and there is no AI step.</p>
+    <p data-i="l2">The crop is found automatically from the headline and the first large photo. Unusual layouts can come out off; the Page mode is the fallback. Paywalled articles show only what a visitor without a login sees.</p>
+    <p data-i="l3">Use it for your own clipping and monitoring archive. Respect each outlet's terms, and do not republish their articles or photos.</p>
+  </section>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <p data-i="foot">News Clipper is made by Rizky Wicaksono, public relations engineer. Free to use.</p>
+  <ul>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="footTools">All tools</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/" data-href="home" data-i="footHome">Portfolio</a></li>
+    <li><a href="https://github.com/rizky-wicaksono/rizky-wicaksono.github.io/tree/main/news-clipper/source" data-i="footSrc">Source on GitHub</a></li>
+  </ul>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

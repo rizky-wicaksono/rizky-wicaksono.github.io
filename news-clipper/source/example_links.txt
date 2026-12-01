@@ -1,0 +1,5 @@
+# Example list: one link per line. Lines that do not start with http are ignored.
+http://nasional.kompas.com/read/2026/12/01/22271131/pemerintah-pencairan-bsu-bertahap-sebagian-di-tahun-depan
+https://www.detik.com/sumbagsel/berita/d-8776863/hujan-dua-hari-karhutla-tn-sembilang-belum-padam
+https://www.cnnindonesia.com/nasional/20261201163224-32-1433752/firdaus-oiwobo-loyalis-jokowi-mundur-dari-psi
+https://www.antaranews.com/berita/5891903/polisi-periksa-sejumlah-saksi-pengeroyokan-pelajar-di-wisma-atlet

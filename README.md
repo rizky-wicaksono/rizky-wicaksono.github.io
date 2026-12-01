@@ -11,6 +11,7 @@ Personal site of Rizky Wicaksono, built from `_src/` (Python) and `content/` (al
 | Tools | `content/tools.yml` | Kartu di halaman Tools / Cards on the Tools page |
 | Guides (English), Panduan (Bahasa Indonesia) | `content/guides/<lang>/<slug>.md` | Panduan PR dan panduan alat / PR guides and tool how-tos |
 | (kode / code) | `meeting-minutes/` | Alat Pembuat Notulen Rapat, disalin apa adanya ke `/meeting-minutes/` / The Meeting Minutes Maker tool, copied as-is to `/meeting-minutes/`. See its README. |
+| (kode / code) | `news-clipper/` | Halaman unduhan News Clipper (kliping berita: screenshot berita, jalan di Mac); skrip di `source/`, zip-nya `news-clipper.zip` / News Clipper download page (news screenshots, runs on a Mac); scripts in `source/`, packaged as `news-clipper.zip`. |
 
 Teks tombol navigasi, footer, dan label kecil lainnya masih ada di `_src/i18n.py`. / Navigation, footer and other small interface labels are still in `_src/i18n.py`.
 
