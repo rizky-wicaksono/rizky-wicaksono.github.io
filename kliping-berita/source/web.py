@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Kliping web: halaman lokal untuk paste link → screenshot berita.
+"""Kliping Berita web page: paste links, get screenshots, download a ZIP. Runs on this Mac only.
 
-    ./kliping-web.command      (atau: .venv/bin/python web.py)
-    buka http://localhost:8010
+    Double-click "Kliping Berita.command" (or: .venv/bin/python web.py)
+    then open http://localhost:8010
 """
 import csv, io, json, subprocess, sys, threading, time, webbrowser, zipfile
 from datetime import datetime
@@ -11,18 +11,18 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "hasil"
+OUT = HERE / "output"
 JOBS = OUT / "_jobs"
 PORT = 8010
-PROCS = {}  # job id -> Popen
+PROCS = {}  # job id -> running process
 
 
 def job_info(jid):
     d = JOBS / jid
     meta = json.loads((d / "meta.json").read_text())
     rows = []
-    if (d / "hasil.csv").exists():
-        with open(d / "hasil.csv", encoding="utf-8") as fh:
+    if (d / "clippings.csv").exists():
+        with open(d / "clippings.csv", encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
     p = PROCS.get(jid)
     running = p is not None and p.poll() is None
@@ -39,9 +39,9 @@ def start_job(links, mode, label):
     d.mkdir(parents=True, exist_ok=True)
     (d / "links.txt").write_text("\n".join(links) + "\n")
     (d / "meta.json").write_text(json.dumps({"total": len(links), "mode": mode, "label": label,
-                                             "dibuat": datetime.now().strftime("%d-%m-%Y %H:%M")}))
+                                             "created": datetime.now().strftime("%d-%m-%Y %H:%M")}))
     cmd = [sys.executable, str(HERE / "kliping.py"), str(d / "links.txt"), "--out", str(OUT),
-           "--mode", mode, "--job-log", str(d / "hasil.csv")]
+           "--mode", mode, "--job-log", str(d / "clippings.csv")]
     if not label:
         cmd.append("--no-label")
     PROCS[jid] = subprocess.Popen(cmd, stdout=open(d / "log.txt", "w"), stderr=subprocess.STDOUT, cwd=HERE)
@@ -71,37 +71,53 @@ button:disabled{opacity:.5;cursor:default}.btn.alt{background:#fff;color:var(--i
 .hist{margin-top:26px;font-size:13px;color:var(--mute)}.hist a{color:var(--acc);margin-right:12px;cursor:pointer}
 dialog{border:0;padding:0;max-width:95vw;max-height:95vh;background:transparent}dialog img{max-width:95vw;max-height:92vh;display:block}
 dialog::backdrop{background:rgba(0,0,0,.75)}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.langs button{font:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:transparent;color:var(--mute)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 </style></head><body><main>
-<h1>Kliping Berita</h1><p class="sub">Paste link berita (satu per baris), klik Ambil. Screenshot disimpan rapi per tanggal &amp; media di folder <code>kliping/hasil</code>.</p>
+<div class="top"><h1>Kliping Berita</h1><div class="langs" role="group" aria-label="Language / Bahasa"><button data-l="en" aria-pressed="true">EN</button><button data-l="id" aria-pressed="false">ID</button></div></div>
+<p class="sub" data-i="sub"></p>
 <div class="card">
 <textarea id="links" placeholder="https://nasional.kompas.com/read/...&#10;https://www.detik.com/...&#10;..."></textarea>
 <div class="row">
- <label>Mode <select id="mode"><option value="padat">Padat: judul + gambar (1200×1000)</option><option value="halaman">Halaman (1280×1600)</option></select></label>
- <label><input type="checkbox" id="label" checked> Baris media · tanggal · link</label>
- <span class="spacer"></span><span id="count">0 link</span><button id="go" disabled>Ambil screenshot</button>
+ <label><span data-i="mode"></span> <select id="mode"><option value="compact" data-i="optC"></option><option value="page" data-i="optP"></option></select></label>
+ <label><input type="checkbox" id="label" checked> <span data-i="lbl"></span></label>
+ <span class="spacer"></span><span id="count"></span><button id="go" disabled data-i="go"></button>
 </div></div>
 <section id="job"></section>
 <div class="hist" id="hist"></div>
-<dialog id="dlg" onclick="this.close()"><img id="big"></dialog>
+<dialog id="dlg" onclick="this.close()"><img id="big" alt=""></dialog>
 </main><script>
+const T={en:{sub:'Paste news links (one per line) and click Take screenshots. Images are saved by date and outlet in the output folder.',mode:'Mode',optC:'Compact: headline + photo (1200×1000)',optP:'Page (1280×1600)',lbl:'Outlet · date · link line',go:'Take screenshots',
+  links:n=>n+(n===1?' link':' links'),running:'Working…',done:'Done',saved:(a,b)=>a+'/'+b+' saved',zip:'Download ZIP',failed:'Failed',hist:'Recent runs: '},
+ id:{sub:'Paste link berita (satu per baris), lalu klik Ambil screenshot. Gambar disimpan per tanggal dan media di folder output.',mode:'Mode',optC:'Padat: judul + foto (1200×1000)',optP:'Halaman (1280×1600)',lbl:'Baris media · tanggal · link',go:'Ambil screenshot',
+  links:n=>n+' link',running:'Sedang diproses…',done:'Selesai',saved:(a,b)=>a+'/'+b+' berhasil',zip:'Download ZIP',failed:'Gagal',hist:'Riwayat: '}};
+let L=(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||((navigator.language||'').toLowerCase().startsWith('id')?'id':'en');
 const $=s=>document.querySelector(s);let cur=null,timer=null;
+const t=k=>T[L][k];
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));count();if(cur)show(cur);hist()}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}applyLang()});
 const parse=()=>[...new Set($('#links').value.split(/\s+/).filter(u=>/^https?:\/\//.test(u)))];
-$('#links').addEventListener('input',()=>{const n=parse().length;$('#count').textContent=n+' link';$('#go').disabled=!n});
+function count(){const n=parse().length;$('#count').textContent=t('links')(n);$('#go').disabled=!n}
+$('#links').addEventListener('input',count);
 $('#go').onclick=async()=>{const r=await fetch('/api/run',{method:'POST',body:JSON.stringify({links:parse(),mode:$('#mode').value,label:$('#label').checked})});
  const j=await r.json();show(j.id);hist()};
-function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function show(id){cur=id;clearTimeout(timer);const j=await (await fetch('/api/job/'+id)).json();
- const done=j.rows.length,pct=Math.round(100*done/j.total),ar=j.mode==='halaman'?'0.8':'1.2';
- $('#job').innerHTML=`<div class="row" style="margin:0"><b>${j.running?'Lagi proses…':'Selesai'}</b>&nbsp;<span style="color:var(--mute)">${j.ok}/${j.total} berhasil · ${esc(j.dibuat)}</span>
-  <span class="spacer"></span>${!j.running&&j.ok?`<a class="btn" href="/api/job/${id}/zip">Download ZIP</a> <a class="btn alt" href="/api/job/${id}/csv">CSV</a>`:''}</div>
+ const done=j.rows.length,pct=Math.round(100*done/j.total),ar=j.mode==='page'?'0.8':'1.2';
+ $('#job').innerHTML=`<div class="row" style="margin:0"><b>${j.running?t('running'):t('done')}</b>&nbsp;<span style="color:var(--mute)">${t('saved')(j.ok,j.total)} · ${esc(j.created)}</span>
+  <span class="spacer"></span>${!j.running&&j.ok?`<a class="btn" href="/api/job/${id}/zip">${t('zip')}</a> <a class="btn alt" href="/api/job/${id}/csv">CSV</a>`:''}</div>
   <div class="bar"><i style="width:${pct}%"></i></div>
-  <div class="grid" style="--ar:${ar}">${j.rows.map(r=>r.status==='ok'?`<div class="it"><img loading="lazy" src="${r.img}" onclick="big('${r.img}')"><div class="t"><b>${esc(r.judul)}</b><span>${esc(r.media)} · ${esc(r.tanggal_terbit)}</span></div></div>`
-   :`<div class="it bad"><div class="t"><b>Gagal</b><span>${esc(r.link)}<br>${esc(r.status)}</span></div></div>`).join('')}</div>`;
+  <div class="grid" style="--ar:${ar}">${j.rows.map(r=>r.status==='ok'?`<div class="it"><img loading="lazy" alt="" src="${esc(r.img)}" data-big><div class="t"><b>${esc(r.headline)}</b><span>${esc(r.outlet)} · ${esc(r.published)}</span></div></div>`
+   :`<div class="it bad"><div class="t"><b>${t('failed')}</b><span>${esc(r.link)}<br>${esc(r.status)}</span></div></div>`).join('')}</div>`;
+ document.querySelectorAll('[data-big]').forEach(i=>i.onclick=()=>{$('#big').src=i.src;$('#dlg').showModal()});
  if(j.running)timer=setTimeout(()=>show(id),2000);else hist()}
-function big(src){$('#big').src=src;$('#dlg').showModal()}
 async function hist(){const js=await (await fetch('/api/jobs')).json();
- $('#hist').innerHTML=js.length?'Riwayat: '+js.map(j=>`<a onclick="show('${j.id}')">${esc(j.dibuat)} (${j.total})</a>`).join(''):''}
-hist();
+ $('#hist').innerHTML=js.length?esc(t('hist'))+js.map(j=>`<a data-job="${esc(j.id)}">${esc(j.created)} (${j.total})</a>`).join(''):'';
+ document.querySelectorAll('[data-job]').forEach(a=>a.onclick=()=>show(a.dataset.job))}
+applyLang();
 </script></body></html>"""
 
 
@@ -138,18 +154,18 @@ class H(BaseHTTPRequestHandler):
             if len(parts) == 3:
                 return self.send(200, info)
             if parts[3] == "csv":
-                return self.send(200, (JOBS / parts[2] / "hasil.csv").read_bytes(), "text/csv",
-                                 {"Content-Disposition": f'attachment; filename="kliping-{parts[2]}.csv"'})
+                return self.send(200, (JOBS / parts[2] / "clippings.csv").read_bytes(), "text/csv",
+                                 {"Content-Disposition": f'attachment; filename="clippings-{parts[2]}.csv"'})
             if parts[3] == "zip":
                 buf = io.BytesIO()
                 with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
-                    z.write(JOBS / parts[2] / "hasil.csv", "kliping.csv")
+                    z.write(JOBS / parts[2] / "clippings.csv", "clippings.csv")
                     for r in info["rows"]:
                         f = Path(r.get("file") or "")
                         if r.get("status") == "ok" and f.is_file() and OUT in f.parents:
                             z.write(f, str(f.relative_to(OUT)))
                 return self.send(200, buf.getvalue(), "application/zip",
-                                 {"Content-Disposition": f'attachment; filename="kliping-{parts[2]}.zip"'})
+                                 {"Content-Disposition": f'attachment; filename="clippings-{parts[2]}.zip"'})
         if u.path == "/file":
             rel = parse_qs(u.query).get("p", [""])[0]
             f = (OUT / rel).resolve()
@@ -163,8 +179,8 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         links = [l for l in data.get("links", []) if l.startswith(("http://", "https://"))][:500]
         if not links:
-            return self.send(400, {"error": "tidak ada link"})
-        mode = data.get("mode") if data.get("mode") in ("padat", "halaman") else "padat"
+            return self.send(400, {"error": "no links"})
+        mode = data.get("mode") if data.get("mode") in ("compact", "page") else "compact"
         return self.send(200, {"id": start_job(links, mode, bool(data.get("label", True)))})
 
 
@@ -172,7 +188,7 @@ def main():
     JOBS.mkdir(parents=True, exist_ok=True)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
     url = f"http://localhost:{PORT}"
-    print(f"Kliping jalan di {url}  (Ctrl+C untuk berhenti)")
+    print(f"Kliping Berita is running at {url}  (Ctrl+C to stop)")
     if "--no-open" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

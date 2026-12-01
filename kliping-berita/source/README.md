@@ -1,55 +1,86 @@
 # Kliping Berita
 
-Screenshot berita dari daftar link, semua dengan ukuran yang sama, plus daftar kliping (CSV).
-Jalan di Mac Anda sendiri dengan Google Chrome. Tanpa AI, tanpa akun, tidak ada yang diunggah ke mana pun.
+Same-size screenshots of news articles from a list of links, plus a CSV clipping list.
+Runs on your own Mac with Google Chrome. No AI, no account, nothing is uploaded anywhere.
 
-Dibuat oleh Rizky Wicaksono · https://rizky-wicaksono.github.io/kliping-berita/
+Made by Rizky Wicaksono · https://rizky-wicaksono.github.io/kliping-berita/
+Bahasa Indonesia: see [below](#bahasa-indonesia).
 
-## Cara pakai (tampilan web)
+## Use it in your browser
 
-1. Ekstrak zip ini, misalnya ke folder Dokumen.
-2. Klik kanan **Kliping Berita.command** → **Open** → **Open** (sekali saja, karena file diunduh dari internet).
-   Pertama kali, alat ini menyiapkan dirinya sendiri (1-2 menit).
-3. Browser terbuka di http://localhost:8010. Paste link berita (satu per baris), klik **Ambil screenshot**.
-4. Hasil tampil sebagai galeri. Klik **Download ZIP** (gambar + CSV) atau **CSV**.
+1. Unzip, for example into Documents.
+2. Right-click **Kliping Berita.command** → **Open** → **Open**. macOS asks once because the file came from the internet.
+   The first run sets itself up (1-2 minutes).
+3. Your browser opens http://localhost:8010. Paste news links, one per line, and click **Take screenshots**.
+4. Results appear as a gallery. Click **Download ZIP** (images + CSV) or **CSV**.
 
-Butuh: macOS, Python 3 (`python3`), dan Google Chrome. Kalau Chrome tidak ada, Chromium diunduh otomatis.
+Needs: macOS, Python 3 (`python3`) and Google Chrome. Without Chrome, Chromium is downloaded automatically.
 
-## Cara pakai (Terminal)
+## Use it in the Terminal
 
     cd ~/Documents/kliping-berita
     ./kliping.sh links.txt
 
-- `links.txt`: 1 link per baris. Bisa juga `.csv` dengan kolom `url` atau `link`.
-- Hasil: `hasil/<tanggal terbit>/<media>/<YYYYMMDD>_<media>_<judul>.png`
-- Daftar kliping: `hasil/kliping.csv` (waktu ambil, link, media, tanggal terbit, judul, file, status), ditambah tiap run.
+- `links.txt`: one link per line. A `.csv` with a `url` or `link` column also works.
+- Images: `output/<publish date>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png`
+- Clipping list: `output/clippings.csv` (captured, link, outlet, published, headline, file, status), appended on every run.
 
-Opsi:
+Options:
 
-    --mode padat|halaman   padat (default): judul + gambar utama + caption, 1200x1000
-                           halaman: potongan halaman mulai dari judul, 1280x1600
-    --width / --height     ukuran gambar
-    --no-label             padat tanpa baris media · tanggal · link di bawah
-    --full                 tambah screenshot artikel penuh (*_full.png)
-    --no-all               jangan pakai versi satu halaman (?page=all Kompas/Tribun, ?single=1 Detik)
-    --out folder           folder hasil lain
-    --show                 lihat jendela Chrome saat jalan
-    --overwrite            timpa file bernama sama
+    --mode compact|page   compact (default): headline + main photo + caption, 1200x1000
+                          page: the page from just above the headline, 1280x1600
+    --width / --height    image size
+    --no-label            compact without the outlet · date · link line
+    --full                also save the whole article as one long image (*_full.png)
+    --no-all              do not switch to the single-page version (?page=all on Kompas/Tribun, ?single=1 on Detik)
+    --out folder          another output folder
+    --show                show the Chrome window while it works
+    --overwrite           overwrite files with the same name
 
-## Cara kerjanya
+## How it works
 
-Per link: buka di Chrome tanpa jendela, blok domain iklan dan pelacak, klik tombol "Setuju/Tutup",
-sembunyikan popup, banner cookie, header melayang, dan kotak iklan kosong, gulir supaya gambar termuat,
-lalu potret area tetap. Tanggal terbit dibaca dari metadata artikel (atau dari link).
+For each link it opens the article in Chrome without a window, blocks ad and tracker hosts, clicks common
+"Accept/Close" buttons, hides pop-ups, cookie banners, floating headers and empty ad boxes, scrolls so lazy images load,
+then captures a fixed-size area. The publish date comes from the article's metadata, or from the link.
 
-Hormati aturan tiap media: pakai untuk kliping dan arsip pemantauan Anda sendiri, jangan untuk menerbitkan ulang
-isi berita. Situs dengan paywall atau login hanya menampilkan apa yang bisa dilihat tanpa login.
+Use it for your own clipping and monitoring archive. Respect each outlet's terms and do not republish their articles
+or photos. Paywalled articles show only what a visitor without a login sees.
 
-## File
+## Files
 
-    Kliping Berita.command   tampilan web (klik dua kali / klik kanan → Open)
-    kliping.sh               versi Terminal
-    setup.sh                 persiapan sekali jalan (venv + Playwright)
-    kliping.py               mesin screenshot
-    web.py                   server lokal untuk tampilan web (localhost:8010, hanya bisa dibuka dari Mac ini)
-    contoh_links.txt         contoh daftar link
+    Kliping Berita.command   browser version (double-click, or right-click → Open the first time)
+    kliping.sh               Terminal version
+    setup.sh                 one-time setup (Python environment + Playwright)
+    kliping.py               the screenshot engine
+    web.py                   local web page for the browser version (localhost:8010, reachable from this Mac only)
+    example_links.txt        example list of links
+
+---
+
+## Bahasa Indonesia
+
+Screenshot berita dari daftar link, semua dengan ukuran yang sama, plus daftar kliping CSV.
+Jalan di Mac Anda sendiri dengan Google Chrome. Tanpa AI, tanpa akun, tidak ada yang diunggah ke mana pun.
+
+**Lewat browser**
+
+1. Ekstrak zip, misalnya ke folder Dokumen.
+2. Klik kanan **Kliping Berita.command** → **Open** → **Open**. macOS bertanya sekali karena file diunduh dari internet.
+   Saat pertama jalan, alat ini menyiapkan dirinya sendiri (1-2 menit).
+3. Browser membuka http://localhost:8010. Tombol **ID** di kanan atas mengganti bahasa. Paste link berita, satu per baris, lalu klik **Ambil screenshot**.
+4. Hasil tampil sebagai galeri. Klik **Download ZIP** (gambar + CSV) atau **CSV**.
+
+Butuh: macOS, Python 3 (`python3`), dan Google Chrome. Kalau Chrome tidak ada, Chromium diunduh otomatis.
+
+**Lewat Terminal**
+
+    cd ~/Documents/kliping-berita
+    ./kliping.sh links.txt
+
+Hasil ada di folder `output/<tanggal terbit>/<media>/`, daftar klipingnya di `output/clippings.csv`.
+Pilihan mode: `--mode compact` (padat: judul + foto utama + keterangan, 1200x1000, bawaan) atau `--mode page`
+(halaman: mulai sedikit di atas judul, 1280x1600). `--mode padat` dan `--mode halaman` juga bisa dipakai.
+Opsi lain sama dengan daftar di atas.
+
+Pakai untuk arsip kliping dan pemantauan Anda sendiri. Hormati aturan tiap media, dan jangan menerbitkan ulang
+artikel atau foto mereka. Artikel berbayar hanya menampilkan apa yang terlihat tanpa login.

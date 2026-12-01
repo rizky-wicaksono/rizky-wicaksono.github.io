@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Kliping: screenshot berita dari daftar link, ukuran seragam.
+"""Kliping Berita: same-size screenshots of news articles from a list of links.
 
-Pakai:
-    ./kliping.sh links.txt                 # 1 link per baris
-    ./kliping.sh links.csv                 # CSV dengan kolom "url" (kolom lain diabaikan)
-    ./kliping.sh links.txt --height 1600   # ukuran lain (default 1280x1600)
-    ./kliping.sh links.txt --full          # tambahan: screenshot seluruh artikel (panjang)
+Usage:
+    ./kliping.sh links.txt                  # one link per line
+    ./kliping.sh links.csv                  # CSV with a "url" (or "link") column; other columns are ignored
+    ./kliping.sh links.txt --mode page      # fixed page crop instead of headline + photo
+    ./kliping.sh links.txt --full           # also save the whole article as one long image
 
-Hasil:
-    hasil/<YYYY-MM-DD>/<media>/<YYYYMMDD>_<media>_<judul>.png
-    hasil/kliping.csv   (link, media, tanggal, judul, file, status) - ditambah tiap run
+Output:
+    output/<YYYY-MM-DD>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png
+    output/clippings.csv   (captured, link, outlet, published, headline, file, status), appended on every run
 """
 import argparse, base64, csv, html, json, re, sys, time, unicodedata
 from datetime import datetime, date
@@ -20,14 +20,14 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
 HERE = Path(__file__).resolve().parent
 
-# Domain iklan/tracker yang diblok: halaman lebih cepat, popup iklan berkurang.
+# Ad and tracker hosts to block: pages load faster and show fewer ad pop-ups.
 AD_HOSTS = re.compile(
     r"(doubleclick|googlesyndication|googleadservices|adservice\.google|adnxs|criteo|taboola|outbrain|"
     r"teads|amazon-adsystem|pubmatic|rubiconproject|openx|smartadserver|yieldlab|innity|"
     r"mgid|revcontent|adskeeper|onesignal|izooto|pushengage|sharethrough|33across|"
     r"facebook\.net|hotjar|scorecardresearch|quantserve|moengage|webpush)", re.I)
 
-# Nama media rapi per domain. Domain lain: diambil dari nama domain.
+# Display name per outlet domain. Other domains: taken from the domain name.
 MEDIA_NAMES = {
     "kompas.com": "Kompas", "detik.com": "Detik", "cnnindonesia.com": "CNN Indonesia",
     "cnbcindonesia.com": "CNBC Indonesia", "antaranews.com": "Antara", "liputan6.com": "Liputan6",
@@ -40,7 +40,7 @@ MEDIA_NAMES = {
     "jawapos.com": "Jawa Pos", "beritasatu.com": "Beritasatu", "otomotif.kompas.com": "Kompas Otomotif",
 }
 
-# Versi "satu halaman" untuk artikel berhalaman banyak.
+# Single-page version of multi-page articles.
 def all_page_url(url: str) -> str:
     p = urlparse(url)
     host = p.netloc.lower()
@@ -50,12 +50,12 @@ def all_page_url(url: str) -> str:
     elif "detik.com" in host:
         q["single"] = "1"
     elif "okezone.com" in host:
-        q["page"] = "all"  # diabaikan kalau tak didukung
+        q["page"] = "all"  # ignored where not supported
     else:
         return url
     return urlunparse(p._replace(query=urlencode(q)))
 
-# CSS: sembunyikan banner cookie, popup, iklan, header lengket.
+# CSS: hide cookie banners, pop-ups, ads and sticky headers.
 HIDE_CSS = """
 [id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],
 [class*="gdpr" i],[id*="onesignal" i],[class*="onesignal" i],[class*="popup" i]:not(body):not(html),
@@ -68,22 +68,22 @@ HIDE_CSS = """
 html, body { overflow:auto !important; }
 """
 
-# JS yang dijalankan setelah halaman dimuat.
+# JS run after the page loads.
 CLEAN_JS = r"""
 () => {
-  // klik tombol setuju/tutup yang umum
+  // click common accept/close buttons
   const words = /^(setuju|terima|accept|accept all|i agree|agree|ok|oke|got it|tutup|close|nanti saja|lain kali|tidak|no thanks|×|x)$/i;
   for (const el of document.querySelectorAll('button, a[role=button], [class*="close" i]')) {
     const t = (el.innerText || el.getAttribute('aria-label') || '').trim();
     const r = el.getBoundingClientRect();
     if (r.width && r.height && words.test(t)) { try { el.click(); } catch (e) {} }
   }
-  // hapus elemen fixed/sticky (header lengket, popup, iklan melayang)
+  // hide fixed/sticky elements (sticky headers, pop-ups, floating ads)
   for (const el of document.querySelectorAll('body *')) {
     const s = getComputedStyle(el);
     if (s.position === 'fixed' || s.position === 'sticky') el.style.setProperty('display','none','important');
   }
-  // kotak iklan kosong: teksnya cuma label iklan, atau slot iklan tanpa isi
+  // empty ad boxes: text is only an ad label, or an ad slot with no content
   const adLabel = /^(advertisement|iklan|ads|sponsored|scroll to continue( with content)?|baca berita tanpa iklan\.?( gabung kompas\.com\+)?|\s)+$/i;
   const adName = /(^|[-_ ])(ad|ads|adv|advert|iklan|banner|gpt|dfp|parallax|billboard|leaderboard|skyscraper)([-_ 0-9]|$)/i;
   for (const el of document.querySelectorAll('body div, body aside, body section, body ins, body figure')) {
@@ -122,8 +122,7 @@ META_JS = r"""
   if (!date) { const t = document.querySelector('time[datetime]'); if (t) date = t.getAttribute('datetime'); }
   const title = m('og:title') || document.title || '';
   const site = m('og:site_name') || '';
-  // judul artikel: h1 yang terlihat paling atas
-  // pilih h1 yang paling mirip judul artikel (bukan logo di header)
+  // pick the h1 that best matches the article title (not a logo in the header)
   const norm = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2);
   const tw = new Set(norm(title));
   let top = null, best = -1;
@@ -140,14 +139,14 @@ META_JS = r"""
 """
 
 
-# Mode padat: kotak dari judul (h1) sampai gambar utama + caption.
+# Compact mode: box from the headline (h1) down to the main photo and its caption.
 COMPACT_JS = r"""
 (margin) => {
   const h1 = window.__klipH1;
   if (!h1) return null;
   const sy = window.scrollY, R = el => { const r = el.getBoundingClientRect(); return {l: r.left, t: r.top + sy, r: r.right, b: r.bottom + sy}; };
   const hb = R(h1);
-  // gambar utama: gambar besar pertama di bawah judul
+  // main photo: the first large image below the headline
   let img = null;
   for (const im of document.querySelectorAll('img, picture, video, iframe[src*="youtube"]')) {
     const b = R(im), w = b.r - b.l, h = b.b - b.t;
@@ -156,12 +155,12 @@ COMPACT_JS = r"""
   let box = {...hb};
   if (img) {
     let ib = R(img);
-    // judul yang lebih lebar dari kolom artikel (mis. Kompas): bungkus selebar kolom gambar
+    // headline wider than the article column (e.g. Kompas): wrap it to the photo's width
     if (hb.r > ib.r + 20) { h1.style.setProperty('max-width', (ib.r - hb.l) + 'px', 'important'); }
     const hb2 = R(h1); ib = R(img);
     let bottom = ib.b;
     const overlap = b => b.r > ib.l + 20 && b.l < ib.r - 20;
-    // caption: figcaption / elemen "caption" / teks pendek tepat di bawah gambar
+    // caption: figcaption, a "caption" element, or short text right below the photo
     const fig = img.closest('figure');
     if (fig) { const fb = R(fig); if (fb.b - ib.b < 150) bottom = Math.max(bottom, fb.b); }
     for (const c of document.querySelectorAll('figcaption, [class*="caption" i], [class*="keterangan" i], [class*="desc" i], p, span, div')) {
@@ -256,7 +255,7 @@ def shoot(page, url, args, outdir: Path):
         if target != url and (resp is None or resp.status >= 400):
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
     except PWTimeout:
-        pass  # tetap coba screenshot yang sudah termuat
+        pass  # still screenshot whatever has loaded
     try:
         page.wait_for_load_state("load", timeout=15000)
     except PWTimeout:
@@ -264,17 +263,17 @@ def shoot(page, url, args, outdir: Path):
     page.add_style_tag(content=HIDE_CSS)
     page.wait_for_timeout(1500)
     page.evaluate(CLEAN_JS)
-    # gulir pelan supaya gambar lazy-load muncul, lalu kembali ke atas
+    # scroll down slowly so lazy-loaded images appear, then back to the top
     page.evaluate("""async () => { for (let y = 0; y < Math.min(document.body.scrollHeight, 6000); y += 800) { window.scrollTo({top: y, behavior: "instant"}); await new Promise(r => setTimeout(r, 150)); } window.scrollTo({top: 0, behavior: "instant"}); }""")
     page.wait_for_timeout(800)
-    page.evaluate(CLEAN_JS)  # popup yang muncul belakangan
+    page.evaluate(CLEAN_JS)  # pop-ups that appear late
 
     meta = page.evaluate(META_JS)
     d = parse_date(meta.get("date")) or date_from_url(url)
     tanggal = d or date.today()
     media = media_name(url)
     title = (meta.get("title") or "").strip()
-    # buang "- Kompas.com" dsb di ujung judul
+    # drop " - Kompas.com" and similar from the end of the title
     title = re.sub(r"\s*[|\-–—]\s*[^|\-–—]{2,30}$", "", title) if len(title) > 40 else title
 
     folder = outdir / tanggal.isoformat() / slugify(media, 30)
@@ -285,11 +284,11 @@ def shoot(page, url, args, outdir: Path):
     while png.exists() and not args.overwrite:
         png = folder / f"{base}-{n}.png"; n += 1
 
-    if args.mode == "padat":
+    if args.mode == "compact":
         box = page.evaluate(COMPACT_JS, 6)
         if box and box["width"] > 200 and box["height"] > 100:
             raw = page.screenshot(full_page=True, clip=box)
-        else:  # judul tidak ketemu: ambil bagian atas halaman
+        else:  # no headline found: take the top of the page
             raw = page.screenshot(clip={"x": 0, "y": 0, "width": 1280, "height": 1000})
         foot = "" if args.no_label else (
             f'<div class="f"><b>{html.escape(media)}</b> &nbsp;·&nbsp; {tanggal:%d-%m-%Y} &nbsp;·&nbsp; {html.escape(url)}</div>')
@@ -301,7 +300,7 @@ def shoot(page, url, args, outdir: Path):
         canvas.close()
         return finish(args, page, png, d, media, title)
 
-    # mode halaman: potong area tetap mulai sedikit di atas judul (h1)
+    # page mode: fixed-size crop starting just above the headline (h1)
     y = max(0, int(meta["h1Top"]) - args.margin) if meta.get("h1Top") is not None else 0
     page_h = page.evaluate("Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)")
     y = max(0, min(y, page_h - args.height))
@@ -321,38 +320,39 @@ def finish(args, page, png, d, media, title):
         page.screenshot(path=str(fp), full_page=True)
         full = str(fp.resolve())
 
-    return {"tanggal_terbit": "" if d is None else d.isoformat(), "media": media, "judul": title,
+    return {"published": "" if d is None else d.isoformat(), "outlet": media, "headline": title,
             "file": str(png.resolve()), "file_full": full}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Screenshot berita dari daftar link, ukuran seragam.")
-    ap.add_argument("links", type=Path, help="file .txt (1 link per baris) atau .csv (kolom url)")
-    ap.add_argument("--out", type=Path, default=HERE / "hasil", help="folder hasil (default: kliping/hasil)")
-    ap.add_argument("--mode", choices=["padat", "halaman"], default="padat",
-                    help="padat = judul + gambar utama (default); halaman = potongan halaman 1280x1600")
-    ap.add_argument("--width", type=int, help="lebar gambar (default padat 1200, halaman 1280)")
-    ap.add_argument("--height", type=int, help="tinggi gambar (default padat 1000, halaman 1600)")
-    ap.add_argument("--no-label", action="store_true", help="mode padat: tanpa baris media/tanggal/link di bawah")
-    ap.add_argument("--margin", type=int, default=60, help="jarak judul dari tepi atas (px)")
-    ap.add_argument("--full", action="store_true", help="juga simpan screenshot satu artikel penuh")
-    ap.add_argument("--no-all", action="store_true", help="jangan pakai versi satu-halaman (?page=all)")
-    ap.add_argument("--overwrite", action="store_true", help="timpa file dengan nama sama")
-    ap.add_argument("--job-log", type=Path, help="tambahan: tulis hasil run ini juga ke CSV ini")
-    ap.add_argument("--show", action="store_true", help="tampilkan jendela Chrome (bukan headless)")
+    ap = argparse.ArgumentParser(description="Kliping Berita: same-size screenshots of news articles from a list of links.")
+    ap.add_argument("links", type=Path, help=".txt (one link per line) or .csv (url column)")
+    ap.add_argument("--out", type=Path, default=HERE / "output", help="output folder (default: ./output)")
+    ap.add_argument("--mode", choices=["compact", "page", "padat", "halaman"], default="compact",
+                    help="compact = headline + main photo, 1200x1000 (default); page = page crop, 1280x1600")
+    ap.add_argument("--width", type=int, help="image width (default: compact 1200, page 1280)")
+    ap.add_argument("--height", type=int, help="image height (default: compact 1000, page 1600)")
+    ap.add_argument("--no-label", action="store_true", help="compact mode: leave out the outlet/date/link line at the bottom")
+    ap.add_argument("--margin", type=int, default=60, help="page mode: space above the headline (px)")
+    ap.add_argument("--full", action="store_true", help="also save a screenshot of the whole article")
+    ap.add_argument("--no-all", action="store_true", help="do not switch to the single-page version (?page=all)")
+    ap.add_argument("--overwrite", action="store_true", help="overwrite files with the same name")
+    ap.add_argument("--job-log", type=Path, help="also write this run's rows to this CSV (used by the web page)")
+    ap.add_argument("--show", action="store_true", help="show the Chrome window")
     args = ap.parse_args()
-    args.width = args.width or (1200 if args.mode == "padat" else 1280)
-    args.height = args.height or (1000 if args.mode == "padat" else 1600)
+    args.mode = {"padat": "compact", "halaman": "page"}.get(args.mode, args.mode)  # Indonesian aliases
+    args.width = args.width or (1200 if args.mode == "compact" else 1280)
+    args.height = args.height or (1000 if args.mode == "compact" else 1600)
 
     links = read_links(args.links)
     if not links:
-        sys.exit(f"Tidak ada link di {args.links}")
+        sys.exit(f"No links found in {args.links}")
     args.out.mkdir(parents=True, exist_ok=True)
-    log_path = args.out / "kliping.csv"
+    log_path = args.out / "clippings.csv"
     new_log = not log_path.exists()
-    fields = ["waktu_ambil", "link", "media", "tanggal_terbit", "judul", "file", "file_full", "status"]
+    fields = ["captured", "link", "outlet", "published", "headline", "file", "file_full", "status"]
 
-    print(f"{len(links)} link → {args.out}  (ukuran {args.width}x{args.height})")
+    print(f"{len(links)} links → {args.out}  ({args.width}x{args.height}, {args.mode})")
     ok = 0
     with sync_playwright() as p, open(log_path, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
@@ -367,23 +367,23 @@ def main():
         except Exception:
             browser = p.chromium.launch(headless=not args.show)
         ctx = browser.new_context(
-            viewport={"width": 1280, "height": 1600} if args.mode == "padat" else {"width": args.width, "height": args.height},
-            device_scale_factor=2 if args.mode == "padat" else 1,
+            viewport={"width": 1280, "height": 1600} if args.mode == "compact" else {"width": args.width, "height": args.height},
+            device_scale_factor=2 if args.mode == "compact" else 1,
             locale="id-ID", timezone_id="Asia/Jakarta",
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
         )
         ctx.route("**/*", lambda r: r.abort() if AD_HOSTS.search(urlparse(r.request.url).netloc) else r.continue_())
         for i, url in enumerate(links, 1):
             page = ctx.new_page()
-            row = {"waktu_ambil": datetime.now().strftime("%Y-%m-%d %H:%M"), "link": url}
+            row = {"captured": datetime.now().strftime("%Y-%m-%d %H:%M"), "link": url}
             t0 = time.time()
             try:
                 row.update(shoot(page, url, args, args.out))
                 row["status"] = "ok"; ok += 1
-                print(f"[{i}/{len(links)}] ok  {row['media']:<16} {time.time()-t0:4.0f}s  {Path(row['file']).name}")
+                print(f"[{i}/{len(links)}] ok      {row['outlet']:<16} {time.time()-t0:4.0f}s  {Path(row['file']).name}")
             except Exception as e:
-                row.update({"media": media_name(url), "status": f"gagal: {str(e).splitlines()[0][:150]}"})
-                print(f"[{i}/{len(links)}] GAGAL {url}\n      {row['status']}")
+                row.update({"outlet": media_name(url), "status": f"failed: {str(e).splitlines()[0][:150]}"})
+                print(f"[{i}/{len(links)}] FAILED  {url}\n      {row['status']}")
             w.writerow(row); fh.flush()
             if jw:
                 jw.writerow(row); jfh.flush()
@@ -391,7 +391,7 @@ def main():
         browser.close()
         if jfh:
             jfh.close()
-    print(f"Selesai: {ok}/{len(links)} berhasil. Daftar kliping: {log_path}")
+    print(f"Done: {ok}/{len(links)} saved. Clipping list: {log_path}")
 
 
 if __name__ == "__main__":

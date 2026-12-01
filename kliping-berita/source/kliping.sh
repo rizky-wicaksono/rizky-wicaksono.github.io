@@ -1,5 +1,5 @@
 #!/bin/bash
-# Satu perintah: ./kliping.sh links.txt   (opsi: --mode halaman --full --show ...)
+# One command: ./kliping.sh links.txt   (options: --mode page, --full, --show; see --help)
 DIR="$(cd "$(dirname "$0")" && pwd)"
 "$DIR/setup.sh" || exit 1
 exec "$DIR/.venv/bin/python" "$DIR/kliping.py" "$@"
