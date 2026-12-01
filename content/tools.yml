@@ -89,3 +89,23 @@ tools:
     - Gratis
     - Jalan di browser
     - Sebelum dan sesudah
+- name: Kliping Berita
+  url: /kliping-berita/
+  slug: kliping-berita
+  icons:
+  - news
+  - camera
+  english:
+    kinds: News clippings · PNG · CSV
+    desc: Paste a list of news links and get a same-size screenshot of each article's headline and main photo, filed by date and outlet, plus a CSV clipping list. A free download that runs on your Mac.
+    tags:
+    - Free
+    - Runs on your Mac
+    - No AI
+  indonesian:
+    kinds: Kliping berita · PNG · CSV
+    desc: Paste daftar link berita, lalu dapatkan screenshot judul dan foto utama tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV. Unduhan gratis yang jalan di Mac Anda.
+    tags:
+    - Gratis
+    - Jalan di Mac
+    - Tanpa AI

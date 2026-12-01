@@ -664,7 +664,7 @@ content:
       - name: icons
         label: Ikon / Icons
         type: string
-        description: 'Pilih dari: pdf, video, audio, notes, check, qr, print, doc, eraser. / Choose from: pdf, video, audio, notes, check, qr, print, doc, eraser.'
+        description: 'Pilih dari: pdf, video, audio, notes, check, qr, print, doc, eraser, news, camera. / Choose from: pdf, video, audio, notes, check, qr, print, doc, eraser, news, camera.'
         list: true
       - name: guides
         label: Tautan panduan / Guide links
