@@ -89,9 +89,9 @@ tools:
     - Gratis
     - Jalan di browser
     - Sebelum dan sesudah
-- name: Kliping Berita
-  url: /kliping-berita/
-  slug: kliping-berita
+- name: News Clipper
+  url: /news-clipper/
+  slug: news-clipper
   icons:
   - news
   - camera

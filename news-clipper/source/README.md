@@ -1,15 +1,15 @@
-# Kliping Berita
+# News Clipper (Kliping Berita)
 
 Same-size screenshots of news articles from a list of links, plus a CSV clipping list.
 Runs on your own Mac with Google Chrome. No AI, no account, nothing is uploaded anywhere.
 
-Made by Rizky Wicaksono · https://rizky-wicaksono.github.io/kliping-berita/
+Made by Rizky Wicaksono · https://rizky-wicaksono.github.io/news-clipper/
 Bahasa Indonesia: see [below](#bahasa-indonesia).
 
 ## Use it in your browser
 
 1. Unzip, for example into Documents.
-2. Right-click **Kliping Berita.command** → **Open** → **Open**. macOS asks once because the file came from the internet.
+2. Right-click **News Clipper.command** → **Open** → **Open**. macOS asks once because the file came from the internet.
    The first run sets itself up (1-2 minutes).
 3. Your browser opens http://localhost:8010. Paste news links, one per line, and click **Take screenshots**.
 4. Results appear as a gallery. Click **Download ZIP** (images + CSV) or **CSV**.
@@ -18,8 +18,8 @@ Needs: macOS, Python 3 (`python3`) and Google Chrome. Without Chrome, Chromium i
 
 ## Use it in the Terminal
 
-    cd ~/Documents/kliping-berita
-    ./kliping.sh links.txt
+    cd ~/Documents/news-clipper
+    ./clipper.sh links.txt
 
 - `links.txt`: one link per line. A `.csv` with a `url` or `link` column also works.
 - Images: `output/<publish date>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png`
@@ -48,10 +48,10 @@ or photos. Paywalled articles show only what a visitor without a login sees.
 
 ## Files
 
-    Kliping Berita.command   browser version (double-click, or right-click → Open the first time)
-    kliping.sh               Terminal version
+    News Clipper.command   browser version (double-click, or right-click → Open the first time)
+    clipper.sh               Terminal version
     setup.sh                 one-time setup (Python environment + Playwright)
-    kliping.py               the screenshot engine
+    clipper.py               the screenshot engine
     web.py                   local web page for the browser version (localhost:8010, reachable from this Mac only)
     example_links.txt        example list of links
 
@@ -59,13 +59,13 @@ or photos. Paywalled articles show only what a visitor without a login sees.
 
 ## Bahasa Indonesia
 
-Screenshot berita dari daftar link, semua dengan ukuran yang sama, plus daftar kliping CSV.
+Kliping berita: screenshot berita dari daftar link, semua dengan ukuran yang sama, plus daftar kliping CSV.
 Jalan di Mac Anda sendiri dengan Google Chrome. Tanpa AI, tanpa akun, tidak ada yang diunggah ke mana pun.
 
 **Lewat browser**
 
 1. Ekstrak zip, misalnya ke folder Dokumen.
-2. Klik kanan **Kliping Berita.command** → **Open** → **Open**. macOS bertanya sekali karena file diunduh dari internet.
+2. Klik kanan **News Clipper.command** → **Open** → **Open**. macOS bertanya sekali karena file diunduh dari internet.
    Saat pertama jalan, alat ini menyiapkan dirinya sendiri (1-2 menit).
 3. Browser membuka http://localhost:8010. Tombol **ID** di kanan atas mengganti bahasa. Paste link berita, satu per baris, lalu klik **Ambil screenshot**.
 4. Hasil tampil sebagai galeri. Klik **Download ZIP** (gambar + CSV) atau **CSV**.
@@ -74,8 +74,8 @@ Butuh: macOS, Python 3 (`python3`), dan Google Chrome. Kalau Chrome tidak ada, C
 
 **Lewat Terminal**
 
-    cd ~/Documents/kliping-berita
-    ./kliping.sh links.txt
+    cd ~/Documents/news-clipper
+    ./clipper.sh links.txt
 
 Hasil ada di folder `output/<tanggal terbit>/<media>/`, daftar klipingnya di `output/clippings.csv`.
 Pilihan mode: `--mode compact` (padat: judul + foto utama + keterangan, 1200x1000, bawaan) atau `--mode page`

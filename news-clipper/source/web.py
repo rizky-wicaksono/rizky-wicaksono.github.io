@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Kliping Berita web page: paste links, get screenshots, download a ZIP. Runs on this Mac only.
+"""News Clipper web page: paste links, get screenshots, download a ZIP. Runs on this Mac only.
 
-    Double-click "Kliping Berita.command" (or: .venv/bin/python web.py)
+    Double-click "News Clipper.command" (or: .venv/bin/python web.py)
     then open http://localhost:8010
 """
 import csv, io, json, subprocess, sys, threading, time, webbrowser, zipfile
@@ -40,7 +40,7 @@ def start_job(links, mode, label):
     (d / "links.txt").write_text("\n".join(links) + "\n")
     (d / "meta.json").write_text(json.dumps({"total": len(links), "mode": mode, "label": label,
                                              "created": datetime.now().strftime("%d-%m-%Y %H:%M")}))
-    cmd = [sys.executable, str(HERE / "kliping.py"), str(d / "links.txt"), "--out", str(OUT),
+    cmd = [sys.executable, str(HERE / "clipper.py"), str(d / "links.txt"), "--out", str(OUT),
            "--mode", mode, "--job-log", str(d / "clippings.csv")]
     if not label:
         cmd.append("--no-label")
@@ -49,7 +49,7 @@ def start_job(links, mode, label):
 
 
 PAGE = r"""<!doctype html><html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Kliping Berita</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>News Clipper</title>
 <style>
 :root{--bg:#f6f6f4;--card:#fff;--ink:#1b1b1b;--mute:#6b6b6b;--line:#e3e3df;--acc:#1f5eff;--bad:#c62828}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -76,7 +76,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 </style></head><body><main>
-<div class="top"><h1>Kliping Berita</h1><div class="langs" role="group" aria-label="Language / Bahasa"><button data-l="en" aria-pressed="true">EN</button><button data-l="id" aria-pressed="false">ID</button></div></div>
+<div class="top"><h1>News Clipper</h1><div class="langs" role="group" aria-label="Language / Bahasa"><button data-l="en" aria-pressed="true">EN</button><button data-l="id" aria-pressed="false">ID</button></div></div>
 <p class="sub" data-i="sub"></p>
 <div class="card">
 <textarea id="links" placeholder="https://nasional.kompas.com/read/...&#10;https://www.detik.com/...&#10;..."></textarea>
@@ -188,7 +188,7 @@ def main():
     JOBS.mkdir(parents=True, exist_ok=True)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
     url = f"http://localhost:{PORT}"
-    print(f"Kliping Berita is running at {url}  (Ctrl+C to stop)")
+    print(f"News Clipper is running at {url}  (Ctrl+C to stop)")
     if "--no-open" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

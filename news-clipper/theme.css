@@ -1,4 +1,4 @@
-/* Kliping Berita theme (same file as the other tools' theme.css).
+/* News Clipper theme (same file as the other tools' theme.css).
    Matches rizky-wicaksono.github.io: Manrope, ink black and warm paper, sky-blue pill buttons, dark top bar and footer.
    Every colour is a token below, so the look can change in one place. Each tool page keeps its own layout CSS
    and links this file after it, so these rules win where both set the same thing. */

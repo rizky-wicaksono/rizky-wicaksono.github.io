@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Kliping Berita: same-size screenshots of news articles from a list of links.
+"""News Clipper: same-size screenshots of news articles from a list of links.
 
 Usage:
-    ./kliping.sh links.txt                  # one link per line
-    ./kliping.sh links.csv                  # CSV with a "url" (or "link") column; other columns are ignored
-    ./kliping.sh links.txt --mode page      # fixed page crop instead of headline + photo
-    ./kliping.sh links.txt --full           # also save the whole article as one long image
+    ./clipper.sh links.txt                  # one link per line
+    ./clipper.sh links.csv                  # CSV with a "url" (or "link") column; other columns are ignored
+    ./clipper.sh links.txt --mode page      # fixed page crop instead of headline + photo
+    ./clipper.sh links.txt --full           # also save the whole article as one long image
 
 Output:
     output/<YYYY-MM-DD>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png
@@ -325,7 +325,7 @@ def finish(args, page, png, d, media, title):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Kliping Berita: same-size screenshots of news articles from a list of links.")
+    ap = argparse.ArgumentParser(description="News Clipper: same-size screenshots of news articles from a list of links.")
     ap.add_argument("links", type=Path, help=".txt (one link per line) or .csv (url column)")
     ap.add_argument("--out", type=Path, default=HERE / "output", help="output folder (default: ./output)")
     ap.add_argument("--mode", choices=["compact", "page", "padat", "halaman"], default="compact",

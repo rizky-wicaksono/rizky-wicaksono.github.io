@@ -1,5 +1,5 @@
 #!/bin/bash
-# First-run setup, called by kliping.sh and "Kliping Berita.command". Makes a private Python
+# First-run setup, called by clipper.sh and "News Clipper.command". Makes a private Python
 # environment in .venv with Playwright; downloads Chromium only if Google Chrome is missing.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -x "$DIR/.venv/bin/python" ] && exit 0
