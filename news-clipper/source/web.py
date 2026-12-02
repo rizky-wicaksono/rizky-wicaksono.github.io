@@ -95,20 +95,30 @@ def start_job(links, mode, label):
     return jid
 
 
+PICK_JS = """
+ObjC.import('Cocoa');
+$.NSApplication.sharedApplication;
+$.NSApp.setActivationPolicy($.NSApplicationActivationPolicyAccessory);
+$.NSRunningApplication.currentApplication.activateWithOptions($.NSApplicationActivateIgnoringOtherApps);
+const a = Application.currentApplication(); a.includeStandardAdditions = true;
+const opts = {withPrompt: "Where should News Clipper save screenshots?"};
+const start = %s;
+if (start) opts.defaultLocation = Path(start);
+a.chooseFolder(opts).toString();
+"""
+
+
 def choose_folder():
-    cur = str(out_dir())
-    script = ['tell me to activate',
-              f'POSIX path of (choose folder with prompt "Where should News Clipper save screenshots?" default location (POSIX file "{cur}" as alias))']
+    """Native macOS folder picker. The script brings its dialog to the front; run from a background app it
+    would otherwise open behind the browser and look like a button that does nothing."""
+    cur = out_dir()
+    start = json.dumps(str(cur) if cur.exists() else (str(cur.parent) if cur.parent.exists() else ""))
     try:
-        r = subprocess.run(["osascript", *sum((["-e", l] for l in script), [])], capture_output=True, text=True, timeout=600)
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", PICK_JS % start], capture_output=True, text=True, timeout=900)
     except subprocess.TimeoutExpired:
         return None
-    if r.returncode != 0:  # cancelled, or the default location does not exist yet: retry without it
-        r = subprocess.run(["osascript", "-e", "tell me to activate", "-e",
-                            'POSIX path of (choose folder with prompt "Where should News Clipper save screenshots?")'],
-                           capture_output=True, text=True, timeout=600)
-        if r.returncode != 0:
-            return None
+    if r.returncode != 0:  # cancelled (or no dialog possible)
+        return None
     p = r.stdout.strip().rstrip("/")
     return p or None
 
