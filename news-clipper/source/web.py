@@ -15,6 +15,7 @@ from urllib.parse import urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, "frozen", False)  # running inside News Clipper.app
 PORT = int(os.environ.get("NEWS_CLIPPER_PORT", "8010"))
+VERSION = "1.3"  # bump when the app changes: a newer copy replaces an older one that is still running
 SUPPORT = Path.home() / "Library" / "Application Support" / "News Clipper"
 SETTINGS_FILE = SUPPORT / "settings.json"
 JOBS = SUPPORT / "jobs"
@@ -326,6 +327,8 @@ class H(BaseHTTPRequestHandler):
             f = FONT_DIR / parts[1]
             if f.is_file():
                 return self.send(200, f.read_bytes(), "font/woff2", {"Cache-Control": "max-age=86400"})
+        if u.path == "/api/version":
+            return self.send(200, {"version": VERSION})
         if u.path == "/api/settings":
             s = load_settings()
             return self.send(200, {k: s[k] for k in ("folder", "mode", "label")})
@@ -408,13 +411,39 @@ def make_server():
     return ThreadingHTTPServer(("127.0.0.1", PORT), H)
 
 
+def replace_old_instance():
+    """Port busy: if the running copy is older than this one, ask it to quit so this version takes over."""
+    import urllib.request
+    base = f"http://127.0.0.1:{PORT}"
+    try:
+        with urllib.request.urlopen(base + "/api/version", timeout=2) as r:
+            if json.loads(r.read()).get("version") == VERSION:
+                return False  # same version already running
+    except Exception:
+        pass  # no /api/version: an older copy
+    try:
+        urllib.request.urlopen(urllib.request.Request(base + "/api/quit", data=b"{}", method="POST"), timeout=2)
+    except Exception:
+        pass
+    for _ in range(20):
+        time.sleep(0.25)
+        try:
+            ThreadingHTTPServer(("127.0.0.1", PORT), H).server_close()
+            return True
+        except OSError:
+            continue
+    return False
+
+
 def main():
     url = f"http://localhost:{PORT}"
     try:
         srv = make_server()
-    except OSError:  # already running: just show it
-        webbrowser.open(url)
-        return
+    except OSError:
+        if not replace_old_instance():  # same version already running: just show it
+            webbrowser.open(url)
+            return
+        srv = make_server()
     print(f"News Clipper is running at {url}  (Ctrl+C to stop)")
     if "--no-open" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
