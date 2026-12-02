@@ -324,7 +324,17 @@ def finish(args, page, png, d, media, title):
             "file": str(png.resolve()), "file_full": full}
 
 
-def main():
+def install_chromium():
+    """No Google Chrome and no Chromium yet: download Chromium once with Playwright's own installer."""
+    import subprocess
+    from playwright._impl._driver import compute_driver_executable, get_driver_env
+    drv = compute_driver_executable()
+    cmd = list(drv) if isinstance(drv, (tuple, list)) else [str(drv)]
+    print("Google Chrome not found, downloading Chromium (once)...", flush=True)
+    subprocess.run([*map(str, cmd), "install", "chromium"], env=get_driver_env(), check=True)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description="News Clipper: same-size screenshots of news articles from a list of links.")
     ap.add_argument("links", type=Path, help=".txt (one link per line) or .csv (url column)")
     ap.add_argument("--out", type=Path, default=HERE / "output", help="output folder (default: ./output)")
@@ -339,7 +349,7 @@ def main():
     ap.add_argument("--overwrite", action="store_true", help="overwrite files with the same name")
     ap.add_argument("--job-log", type=Path, help="also write this run's rows to this CSV (used by the web page)")
     ap.add_argument("--show", action="store_true", help="show the Chrome window")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     args.mode = {"padat": "compact", "halaman": "page"}.get(args.mode, args.mode)  # Indonesian aliases
     args.width = args.width or (1200 if args.mode == "compact" else 1280)
     args.height = args.height or (1000 if args.mode == "compact" else 1600)
@@ -365,7 +375,11 @@ def main():
         try:
             browser = p.chromium.launch(channel="chrome", headless=not args.show)
         except Exception:
-            browser = p.chromium.launch(headless=not args.show)
+            try:
+                browser = p.chromium.launch(headless=not args.show)
+            except Exception:
+                install_chromium()
+                browser = p.chromium.launch(headless=not args.show)
         ctx = browser.new_context(
             viewport={"width": 1280, "height": 1600} if args.mode == "compact" else {"width": args.width, "height": args.height},
             device_scale_factor=2 if args.mode == "compact" else 1,
