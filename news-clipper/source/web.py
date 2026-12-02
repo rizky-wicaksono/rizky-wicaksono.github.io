@@ -15,8 +15,8 @@ from urllib.parse import urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, "frozen", False)  # running inside News Clipper.app
 PORT = int(os.environ.get("NEWS_CLIPPER_PORT", "8010"))
-VERSION = "1.3"  # bump when the app changes: a newer copy replaces an older one that is still running
-SUPPORT = Path.home() / "Library" / "Application Support" / "News Clipper"
+VERSION = "1.4"  # bump when the app changes: a newer copy replaces an older one that is still running
+SUPPORT = Path(os.environ.get("NEWS_CLIPPER_SUPPORT") or Path.home() / "Library" / "Application Support" / "News Clipper")  # env override is for tests
 SETTINGS_FILE = SUPPORT / "settings.json"
 JOBS = SUPPORT / "jobs"
 FONT_DIR = Path(getattr(sys, "_MEIPASS", HERE)) / "fonts"
@@ -176,7 +176,7 @@ a{color:var(--acc);font-weight:700}a.lnk{cursor:pointer;font-size:14px}
 .foot{background:var(--dark);color:var(--dmute);border-top:1px solid var(--dline);font-size:14px;margin-top:20px}
 .foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:26px 32px}.foot p{margin:0}
 .foot a{color:#fff;font-weight:700;text-decoration-color:var(--cta);text-underline-offset:3px}.foot a:hover{text-decoration-thickness:2px}
-.foot ul{display:flex;gap:8px 20px;list-style:none;margin:0;padding:0}.foot li a{color:#d8d8d3;font-weight:600}
+.foot .ver{white-space:nowrap}.foot ul{display:flex;gap:8px 20px;list-style:none;margin:0;padding:0}.foot li a{color:#d8d8d3;font-weight:600}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:92vh;display:block;border-radius:8px}dialog::backdrop{background:rgba(0,0,0,.75)}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:.95}
 </style></head><body>
@@ -218,7 +218,7 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
   </section>
 </div>
 <footer class="foot"><div class="in">
-  <p><span data-i="made"></span> <a href="https://rizky-wicaksono.github.io/" target="_blank" rel="noopener">Rizky Wicaksono</a>, <span data-i="role"></span></p>
+  <p><span data-i="made"></span> <a href="https://rizky-wicaksono.github.io/" target="_blank" rel="noopener">Rizky Wicaksono</a>, <span data-i="role"></span> · <span class="ver">v{{VERSION}}</span></p>
   <ul><li><a href="https://rizky-wicaksono.github.io/news-clipper/" target="_blank" rel="noopener" data-i="about"></a></li><li><a href="https://rizky-wicaksono.github.io/tools/" target="_blank" rel="noopener" data-i="tools"></a></li></ul>
 </div></footer>
 <dialog id="dlg"><img id="big" alt=""></dialog><div class="toast" id="toast"></div>
@@ -322,7 +322,7 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         parts = u.path.strip("/").split("/")
         if u.path == "/":
-            return self.send(200, PAGE, "text/html; charset=utf-8")
+            return self.send(200, PAGE.replace("{{VERSION}}", VERSION), "text/html; charset=utf-8")
         if parts[0] == "fonts" and len(parts) == 2 and parts[1].endswith(".woff2") and "/" not in parts[1]:
             f = FONT_DIR / parts[1]
             if f.is_file():
