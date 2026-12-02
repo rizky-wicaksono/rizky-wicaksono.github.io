@@ -11,7 +11,7 @@ Output:
     output/<YYYY-MM-DD>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png
     output/clippings.csv   (captured, link, outlet, published, headline, file, status), appended on every run
 """
-import argparse, base64, csv, html, json, re, sys, time, unicodedata
+import argparse, base64, csv, html, json, os, json, re, sys, time, unicodedata
 from datetime import datetime, date
 from pathlib import Path
 from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse
@@ -189,6 +189,111 @@ html,body{margin:0;background:#fff;font-family:-apple-system,Helvetica,Arial,san
 </style></head><body><div class="c"><div class="m"><img src="data:image/png;base64,%(img)s"></div>%(foot)s</div></body></html>"""
 
 
+# Outlet logo for the top of the compact clipping.
+LOGO_FIND_JS = r"""
+() => {
+  const sel = 'header img, header svg, nav img, [class*="logo" i] img, [class*="logo" i] svg, a[class*="logo" i], [class*="brand" i] img, [id*="logo" i] img, [id*="logo" i] svg, a[href="/"] img, a[href="/"] svg, a[href*="//www."] img, img[alt*="logo" i], img[src*="logo" i], img[class*="logo" i]';
+  let best = null;
+  for (const el of document.querySelectorAll(sel)) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 60 || r.height < 18 || r.top > 280 || r.top < -2 || r.height > 130 || r.width > 460) continue;
+    const s = getComputedStyle(el);
+    if (s.visibility === 'hidden' || parseFloat(s.opacity) === 0) continue;
+    const tag = ((el.getAttribute('src') || '') + ' ' + (el.getAttribute('alt') || '') + ' ' + (el.className && el.className.toString() || '') + ' ' + (el.closest('a') ? el.closest('a').href : '')).toLowerCase();
+    if (/(banner|iklan|advert|\bads?\b|langganan|promo|sponsor|subscribe|berlangganan|koran)/.test(tag)) continue;
+    // prefer the largest logo-like box near the top
+    const score = r.width * r.height - r.top * 40;
+    if (!best || score > best.score) best = {score, x: r.left, y: r.top + window.scrollY, w: r.width, h: r.height};
+  }
+  return best;
+}
+"""
+
+USER_LOGOS = Path(os.environ.get("NEWS_CLIPPER_LOGOS") or Path.home() / "Library" / "Application Support" / "News Clipper" / "logos")
+BUNDLED_LOGOS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "logos"
+
+
+def logo_domains(host):
+    host = host.lower().removeprefix("www.")
+    parts = host.split(".")
+    return [".".join(parts[i:]) for i in range(len(parts) - 1)]  # news.republika.co.id, republika.co.id, co.id
+
+
+def find_logo_file(host):
+    """1) a logo you put in the logos folder, 2) a bundled logo, 3) one saved from an earlier run."""
+    for folder in (USER_LOGOS, BUNDLED_LOGOS, USER_LOGOS / "auto"):
+        for dom in logo_domains(host):
+            for ext in ("png", "jpg", "jpeg", "webp", "svg"):
+                f = folder / f"{dom}.{ext}"
+                if f.is_file():
+                    return f
+    return None
+
+
+def live_logo(page):
+    """Screenshot the logo as the site draws it (with the header's own background), or None."""
+    box = page.evaluate(LOGO_FIND_JS)
+    if not box:
+        return None
+    pad = 12
+    clip = {"x": max(0, box["x"] - pad), "y": max(0, box["y"] - pad), "width": box["w"] + 2 * pad, "height": box["h"] + 2 * pad}
+    try:
+        return page.screenshot(full_page=True, clip=clip)
+    except Exception:
+        return None
+
+
+def logo_data_url(path):
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "svg": "image/svg+xml"}[path.suffix.lstrip(".").lower()]
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+CANVAS_LOGO_HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff;font-family:-apple-system,Helvetica,Arial,sans-serif}
+.c{width:%(w)dpx;height:%(h)dpx;box-sizing:border-box;display:flex;flex-direction:column}
+.l{flex:none;height:128px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e3e3e3}
+.l img{display:block;border-radius:6px}
+.l span{font-weight:800;font-size:38px;color:#0a0a0a;letter-spacing:-.01em}
+.m{flex:1;min-height:0;padding:26px 26px 0;display:flex;justify-content:center;align-items:flex-start}
+.m img{max-width:100%%;max-height:100%%;object-fit:contain}
+.f{flex:none;margin:14px 26px 0;padding:11px 0 20px;border-top:1px solid #ddd;font-size:15px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f b{color:#111}
+</style></head><body><div class="c"><div class="l">%(logo)s</div><div class="m"><img src="data:image/png;base64,%(img)s"></div>%(foot)s</div>
+<script>
+// Even out the logos: trim the empty margin, then scale to the same visual weight (area), within a width and height cap.
+(async () => {
+  const el = document.getElementById("logo");
+  if (el) {
+    try {
+      await el.decode();
+      const w = el.naturalWidth || 300, h = el.naturalHeight || 80;
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(el, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data;
+      const px = (i) => [d[i], d[i+1], d[i+2], d[i+3]];
+      let bg = px(0); if (bg[3] < 20) bg = [255, 255, 255, 255];
+      const diff = (i) => { const a = d[i+3]; if (a < 20) return false; return Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]) > 60; };
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (diff((yy*w+xx)*4)) { if (xx<x0) x0=xx; if (xx>x1) x1=xx; if (yy<y0) y0=yy; if (yy>y1) y1=yy; }
+      if (x1 > x0 && y1 > y0) {
+        const dark = (bg[0]+bg[1]+bg[2]) < 600;           // a coloured/dark logo box keeps a little of its own background
+        const pad = dark ? Math.round(Math.min(w, h) * 0.12) : 0;
+        const sx = Math.max(0, x0 - pad), sy = Math.max(0, y0 - pad), sw = Math.min(w, x1 + pad + 1) - sx, sh = Math.min(h, y1 + pad + 1) - sy;
+        const o = document.createElement("canvas"); o.width = sw; o.height = sh;
+        const ox = o.getContext("2d"); ox.fillStyle = dark ? `rgb(${bg[0]},${bg[1]},${bg[2]})` : "#fff"; ox.fillRect(0, 0, sw, sh); ox.drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+        el.src = o.toDataURL("image/png"); await el.decode();
+      }
+      const tw = el.naturalWidth, th = el.naturalHeight;
+      let k = Math.sqrt(%(area)d / (tw * th));            // same area for every logo
+      k = Math.min(k, 400 / tw, 88 / th);                 // but never wider than 400px or taller than 88px
+      el.style.width = Math.round(tw * k) + "px"; el.style.height = Math.round(th * k) + "px";
+    } catch (e) {}
+  }
+  document.body.setAttribute("data-ready", "1");
+})();
+</script></body></html>"""
+
+
 def slugify(text: str, maxlen: int = 60) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
@@ -262,6 +367,18 @@ def shoot(page, url, args, outdir: Path):
         pass
     page.add_style_tag(content=HIDE_CSS)
     page.wait_for_timeout(1500)
+    logo_file = None
+    logo_png = None
+    if args.logo:
+        logo_file = find_logo_file(urlparse(url).netloc)
+        if logo_file is None:
+            logo_png = live_logo(page)  # the site's own header logo, before pop-ups and sticky bars are removed
+            if logo_png:
+                auto = USER_LOGOS / "auto"
+                auto.mkdir(parents=True, exist_ok=True)
+                dom = ".".join(urlparse(url).netloc.lower().removeprefix("www.").split(".")[-3:] if urlparse(url).netloc.lower().endswith((".co.id", ".or.id", ".go.id")) else urlparse(url).netloc.lower().removeprefix("www.").split(".")[-2:])
+                logo_file = auto / f"{dom}.png"
+                logo_file.write_bytes(logo_png)
     page.evaluate(CLEAN_JS)
     # scroll down slowly so lazy-loaded images appear, then back to the top
     page.evaluate("""async () => { for (let y = 0; y < Math.min(document.body.scrollHeight, 6000); y += 800) { window.scrollTo({top: y, behavior: "instant"}); await new Promise(r => setTimeout(r, 150)); } window.scrollTo({top: 0, behavior: "instant"}); }""")
@@ -276,7 +393,7 @@ def shoot(page, url, args, outdir: Path):
     # drop " - Kompas.com" and similar from the end of the title
     title = re.sub(r"\s*[|\-–—]\s*[^|\-–—]{2,30}$", "", title) if len(title) > 40 else title
 
-    folder = outdir / tanggal.isoformat() / slugify(media, 30)
+    folder = outdir / tanggal.isoformat()  # one folder per date; the outlet is in the file name
     folder.mkdir(parents=True, exist_ok=True)
     base = f"{tanggal:%Y%m%d}_{slugify(media, 30)}_{slugify(title)}"
     png = folder / f"{base}.png"
@@ -284,7 +401,7 @@ def shoot(page, url, args, outdir: Path):
     while png.exists() and not args.overwrite:
         png = folder / f"{base}-{n}.png"; n += 1
 
-    if args.mode == "compact":
+    if args.compact:
         box = page.evaluate(COMPACT_JS, 6)
         if box and box["width"] > 200 and box["height"] > 100:
             raw = page.screenshot(full_page=True, clip=box)
@@ -293,8 +410,14 @@ def shoot(page, url, args, outdir: Path):
         foot = "" if args.no_label else (
             f'<div class="f"><b>{html.escape(media)}</b> &nbsp;·&nbsp; {tanggal:%d-%m-%Y} &nbsp;·&nbsp; {html.escape(url)}</div>')
         canvas = page.context.browser.new_page(viewport={"width": args.width, "height": args.height}, device_scale_factor=1)
-        canvas.set_content(CANVAS_HTML % {"w": args.width, "h": args.height, "pad": 24,
-                                          "img": base64.b64encode(raw).decode(), "foot": foot})
+        if args.logo:
+            logo_html = (f'<img id="logo" src="{logo_data_url(logo_file)}">' if logo_file else f"<span>{html.escape(media)}</span>")
+            canvas.set_content(CANVAS_LOGO_HTML % {"w": args.width, "h": args.height, "logo": logo_html, "area": 11500,
+                                                   "img": base64.b64encode(raw).decode(), "foot": foot})
+            canvas.wait_for_selector("body[data-ready]", timeout=15000)
+        else:
+            canvas.set_content(CANVAS_HTML % {"w": args.width, "h": args.height, "pad": 24,
+                                              "img": base64.b64encode(raw).decode(), "foot": foot})
         canvas.wait_for_timeout(200)
         canvas.screenshot(path=str(png))
         canvas.close()
@@ -338,8 +461,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="News Clipper: same-size screenshots of news articles from a list of links.")
     ap.add_argument("links", type=Path, help=".txt (one link per line) or .csv (url column)")
     ap.add_argument("--out", type=Path, default=HERE / "output", help="output folder (default: ./output)")
-    ap.add_argument("--mode", choices=["compact", "page", "padat", "halaman"], default="compact",
-                    help="compact = headline + main photo, 1200x1000 (default); page = page crop, 1280x1600")
+    ap.add_argument("--mode", choices=["logo", "compact", "page", "padat", "halaman"], default="logo",
+                    help="logo = outlet logo + headline + main photo (default); compact = headline + main photo; page = page crop, 1280x1600")
     ap.add_argument("--width", type=int, help="image width (default: compact 1200, page 1280)")
     ap.add_argument("--height", type=int, help="image height (default: compact 1000, page 1600)")
     ap.add_argument("--no-label", action="store_true", help="compact mode: leave out the outlet/date/link line at the bottom")
@@ -351,8 +474,10 @@ def main(argv=None):
     ap.add_argument("--show", action="store_true", help="show the Chrome window")
     args = ap.parse_args(argv)
     args.mode = {"padat": "compact", "halaman": "page"}.get(args.mode, args.mode)  # Indonesian aliases
-    args.width = args.width or (1200 if args.mode == "compact" else 1280)
-    args.height = args.height or (1000 if args.mode == "compact" else 1600)
+    args.logo = args.mode == "logo"
+    args.compact = args.mode in ("logo", "compact")  # both crop the headline + main photo; "logo" adds the outlet logo on top
+    args.width = args.width or (1200 if args.compact else 1280)
+    args.height = args.height or ((1120 if args.logo else 1000) if args.compact else 1600)
 
     links = read_links(args.links)
     if not links:
@@ -381,8 +506,8 @@ def main(argv=None):
                 install_chromium()
                 browser = p.chromium.launch(headless=not args.show)
         ctx = browser.new_context(
-            viewport={"width": 1280, "height": 1600} if args.mode == "compact" else {"width": args.width, "height": args.height},
-            device_scale_factor=2 if args.mode == "compact" else 1,
+            viewport={"width": 1280, "height": 1600} if args.compact else {"width": args.width, "height": args.height},
+            device_scale_factor=2 if args.compact else 1,
             locale="id-ID", timezone_id="Asia/Jakarta",
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
         )

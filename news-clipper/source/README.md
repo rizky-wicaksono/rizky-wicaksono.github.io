@@ -22,20 +22,35 @@ Needs: macOS, Python 3 (`python3`) and Google Chrome. Without Chrome, Chromium i
     ./clipper.sh links.txt
 
 - `links.txt`: one link per line. A `.csv` with a `url` or `link` column also works.
-- Images: `output/<publish date>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png`
+- Images: `output/<publish date>/<YYYYMMDD>_<outlet>_<headline>.png` (one folder per date; the outlet is in the file name)
 - Clipping list: `output/clippings.csv` (captured, link, outlet, published, headline, file, status), appended on every run.
 
 Options:
 
-    --mode compact|page   compact (default): headline + main photo + caption, 1200x1000
-                          page: the page from just above the headline, 1280x1600
+    --mode logo|compact|page   logo (default): outlet logo + headline + main photo + caption, 1200x1120
+                               compact: headline + main photo + caption, 1200x1000
+                               page: the page from just above the headline, 1280x1600
     --width / --height    image size
-    --no-label            compact without the outlet · date · link line
+    --no-label            logo/compact without the outlet · date · link line
     --full                also save the whole article as one long image (*_full.png)
     --no-all              do not switch to the single-page version (?page=all on Kompas/Tribun, ?single=1 on Detik)
     --out folder          another output folder
     --show                show the Chrome window while it works
     --overwrite           overwrite files with the same name
+
+## Outlet logos
+
+The default mode puts the outlet's logo at the top. Logos are found in this order:
+
+1. Your own: a picture named after the outlet's website, saved in `~/Library/Application Support/News Clipper/logos/`
+   (the page's Settings has an **Open logos folder** button). Name = domain without `www`, plus `.png`, for example
+   `kompas.com.png`, `detik.com.png`, `republika.co.id.png`. `.jpg`, `.webp` and `.svg` also work. A logo for the main
+   domain also covers its subdomains (`kompas.com.png` serves `nasional.kompas.com`).
+2. Otherwise the logo is taken once from the article page itself and saved in `logos/auto/`. If it looks wrong, copy
+   the file one folder up (out of `auto`) and replace it with a better picture.
+3. If no logo can be found, the outlet's name is written as text.
+
+Logos are trimmed and scaled to the same visual size, so any picture size works.
 
 ## How it works
 
@@ -53,7 +68,6 @@ or photos. Paywalled articles show only what a visitor without a login sees.
     setup.sh                 one-time setup (Python environment + Playwright)
     clipper.py               the screenshot engine
     web.py                   local web page for the browser version (localhost:8010, reachable from this Mac only)
-    fonts/                   Manrope (the font of rizky-wicaksono.github.io), SIL Open Font License
     example_links.txt        example list of links
 
 ---
@@ -79,8 +93,9 @@ Butuh: macOS, Python 3 (`python3`), dan Google Chrome. Kalau Chrome tidak ada, C
     ./clipper.sh links.txt
 
 Hasil ada di folder `output/<tanggal terbit>/<media>/`, daftar klipingnya di `output/clippings.csv`.
-Pilihan mode: `--mode compact` (padat: judul + foto utama + keterangan, 1200x1000, bawaan) atau `--mode page`
-(halaman: mulai sedikit di atas judul, 1280x1600). `--mode padat` dan `--mode halaman` juga bisa dipakai.
+Pilihan mode: `--mode logo` (bawaan: logo media + judul + foto utama + keterangan, 1200x1120), `--mode compact` (padat: judul + foto utama, tanpa logo, 1200x1000), atau `--mode page` (halaman: mulai sedikit di atas judul, 1280x1600). `--mode padat` dan `--mode halaman` juga bisa dipakai.
+Logo: simpan gambar bernama domain media (tanpa www), misalnya `kompas.com.png`, di folder `~/Library/Application Support/News Clipper/logos/` (di Settings ada tombol **Buka folder logo**). Logo buatanmu dipakai lebih dulu daripada bawaan. Kalau belum ada, logo diambil otomatis dari halaman artikel, dan kalau gagal ditulis nama medianya.
+Folder hasil: satu folder per tanggal, nama media ada di nama file.
 Opsi lain sama dengan daftar di atas.
 
 Pakai untuk arsip kliping dan pemantauan Anda sendiri. Hormati aturan tiap media, dan jangan menerbitkan ulang
