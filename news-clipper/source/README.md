@@ -53,6 +53,7 @@ or photos. Paywalled articles show only what a visitor without a login sees.
     setup.sh                 one-time setup (Python environment + Playwright)
     clipper.py               the screenshot engine
     web.py                   local web page for the browser version (localhost:8010, reachable from this Mac only)
+    fonts/                   Manrope (the font of rizky-wicaksono.github.io), SIL Open Font License
     example_links.txt        example list of links
 
 ---
