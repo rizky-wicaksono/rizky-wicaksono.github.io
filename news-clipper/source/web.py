@@ -15,19 +15,20 @@ from urllib.parse import urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, "frozen", False)  # running inside News Clipper.app
 PORT = int(os.environ.get("NEWS_CLIPPER_PORT", "8010"))
-VERSION = "1.4"  # bump when the app changes: a newer copy replaces an older one that is still running
+VERSION = "1.5"  # bump when the app changes: a newer copy replaces an older one that is still running
 SUPPORT = Path(os.environ.get("NEWS_CLIPPER_SUPPORT") or Path.home() / "Library" / "Application Support" / "News Clipper")  # env override is for tests
 SETTINGS_FILE = SUPPORT / "settings.json"
 JOBS = SUPPORT / "jobs"
 FONT_DIR = Path(getattr(sys, "_MEIPASS", HERE)) / "fonts"
 DEFAULT_OUT = (Path.home() / "Documents" / "News Clipper") if FROZEN else (HERE / "output")
 PROCS = {}  # job id -> running process
+REOPENS = [0]  # how many times the Dock icon was clicked while running (shown in /api/version, for tests)
 LOCK = threading.Lock()
 
 
 # ------------------------------------------------------------------ settings
 def load_settings():
-    s = {"folder": str(DEFAULT_OUT), "mode": "compact", "label": True, "folders": []}
+    s = {"folder": str(DEFAULT_OUT), "mode": "logo", "label": True, "folders": []}
     try:
         s.update(json.loads(SETTINGS_FILE.read_text()))
     except (OSError, ValueError):
@@ -107,6 +108,10 @@ const start = %s;
 if (start) opts.defaultLocation = Path(start);
 a.chooseFolder(opts).toString();
 """
+
+
+def logos_dir():
+    return Path(os.environ.get("NEWS_CLIPPER_LOGOS") or SUPPORT / "logos")
 
 
 def choose_folder():
@@ -191,7 +196,7 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
   <h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
 <div class="panel">
   <textarea id="links" spellcheck="false"></textarea>
-  <div class="row"><span class="seg" id="modeSeg"><button data-m="compact"></button><button data-m="page"></button></span>
+  <div class="row"><span class="seg" id="modeSeg"><button data-m="logo"></button><button data-m="compact"></button><button data-m="page"></button></span>
     <label class="sw"><input type="checkbox" id="label"><span data-i="lbl"></span></label><span class="sp"></span><span class="mute" id="count"></span></div>
   <button class="btn" id="go" disabled></button>
 </div>
@@ -210,8 +215,10 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
   <button class="back" id="back2">‹ <span data-i="back"></span></button>
   <div class="panel sec"><h4 data-i="sSave"></h4><div class="path" id="folder"></div>
     <div class="row"><button class="btn ghost" id="chg"></button><button class="btn ghost" id="openDir"></button></div></div>
+  <div class="panel sec"><h4 data-i="sLogos"></h4><div class="mute" data-i="logosHelp"></div>
+    <div class="row"><button class="btn ghost" id="openLogos"></button></div></div>
   <div class="panel sec"><h4 data-i="sDef"></h4>
-    <div class="row"><span class="mute" data-i="mode"></span><span class="sp"></span><span class="seg" id="defSeg"><button data-m="compact"></button><button data-m="page"></button></span></div>
+    <div class="row"><span class="mute" data-i="mode"></span><span class="sp"></span><span class="seg" id="defSeg"><button data-m="logo"></button><button data-m="compact"></button><button data-m="page"></button></span></div>
     <label class="sw"><input type="checkbox" id="defLabel"><span data-i="lbl"></span></label></div>
   <div class="panel sec"><h4 data-i="sLang"></h4><span class="seg" id="langSeg"><button data-l="en">English</button><button data-l="id">Bahasa Indonesia</button></span></div>
   <button class="btn danger" id="quit" data-i="quit"></button>
@@ -224,23 +231,23 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 <dialog id="dlg"><img id="big" alt=""></dialog><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const T={en:{settings:'Settings',h1:'News Clipper',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',compact:'Compact',page:'Page',
+const T={en:{settings:'Settings',h1:'News Clipper',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',logo:'Compact + logo',compact:'Compact',page:'Page',
  ready:'Ready',working:(a,b)=>'Working '+a+'/'+b,links:n=>n+(n===1?' link':' links'),none:'No clippings yet. Paste some links above.',saved:(a,b)=>a+'/'+b+' saved',
- zip:'ZIP',finder:'Show in Finder',sSave:'Save location',sDef:'Defaults',mode:'Mode',sLang:'Language',chg:'Change…',open:'Open folder',quit:'Quit News Clipper',
+ zip:'ZIP',finder:'Show in Finder',sSave:'Save location',sLogos:'Outlet logos',logosHelp:'Add your own logo for an outlet: save an image named after its website, for example kompas.com.png (no www; .jpg, .webp and .svg also work), in the logos folder. Yours is used before the built-in one. Logos found automatically are saved in its "auto" subfolder; copy one up a level to replace it.',openLogos:'Open logos folder',sDef:'Defaults',mode:'Mode',sLang:'Language',chg:'Change…',open:'Open folder',quit:'Quit News Clipper',
  failed:'Failed',changed:'Save location changed',bye:'News Clipper has stopped. You can close this tab.',running:'Working…'},
- id:{settings:'Pengaturan',h1:'News Clipper',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',compact:'Padat',page:'Halaman',
+ id:{settings:'Pengaturan',h1:'News Clipper',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',logo:'Padat + logo',compact:'Padat',page:'Halaman',
  ready:'Siap',working:(a,b)=>'Memproses '+a+'/'+b,links:n=>n+' link',none:'Belum ada kliping. Paste link di atas.',saved:(a,b)=>a+'/'+b+' berhasil',
- zip:'ZIP',finder:'Tampilkan di Finder',sSave:'Folder simpan',sDef:'Bawaan',mode:'Mode',sLang:'Bahasa',chg:'Ganti…',open:'Buka folder',quit:'Keluar dari News Clipper',
+ zip:'ZIP',finder:'Tampilkan di Finder',sSave:'Folder simpan',sLogos:'Logo media',logosHelp:'Tambah logo sendiri untuk satu media: simpan gambar dengan nama website-nya, misalnya kompas.com.png (tanpa www; .jpg, .webp, .svg juga bisa) di folder logos. Punyamu dipakai lebih dulu dari bawaan. Logo yang ketemu otomatis tersimpan di subfolder "auto"; salin satu ke folder di atasnya untuk menggantinya.',openLogos:'Buka folder logo',sDef:'Bawaan',mode:'Mode',sLang:'Bahasa',chg:'Ganti…',open:'Buka folder',quit:'Keluar dari News Clipper',
  failed:'Gagal',changed:'Folder simpan diganti',bye:'News Clipper sudah berhenti. Tab ini boleh ditutup.',running:'Memproses…'}};
-let L=(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||((navigator.language||'').startsWith('id')?'id':'en'),S={folder:'',mode:'compact',label:true},mode='compact',cur=null,timer=null,view='home';
+let L=(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||((navigator.language||'').startsWith('id')?'id':'en'),S={folder:'',mode:'logo',label:true},mode='logo',cur=null,timer=null,view='home';
 const t=k=>T[L][k],esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b||{})}).then(r=>r.json());
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
 function show(v){view=v;['home','results','settings'].forEach(x=>$('#'+x).hidden=x!==v)}
 function setSeg(id,val){$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===val||b.dataset.l===val)))}
 function applyLang(){document.documentElement.lang=L;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#links').placeholder=t('ph');$('#go').textContent=t('go');
- $$('[data-m=compact]').forEach(b=>b.textContent=t('compact'));$$('[data-m=page]').forEach(b=>b.textContent=t('page'));
- $('#chg').textContent=t('chg');$('#openDir').textContent=t('open');$('#rFinder').textContent=t('finder');$('#rZip').textContent=t('zip');
+ $$('[data-m=logo]').forEach(b=>b.textContent=t('logo'));$$('[data-m=compact]').forEach(b=>b.textContent=t('compact'));$$('[data-m=page]').forEach(b=>b.textContent=t('page'));
+ $('#chg').textContent=t('chg');$('#openDir').textContent=t('open');$('#openLogos').textContent=t('openLogos');$('#rFinder').textContent=t('finder');$('#rZip').textContent=t('zip');
  setSeg('#langSeg',L);count();idle();runs();if(cur&&view==='results')showRun(cur,true)}
 function count(){const n=parse().length;$('#count').textContent=n?t('links')(n):'';$('#go').disabled=!n}
 const parse=()=>[...new Set($('#links').value.split(/\s+/).filter(u=>/^https?:\/\//.test(u)))];
@@ -253,7 +260,7 @@ $('#defLabel').onchange=async e=>{S=await post('/api/settings',{label:e.target.c
 $$('#langSeg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}applyLang()});
 $('#gear').onclick=()=>{loadSettings();show('settings')};$('#back').onclick=$('#back2').onclick=()=>{show('home');runs()};
 $('#chg').onclick=async()=>{const r=await post('/api/choose-folder');if(r.folder){S.folder=r.folder;$('#folder').textContent=r.folder;toast(t('changed'))}};
-$('#openDir').onclick=()=>post('/api/open');
+$('#openDir').onclick=()=>post('/api/open');$('#openLogos').onclick=()=>post('/api/open-logos');
 $('#quit').onclick=async()=>{await post('/api/quit');document.body.innerHTML='<p style="padding:24px;font:14px -apple-system,sans-serif">'+esc(t('bye'))+'</p>'};
 $('#go').onclick=async()=>{const j=await post('/api/run',{links:parse(),mode,label:$('#label').checked});$('#links').value='';count();watch(j.id)};
 function watch(id){cur=id;clearTimeout(timer);tick(id)}
@@ -262,7 +269,7 @@ async function tick(id){const j=await (await fetch('/api/job/'+id)).json();
  if(view==='results'&&cur===id)drawRun(j);if(view==='home')runs()}
 async function runs(){const js=await (await fetch('/api/jobs')).json();const el=$('#runs');
  if(!js.length){el.innerHTML='<div class="empty">'+esc(t('none'))+'</div>';return}
- el.innerHTML=js.map(j=>`<div class="run" data-id="${esc(j.id)}"><div class="th" style="background-image:url('${esc(j.thumb||'')}')"></div><div><b>${esc(t('saved')(j.ok,j.total))}${j.running?' · …':''}</b><small>${esc(j.created)} · ${esc(t(j.mode==='page'?'page':'compact'))}</small></div><div class="go"><button class="iconbtn" data-fin="${esc(j.id)}" title="${esc(t('finder'))}">⌕</button></div></div>`).join('');
+ el.innerHTML=js.map(j=>`<div class="run" data-id="${esc(j.id)}"><div class="th" style="background-image:url('${esc(j.thumb||'')}')"></div><div><b>${esc(t('saved')(j.ok,j.total))}${j.running?' · …':''}</b><small>${esc(j.created)} · ${esc(t(j.mode==='page'?'page':j.mode==='compact'?'compact':'logo'))}</small></div><div class="go"><button class="iconbtn" data-fin="${esc(j.id)}" title="${esc(t('finder'))}">⌕</button></div></div>`).join('');
  $$('.run').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fin]'))return;showRun(r.dataset.id)});
  $$('[data-fin]').forEach(b=>b.onclick=()=>post('/api/reveal',{job:b.dataset.fin}))}
 async function showRun(id,keep){cur=id;show('results');const j=await (await fetch('/api/job/'+id)).json();drawRun(j);if(j.running&&!keep)watch(id)}
@@ -328,7 +335,7 @@ class H(BaseHTTPRequestHandler):
             if f.is_file():
                 return self.send(200, f.read_bytes(), "font/woff2", {"Cache-Control": "max-age=86400"})
         if u.path == "/api/version":
-            return self.send(200, {"version": VERSION})
+            return self.send(200, {"version": VERSION, "reopens": REOPENS[0]})
         if u.path == "/api/settings":
             s = load_settings()
             return self.send(200, {k: s[k] for k in ("folder", "mode", "label")})
@@ -367,7 +374,7 @@ class H(BaseHTTPRequestHandler):
             data = {}
         if self.path == "/api/settings":
             s = load_settings()
-            if data.get("mode") in ("compact", "page"):
+            if data.get("mode") in ("logo", "compact", "page"):
                 s["mode"] = data["mode"]
             if "label" in data:
                 s["label"] = bool(data["label"])
@@ -386,6 +393,11 @@ class H(BaseHTTPRequestHandler):
             d.mkdir(parents=True, exist_ok=True)
             subprocess.Popen(["open", str(d)])
             return self.send(200, {"ok": True})
+        if self.path == "/api/open-logos":
+            d = logos_dir()
+            d.mkdir(parents=True, exist_ok=True)
+            subprocess.Popen(["open", str(d)])
+            return self.send(200, {"ok": True})
         if self.path == "/api/reveal":
             jid = str(data.get("job", ""))
             if self.valid_job(jid):
@@ -401,7 +413,7 @@ class H(BaseHTTPRequestHandler):
             links = [l for l in data.get("links", []) if isinstance(l, str) and l.startswith(("http://", "https://"))][:500]
             if not links:
                 return self.send(400, {"error": "no links"})
-            mode = data.get("mode") if data.get("mode") in ("compact", "page") else "compact"
+            mode = data.get("mode") if data.get("mode") in ("logo", "compact", "page") else "logo"
             return self.send(200, {"id": start_job(links, mode, bool(data.get("label", True)))})
         self.send(404, {"error": "not found"})
 
@@ -435,15 +447,22 @@ def replace_old_instance():
     return False
 
 
+def start_server():
+    """Bind the port. An older copy that is still running is asked to quit first; None = the same version is already running."""
+    try:
+        return make_server()
+    except OSError:
+        if not replace_old_instance():
+            return None
+        return make_server()
+
+
 def main():
     url = f"http://localhost:{PORT}"
-    try:
-        srv = make_server()
-    except OSError:
-        if not replace_old_instance():  # same version already running: just show it
-            webbrowser.open(url)
-            return
-        srv = make_server()
+    srv = start_server()
+    if srv is None:
+        webbrowser.open(url)
+        return
     print(f"News Clipper is running at {url}  (Ctrl+C to stop)")
     if "--no-open" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
