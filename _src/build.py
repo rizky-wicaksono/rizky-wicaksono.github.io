@@ -435,7 +435,7 @@ ARTICLES = load_articles()
 LANGS = ("en", "id")
 
 
-def rel(cur, target):
+def rel_raw(cur, target):
     """Relative link from page `cur` (a public directory path such as /work/x/) to file `target` (+ optional #fragment)."""
     frag = ""
     if "#" in target:
@@ -445,6 +445,18 @@ def rel(cur, target):
     cur_dir = cur_dir.rstrip("/") or "/"
     r = posixpath.relpath(target, cur_dir)
     return r + frag
+
+
+def rel(cur, target):
+    """Like rel_raw, but a link to a folder's index.html points at the folder itself
+    (guides/x/ instead of guides/x/index.html), so links match the canonical URL."""
+    r = rel_raw(cur, target)
+    path, sep, frag = r.partition("#")
+    if path == "index.html":
+        path = "./"
+    elif path.endswith("/index.html"):
+        path = path[: -len("index.html")]
+    return path + sep + frag
 
 
 def home_file(lang):
@@ -504,7 +516,7 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
     C = CHROME[lang]
     N = NAV[lang]
     url = BASE + path
-    pre = rel(path, "/index.html")[: -len("index.html")] if pre is None else pre
+    pre = rel_raw(path, "/index.html")[: -len("index.html")] if pre is None else pre
     GSV = '<meta name="google-site-verification" content="tG3gmLb30_hhg8Ap8CPv2WYpMAD_VgxuqS5mDeFNg74">' if gsv else ""
     hreflang = ""
     locale_alt = ""
@@ -696,7 +708,7 @@ def home(lang="en"):
     T = HOME[lang]
     C = CHROME[lang]
     cur = dir_of(home_file(lang))
-    pre = rel(cur, "/index.html")[: -len("index.html")]
+    pre = rel_raw(cur, "/index.html")[: -len("index.html")]
     by_slug = {c["slug"]: c for c in CASES}
     link_case = lambda slug: rel(cur, f"/work/{slug}/index.html")
     services = "\n".join(
@@ -831,7 +843,7 @@ def home(lang="en"):
 {talk}
 </main>
 """
-    extra = ld(PERSON) if lang == "en" else ""
+    extra = ld(PERSON)
     alt = {"en": home_file("en"), "id": home_file("id")}
     return head(T["title"], T["desc"], cur, extra, None, lang, alt, gsv=(lang == "en")) + hero + clients_strip(lang, pre) + body + foot(cur, lang)
 
@@ -854,12 +866,12 @@ def case(i):
         inner = f'{t}{s}<span class="hl">{e(hl)}</span>'
         cov.append(f'<li><a class="cov" href="{e(url)}" rel="noopener">{inner}</a></li>' if url else f'<li><span class="cov">{inner}</span></li>')
     pager = '<div class="wrap pager">'
-    pager += (f'<a href="../{prev_c["slug"]}/index.html"><small>Previous</small>← {e(prev_c["name"])}</a>' if prev_c else '<span></span>')
-    pager += (f'<a href="../{next_c["slug"]}/index.html" style="text-align:right"><small>Next</small>{e(next_c["name"])} →</a>' if next_c else '<a href="../../index.html#work" style="text-align:right"><small>Back</small>All selected work →</a>')
+    pager += (f'<a href="../{prev_c["slug"]}/"><small>Previous</small>← {e(prev_c["name"])}</a>' if prev_c else '<span></span>')
+    pager += (f'<a href="../{next_c["slug"]}/" style="text-align:right"><small>Next</small>{e(next_c["name"])} →</a>' if next_c else '<a href="../../#work" style="text-align:right"><small>Back</small>All selected work →</a>')
     pager += "</div>"
     top = f"""<section class="case-hero"><div class="wrap">
   <div>
-    <a class="crumb" href="../../index.html#work">← Selected work</a>
+    <a class="crumb" href="../../#work">← Selected work</a>
     <h1>{e(c['name'])}</h1>
     <ul class="case-meta">
       <li><b>{e(c['industry'])}</b>Industry</li>
@@ -1135,7 +1147,13 @@ def redirect_page(target_file):
 """
 
 
+# relative links written by hand in guide bodies (../x/index.html) point at the folder instead, like rel() does
+CLEAN_LINK = re.compile(r'href="((?:\.\./)*[\w./-]*/)index\.html(?=["#])')
+
+
 def write(path, text):
+    if path.endswith(".html"):
+        text = CLEAN_LINK.sub(r'href="\1', text)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -1169,9 +1187,21 @@ for a in arts("en", tool=False):
 pairs = [(home_file("en"), home_file("id")), (tools_file("en"), tools_file("id")), (guides_file("en"), guides_file("id")), (about_file("en"), about_file("id"))] + [(article_file(a, "en"), article_file(a, "id")) for a in ARTICLES if all(l in a for l in LANGS)]
 single = [f"/work/{c['slug']}/index.html" for c in CASES] + [article_file(a, l) for a in ARTICLES if not all(x in a for x in LANGS) for l in LANGS if l in a]
 # tools that live in this repo (a folder copied by STATIC, e.g. /meeting-minutes/) get their own sitemap entry
-single += [t["url"] + "index.html" for t in TOOLS if t["url"].startswith("/") and os.path.isdir(os.path.join(SRC_ROOT, t["url"].strip("/")))]
+# (File Shrinker is its own repo, but it is served on this domain, so it belongs in this sitemap too)
+single += [t["url"] + "index.html" for t in TOOLS if t["url"].startswith("/")]
+# lastmod only where we know it: an article's own date, and for the guide and home pages the newest article.
+# Google ignores lastmod when every page carries the same made-up date, so other pages leave it out.
+LASTMOD = {}
+for a in ARTICLES:
+    for l in LANGS:
+        if l in a:
+            LASTMOD[article_file(a, l)] = a[l].get("updated") or a[l]["date"]
+for l in LANGS:
+    newest = max((a[l].get("updated") or a[l]["date"] for a in arts(l)), default=None)
+    if newest:
+        LASTMOD[guides_file(l)] = LASTMOD[home_file(l)] = newest
 def url_entry(file, alt=None):
-    s = f"  <url><loc>{public(file)}</loc><lastmod>2026-11-25</lastmod>"
+    s = f"  <url><loc>{public(file)}</loc>" + (f"<lastmod>{LASTMOD[file]}</lastmod>" if file in LASTMOD else "")
     if alt:
         for l, f in alt.items():
             s += f'<xhtml:link rel="alternate" hreflang="{l}" href="{public(f)}"/>'
