@@ -8,13 +8,13 @@ Usage:
     ./clipper.sh links.txt --full           # also save the whole article as one long image
 
 Output:
-    output/<YYYY-MM-DD>/<outlet>/<YYYYMMDD>_<outlet>_<headline>.png
+    output/<YYYY-MM-DD>/<YYYYMMDD>_<outlet>_<headline>.png   (publish date in Jakarta time; "undated/nodate_..." if none)
     output/clippings.csv   (captured, link, outlet, published, headline, file, status), appended on every run
 """
-import argparse, base64, csv, html, json, os, json, re, sys, time, unicodedata
-from datetime import datetime, date
+import argparse, base64, csv, html, json, os, re, sys, time, unicodedata
+from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse
+from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse, parse_qs
 
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
@@ -58,12 +58,12 @@ def all_page_url(url: str) -> str:
 # CSS: hide cookie banners, pop-ups, ads and sticky headers.
 HIDE_CSS = """
 [id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],
-[class*="gdpr" i],[id*="onesignal" i],[class*="onesignal" i],[class*="popup" i]:not(body):not(html),
+[class*="gdpr" i],[id*="onesignal" i],[class*="onesignal" i],[class*="popup" i]:not(body):not(html):not(a):not(figure):not(img):not(picture),
 [class*="modal" i]:not(body):not(html),[id*="modal" i],[class*="overlay" i]:not(body):not(html),
 [class*="interstitial" i],[id*="interstitial" i],[class*="newsletter" i],
-[class*="ads" i]:not(body):not(html):not(article),[id^="div-gpt-ad"],[id*="google_ads" i],
+[class~="ads" i],[class*="-ads" i],[class*="ads-" i],[class*="_ads" i],[class*="ads_" i],[id^="div-gpt-ad"],[id*="google_ads" i],
 [class*="adsbygoogle" i],iframe[src*="ads" i],iframe[id*="google_ads" i],
-[class*="sticky-ad" i],[class*="float" i][class*="ad" i],[class*="banner" i][class*="ad" i]
+[class*="sticky-ad" i],[class*="banner-ad" i],[class*="ad-banner" i]
 { display:none !important; visibility:hidden !important; }
 html, body { overflow:auto !important; }
 """
@@ -213,10 +213,25 @@ USER_LOGOS = Path(os.environ.get("NEWS_CLIPPER_LOGOS") or Path.home() / "Library
 BUNDLED_LOGOS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "logos"
 
 
+SLDS = {"co", "or", "go", "ac", "sch", "web", "my", "net", "com", "org", "gov", "edu", "biz", "mil", "ne", "id"}
+JAKARTA = timezone(timedelta(hours=7))
+
+
+def is_shared_suffix(dom):
+    """co.id, com.my, net.au, co.uk ...: endings many unrelated sites share."""
+    parts = dom.split(".")
+    return len(parts) < 2 or (len(parts) == 2 and parts[0] in SLDS)
+
+
+def site_host(url_or_host):
+    h = urlparse(url_or_host).netloc if "//" in url_or_host else url_or_host
+    return h.lower().split(":")[0].removeprefix("www.")
+
+
 def logo_domains(host):
-    host = host.lower().removeprefix("www.")
-    parts = host.split(".")
-    return [".".join(parts[i:]) for i in range(len(parts) - 1)]  # news.republika.co.id, republika.co.id, co.id
+    """news.republika.co.id -> news.republika.co.id, republika.co.id (never co.id)."""
+    parts = site_host(host).split(".")
+    return [d for d in (".".join(parts[i:]) for i in range(len(parts) - 1)) if not is_shared_suffix(d)]
 
 
 def find_logo_file(host):
@@ -252,7 +267,7 @@ CANVAS_LOGO_HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;background:#fff;font-family:-apple-system,Helvetica,Arial,sans-serif}
 .c{width:%(w)dpx;height:%(h)dpx;box-sizing:border-box;display:flex;flex-direction:column}
 .l{flex:none;height:128px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e3e3e3}
-.l img{display:block;border-radius:6px}
+.l img{display:block;border-radius:6px;max-height:88px;max-width:400px}
 .l span{font-weight:800;font-size:38px;color:#0a0a0a;letter-spacing:-.01em}
 .m{flex:1;min-height:0;padding:26px 26px 0;display:flex;justify-content:center;align-items:flex-start}
 .m img{max-width:100%%;max-height:100%%;object-fit:contain}
@@ -271,12 +286,18 @@ html,body{margin:0;background:#fff;font-family:-apple-system,Helvetica,Arial,san
       const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(el, 0, 0, w, h);
       const d = x.getImageData(0, 0, w, h).data;
       const px = (i) => [d[i], d[i+1], d[i+2], d[i+3]];
-      let bg = px(0); if (bg[3] < 20) bg = [255, 255, 255, 255];
-      const diff = (i) => { const a = d[i+3]; if (a < 20) return false; return Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]) > 60; };
+      let bg = px(0);
+      if (bg[3] < 20) {
+        // transparent background: a light (white) logo would vanish on white, so give it a dark box
+        let lum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 16) if (d[i+3] > 120) { lum += (d[i] + d[i+1] + d[i+2]) / 3; n++; }
+        bg = (n && lum / n > 215) ? [34, 34, 34, 255] : [255, 255, 255, 255];
+      }
+      const diff = (i) => { const a = d[i+3]; if (a < 20) return false; if (bg[0] === 34 && px(0)[3] < 20) return true; return Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]) > 60; };
       let x0 = w, y0 = h, x1 = -1, y1 = -1;
       for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (diff((yy*w+xx)*4)) { if (xx<x0) x0=xx; if (xx>x1) x1=xx; if (yy<y0) y0=yy; if (yy>y1) y1=yy; }
       if (x1 > x0 && y1 > y0) {
-        const dark = (bg[0]+bg[1]+bg[2]) < 600;           // a coloured/dark logo box keeps a little of its own background
+        const dark = (bg[0]+bg[1]+bg[2]) < 600 || bg[0] === 34;           // a coloured/dark logo box keeps a little of its own background
         const pad = dark ? Math.round(Math.min(w, h) * 0.12) : 0;
         const sx = Math.max(0, x0 - pad), sy = Math.max(0, y0 - pad), sw = Math.min(w, x1 + pad + 1) - sx, sh = Math.min(h, y1 + pad + 1) - sy;
         const o = document.createElement("canvas"); o.width = sw; o.height = sh;
@@ -301,24 +322,64 @@ def slugify(text: str, maxlen: int = 60) -> str:
 
 
 def media_name(url: str) -> str:
-    host = urlparse(url).netloc.lower().removeprefix("www.").removeprefix("m.")
+    host = site_host(url).removeprefix("m.")
     for dom in sorted(MEDIA_NAMES, key=len, reverse=True):
         if host == dom or host.endswith("." + dom):
             return MEDIA_NAMES[dom]
     parts = host.split(".")
-    core = parts[-3] if len(parts) >= 3 and parts[-2] in ("co", "or", "go", "ac", "web", "my") else parts[-2] if len(parts) >= 2 else host
+    if len(parts) >= 3 and is_shared_suffix(".".join(parts[-2:])):
+        core = parts[-3]
+    else:
+        core = parts[-2] if len(parts) >= 2 else host
     return core.capitalize()
+
+
+def unwrap_link(url: str) -> str:
+    """Google Alerts / Google search / Facebook links wrap the real article link: use that one."""
+    p = urlparse(url)
+    host = p.netloc.lower()
+    q = parse_qs(p.query)
+    if ("google." in host and p.path == "/url") or ("facebook.com" in host and p.path.startswith("/l.php")):
+        for k in ("url", "q", "u"):
+            if q.get(k) and q[k][0].startswith("http"):
+                return q[k][0]
+    return url
+
+
+def clean_title(title, site, media, host):
+    """Drop a trailing " - Kompas.com" / "|Republika Online" only when that tail is the outlet's name, and the
+    "- PAGE ALL" some sites add to the single-page version. Hyphens inside words ("Anak-anak") are never cut."""
+    sep = r"\s*\|\s*|\s+[-–—:]\s+"
+    title = re.sub(r"(" + sep + r")(page|halaman)\s*(all|semua|\d+)\s*$", "", title, flags=re.I).strip()
+    parts = re.split(sep, title)
+    if len(parts) < 2:
+        return title
+    tail = re.sub(r"[^a-z0-9]", "", parts[-1].lower())
+    names = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in (site, media, host, host.split(".")[0]) if x}
+    if tail and any(tail == n or (len(n) >= 4 and (n in tail or tail in n)) for n in names):
+        cut = list(re.finditer(sep, title))[-1].start()
+        title = title[:cut].strip() or title
+        title = re.sub(r"(" + sep + r")(page|halaman)\s*(all|semua|\d+)\s*$", "", title, flags=re.I).strip()
+    return title
+
+
+def csv_safe(v):
+    """Stop spreadsheet apps from running a headline that starts with = + - @ as a formula."""
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@") else v
 
 
 def parse_date(s: str):
     if not s:
         return None
     s = s.strip()
-    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%Y/%m/%d %H:%M:%S"):
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%dT%H:%M%z", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%Y/%m/%d %H:%M:%S"):
         try:
-            return datetime.strptime(s.replace("Z", "+0000")[:32], fmt).date()
+            dt = datetime.strptime(s.replace("Z", "+0000")[:32], fmt)
         except ValueError:
-            pass
+            continue
+        if dt.tzinfo is not None:  # e.g. UTC "...Z": file it on the Jakarta calendar day
+            dt = dt.astimezone(JAKARTA)
+        return dt.date()
     m = re.search(r"(20\d\d)[-/](\d\d)[-/](\d\d)", s)
     return date(int(m[1]), int(m[2]), int(m[3])) if m else None
 
@@ -331,21 +392,31 @@ def date_from_url(url: str):
         return None
 
 
+URL_RE = re.compile(r"https?://[^\s<>\"';,]+")
+
+
 def read_links(path: Path):
-    text = path.read_text(encoding="utf-8-sig")
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
     links = []
     if path.suffix.lower() == ".csv":
-        rows = list(csv.DictReader(text.splitlines()))
+        lines = text.splitlines()
+        try:
+            dialect = csv.Sniffer().sniff("\n".join(lines[:20]), delimiters=",;\t")
+        except csv.Error:
+            dialect = csv.excel
+        rows = list(csv.DictReader(lines, dialect=dialect))
         col = next((c for c in (rows[0].keys() if rows else []) if c and c.strip().lower() in ("url", "link", "tautan")), None)
-        for r in rows:
-            v = (r.get(col) if col else next(iter(r.values()), "")) or ""
-            if v.strip().startswith("http"):
-                links.append(v.strip())
-    else:
+        if col:
+            for r in rows:
+                m = URL_RE.search((r.get(col) or "").strip())
+                if m:
+                    links.append(m.group(0))
+    if not links:  # plain text, or a CSV without a url column: take the first link on each line ("1. https://...", "- https://...")
         for line in text.splitlines():
-            line = line.strip()
-            if line.startswith("http"):
-                links.append(line)
+            m = URL_RE.search(line)
+            if m:
+                links.append(m.group(0))
+    links = [unwrap_link(u.rstrip(").]")) for u in links]
     seen, out = set(), []
     for u in links:
         if u not in seen:
@@ -353,32 +424,44 @@ def read_links(path: Path):
     return out
 
 
+class ClipError(Exception):
+    """A link that cannot be clipped: the reason goes into the CSV."""
+
+
 def shoot(page, url, args, outdir: Path):
     target = all_page_url(url) if not args.no_all else url
+    timed_out = False
     try:
         resp = page.goto(target, wait_until="domcontentloaded", timeout=45000)
         if target != url and (resp is None or resp.status >= 400):
-            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
     except PWTimeout:
-        pass  # still screenshot whatever has loaded
+        resp, timed_out = None, True  # still clip whatever has loaded, unless it is an empty page (checked below)
+    if resp is not None and resp.status >= 400:
+        raise ClipError(f"HTTP {resp.status} (page not found or not available)")
     try:
         page.wait_for_load_state("load", timeout=15000)
     except PWTimeout:
         pass
+    final_url = page.url if page.url.startswith("http") else url  # after redirects (Google News, short links, m. sites)
+    if timed_out and page.evaluate("(document.body ? document.body.innerText.trim().length : 0) < 300 && !document.querySelector('h1')"):
+        raise ClipError("page did not load in time")
     page.add_style_tag(content=HIDE_CSS)
     page.wait_for_timeout(1500)
     logo_file = None
     logo_png = None
     if args.logo:
-        logo_file = find_logo_file(urlparse(url).netloc)
+        logo_file = find_logo_file(final_url)
         if logo_file is None:
             logo_png = live_logo(page)  # the site's own header logo, before pop-ups and sticky bars are removed
             if logo_png:
                 auto = USER_LOGOS / "auto"
-                auto.mkdir(parents=True, exist_ok=True)
-                dom = ".".join(urlparse(url).netloc.lower().removeprefix("www.").split(".")[-3:] if urlparse(url).netloc.lower().endswith((".co.id", ".or.id", ".go.id")) else urlparse(url).netloc.lower().removeprefix("www.").split(".")[-2:])
-                logo_file = auto / f"{dom}.png"
-                logo_file.write_bytes(logo_png)
+                try:
+                    auto.mkdir(parents=True, exist_ok=True)
+                    logo_file = auto / f"{site_host(final_url)}.png"  # the full host, so unrelated sites never share one
+                    logo_file.write_bytes(logo_png)
+                except OSError:
+                    logo_file = None
     page.evaluate(CLEAN_JS)
     # scroll down slowly so lazy-loaded images appear, then back to the top
     page.evaluate("""async () => { for (let y = 0; y < Math.min(document.body.scrollHeight, 6000); y += 800) { window.scrollTo({top: y, behavior: "instant"}); await new Promise(r => setTimeout(r, 150)); } window.scrollTo({top: 0, behavior: "instant"}); }""")
@@ -386,16 +469,14 @@ def shoot(page, url, args, outdir: Path):
     page.evaluate(CLEAN_JS)  # pop-ups that appear late
 
     meta = page.evaluate(META_JS)
-    d = parse_date(meta.get("date")) or date_from_url(url)
-    tanggal = d or date.today()
-    media = media_name(url)
-    title = (meta.get("title") or "").strip()
-    # drop " - Kompas.com" and similar from the end of the title
-    title = re.sub(r"\s*[|\-–—]\s*[^|\-–—]{2,30}$", "", title) if len(title) > 40 else title
+    d = parse_date(meta.get("date")) or date_from_url(final_url) or date_from_url(url)
+    media = media_name(final_url)
+    title = clean_title((meta.get("title") or "").strip(), meta.get("site") or "", media, site_host(final_url))
 
-    folder = outdir / tanggal.isoformat()  # one folder per date; the outlet is in the file name
+    # one folder per publish date; the outlet is in the file name. No date found: "undated", never today's date.
+    folder = outdir / (d.isoformat() if d else "undated")
     folder.mkdir(parents=True, exist_ok=True)
-    base = f"{tanggal:%Y%m%d}_{slugify(media, 30)}_{slugify(title)}"
+    base = f"{d:%Y%m%d}_{slugify(media, 30)}_{slugify(title)}" if d else f"nodate_{slugify(media, 30)}_{slugify(title)}"
     png = folder / f"{base}.png"
     n = 2
     while png.exists() and not args.overwrite:
@@ -408,19 +489,24 @@ def shoot(page, url, args, outdir: Path):
         else:  # no headline found: take the top of the page
             raw = page.screenshot(clip={"x": 0, "y": 0, "width": 1280, "height": 1000})
         foot = "" if args.no_label else (
-            f'<div class="f"><b>{html.escape(media)}</b> &nbsp;·&nbsp; {tanggal:%d-%m-%Y} &nbsp;·&nbsp; {html.escape(url)}</div>')
+            f'<div class="f"><b>{html.escape(media)}</b> &nbsp;·&nbsp; {d.strftime("%d-%m-%Y") if d else "no date"} &nbsp;·&nbsp; {html.escape(final_url)}</div>')
         canvas = page.context.browser.new_page(viewport={"width": args.width, "height": args.height}, device_scale_factor=1)
-        if args.logo:
-            logo_html = (f'<img id="logo" src="{logo_data_url(logo_file)}">' if logo_file else f"<span>{html.escape(media)}</span>")
-            canvas.set_content(CANVAS_LOGO_HTML % {"w": args.width, "h": args.height, "logo": logo_html, "area": 11500,
-                                                   "img": base64.b64encode(raw).decode(), "foot": foot})
-            canvas.wait_for_selector("body[data-ready]", timeout=15000)
-        else:
-            canvas.set_content(CANVAS_HTML % {"w": args.width, "h": args.height, "pad": 24,
-                                              "img": base64.b64encode(raw).decode(), "foot": foot})
-        canvas.wait_for_timeout(200)
-        canvas.screenshot(path=str(png))
-        canvas.close()
+        try:
+            if args.logo:
+                logo_html = (f'<img id="logo" src="{logo_data_url(logo_file)}">' if logo_file else f"<span>{html.escape(media)}</span>")
+                canvas.set_content(CANVAS_LOGO_HTML % {"w": args.width, "h": args.height, "logo": logo_html, "area": 11500,
+                                                       "img": base64.b64encode(raw).decode(), "foot": foot})
+                try:
+                    canvas.wait_for_selector("body[data-ready]", timeout=15000)
+                except PWTimeout:
+                    pass  # the logo stays at its capped size
+            else:
+                canvas.set_content(CANVAS_HTML % {"w": args.width, "h": args.height, "pad": 24,
+                                                  "img": base64.b64encode(raw).decode(), "foot": foot})
+            canvas.wait_for_timeout(200)
+            canvas.screenshot(path=str(png))
+        finally:
+            canvas.close()
         return finish(args, page, png, d, media, title)
 
     # page mode: fixed-size crop starting just above the headline (h1)
@@ -489,45 +575,73 @@ def main(argv=None):
 
     print(f"{len(links)} links → {args.out}  ({args.width}x{args.height}, {args.mode})")
     ok = 0
-    with sync_playwright() as p, open(log_path, "a", newline="", encoding="utf-8") as fh:
+    # utf-8-sig (with BOM) so Excel shows Indonesian punctuation correctly; the BOM goes only at the start of a new file
+    with sync_playwright() as p, open(log_path, "a", newline="", encoding="utf-8-sig" if new_log else "utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         if new_log:
             w.writeheader()
-        jfh = open(args.job_log, "w", newline="", encoding="utf-8") if args.job_log else None
+        jfh = open(args.job_log, "w", newline="", encoding="utf-8-sig") if args.job_log else None
         jw = csv.DictWriter(jfh, fieldnames=fields) if jfh else None
         if jw:
             jw.writeheader(); jfh.flush()
-        try:
-            browser = p.chromium.launch(channel="chrome", headless=not args.show)
-        except Exception:
+
+        def write(row):
+            row = {k: csv_safe(v) for k, v in row.items()}
+            w.writerow(row); fh.flush()
+            if jw:
+                jw.writerow(row); jfh.flush()
+
+        def launch():
             try:
-                browser = p.chromium.launch(headless=not args.show)
+                br = p.chromium.launch(channel="chrome", headless=not args.show)
             except Exception:
-                install_chromium()
-                browser = p.chromium.launch(headless=not args.show)
-        ctx = browser.new_context(
-            viewport={"width": 1280, "height": 1600} if args.compact else {"width": args.width, "height": args.height},
-            device_scale_factor=2 if args.compact else 1,
-            locale="id-ID", timezone_id="Asia/Jakarta",
-            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-        )
-        ctx.route("**/*", lambda r: r.abort() if AD_HOSTS.search(urlparse(r.request.url).netloc) else r.continue_())
-        for i, url in enumerate(links, 1):
-            page = ctx.new_page()
+                try:
+                    br = p.chromium.launch(headless=not args.show)
+                except Exception:
+                    install_chromium()
+                    br = p.chromium.launch(headless=not args.show)
+            c = br.new_context(
+                viewport={"width": 1280, "height": 1600} if args.compact else {"width": args.width, "height": args.height},
+                device_scale_factor=2 if args.compact else 1,
+                locale="id-ID", timezone_id="Asia/Jakarta",
+                user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            )
+            c.route("**/*", lambda r: r.abort() if AD_HOSTS.search(urlparse(r.request.url).netloc) else r.continue_())
+            return br, c
+
+        try:
+            browser, ctx = launch()
+        except Exception as e:  # no Chrome and Chromium could not be downloaded (offline?): every link gets a reason
+            reason = f"failed: browser could not start ({str(e).splitlines()[0][:100]})"
+            for url in links:
+                write({"captured": datetime.now().strftime("%Y-%m-%d %H:%M"), "link": url, "outlet": media_name(url), "status": reason})
+            print(reason)
+            browser = None
+        for i, url in enumerate(links if browser else [], 1):
             row = {"captured": datetime.now().strftime("%Y-%m-%d %H:%M"), "link": url}
             t0 = time.time()
+            page = None
             try:
+                if not browser.is_connected():  # Chrome crashed on an earlier link: start it again
+                    browser, ctx = launch()
+                page = ctx.new_page()
                 row.update(shoot(page, url, args, args.out))
                 row["status"] = "ok"; ok += 1
                 print(f"[{i}/{len(links)}] ok      {row['outlet']:<16} {time.time()-t0:4.0f}s  {Path(row['file']).name}")
             except Exception as e:
-                row.update({"outlet": media_name(url), "status": f"failed: {str(e).splitlines()[0][:150]}"})
+                row.update({"outlet": media_name(unwrap_link(url)), "status": f"failed: {str(e).splitlines()[0][:150]}"})
                 print(f"[{i}/{len(links)}] FAILED  {url}\n      {row['status']}")
-            w.writerow(row); fh.flush()
-            if jw:
-                jw.writerow(row); jfh.flush()
-            page.close()
-        browser.close()
+            write(row)
+            try:
+                if page is not None:
+                    page.close()
+            except Exception:
+                pass
+        if browser is not None:
+            try:
+                browser.close()
+            except Exception:
+                pass
         if jfh:
             jfh.close()
     print(f"Done: {ok}/{len(links)} saved. Clipping list: {log_path}")

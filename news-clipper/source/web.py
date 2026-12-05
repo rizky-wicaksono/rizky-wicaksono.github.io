@@ -10,12 +10,12 @@ import csv, io, json, os, subprocess, sys, threading, time, webbrowser, zipfile
 from datetime import datetime
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, "frozen", False)  # running inside News Clipper.app
 PORT = int(os.environ.get("NEWS_CLIPPER_PORT", "8010"))
-VERSION = "1.5"  # bump when the app changes: a newer copy replaces an older one that is still running
+VERSION = "1.6"  # bump when the app changes: a newer copy replaces an older one that is still running
 SUPPORT = Path(os.environ.get("NEWS_CLIPPER_SUPPORT") or Path.home() / "Library" / "Application Support" / "News Clipper")  # env override is for tests
 SETTINGS_FILE = SUPPORT / "settings.json"
 JOBS = SUPPORT / "jobs"
@@ -65,27 +65,45 @@ def job_info(jid):
     meta = json.loads((d / "meta.json").read_text())
     rows = []
     if (d / "clippings.csv").exists():
-        with open(d / "clippings.csv", encoding="utf-8") as fh:
+        with open(d / "clippings.csv", encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
     p = PROCS.get(jid)
     running = p is not None and p.poll() is None
     for r in rows:
         f = r.get("file") or ""
-        r["img"] = f"/file?p={f}" if f and inside_roots(f) else ""
+        r["img"] = "/file?p=" + quote(f) if f and inside_roots(f) else ""  # folder names may hold & # + %
     return {"id": jid, **meta, "rows": rows, "running": running,
             "ok": sum(r.get("status") == "ok" for r in rows)}
 
 
+class JobError(Exception):
+    """Shown to the user on the page (for example: the save folder cannot be written)."""
+
+
+JOB_SEQ = [0]
+
+
 def start_job(links, mode, label):
     out = out_dir()
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        probe = out / ".news-clipper-write-test"
+        probe.write_text("ok")
+        probe.unlink()
+    except OSError:
+        raise JobError(f"Can't save in {out}. Plug in the drive or pick another save location in Settings.")
     s = load_settings()
     if str(out) not in s["folders"]:
         s["folders"] = [*s["folders"], str(out)][-20:]
         save_settings(s)
-    jid = datetime.now().strftime("%Y%m%d-%H%M%S")
-    d = JOBS / jid
-    d.mkdir(parents=True, exist_ok=True)
+    with LOCK:  # two quick clicks must never share a job folder
+        JOB_SEQ[0] += 1
+        jid = datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{JOB_SEQ[0]}"
+        while (JOBS / jid).exists():
+            JOB_SEQ[0] += 1
+            jid = datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{JOB_SEQ[0]}"
+        d = JOBS / jid
+        d.mkdir(parents=True, exist_ok=True)
     (d / "links.txt").write_text("\n".join(links) + "\n")
     (d / "meta.json").write_text(json.dumps({"total": len(links), "mode": mode, "label": label, "folder": str(out),
                                              "created": datetime.now().strftime("%d-%m-%Y %H:%M")}))
@@ -93,7 +111,8 @@ def start_job(links, mode, label):
     cmd = [*engine, str(d / "links.txt"), "--out", str(out), "--mode", mode, "--job-log", str(d / "clippings.csv")]
     if not label:
         cmd.append("--no-label")
-    PROCS[jid] = subprocess.Popen(cmd, stdout=open(d / "log.txt", "w"), stderr=subprocess.STDOUT, cwd=HERE)
+    with open(d / "log.txt", "w") as log:  # the job keeps its own copy of the file handle
+        PROCS[jid] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=HERE)
     return jid
 
 
@@ -231,18 +250,18 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 <dialog id="dlg"><img id="big" alt=""></dialog><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const T={en:{settings:'Settings',h1:'News Clipper',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',logo:'Compact + logo',compact:'Compact',page:'Page',
+const T={en:{settings:'Settings',h1:'News Clipper',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',cut:n=>'Only the first 500 links were used ('+n+' left out). Run the rest separately.',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',logo:'Compact + logo',compact:'Compact',page:'Page',
  ready:'Ready',working:(a,b)=>'Working '+a+'/'+b,links:n=>n+(n===1?' link':' links'),none:'No clippings yet. Paste some links above.',saved:(a,b)=>a+'/'+b+' saved',
  zip:'ZIP',finder:'Show in Finder',sSave:'Save location',sLogos:'Outlet logos',logosHelp:'Add your own logo for an outlet: save an image named after its website, for example kompas.com.png (no www; .jpg, .webp and .svg also work), in the logos folder. Yours is used before the built-in one. Logos found automatically are saved in its "auto" subfolder; copy one up a level to replace it.',openLogos:'Open logos folder',sDef:'Defaults',mode:'Mode',sLang:'Language',chg:'Change…',open:'Open folder',quit:'Quit News Clipper',
  failed:'Failed',changed:'Save location changed',bye:'News Clipper has stopped. You can close this tab.',running:'Working…'},
- id:{settings:'Pengaturan',h1:'News Clipper',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',logo:'Padat + logo',compact:'Padat',page:'Halaman',
+ id:{settings:'Pengaturan',h1:'News Clipper',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',cut:n=>'Hanya 500 link pertama yang dipakai ('+n+' tidak ikut). Jalankan sisanya terpisah.',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',logo:'Padat + logo',compact:'Padat',page:'Halaman',
  ready:'Siap',working:(a,b)=>'Memproses '+a+'/'+b,links:n=>n+' link',none:'Belum ada kliping. Paste link di atas.',saved:(a,b)=>a+'/'+b+' berhasil',
  zip:'ZIP',finder:'Tampilkan di Finder',sSave:'Folder simpan',sLogos:'Logo media',logosHelp:'Tambah logo sendiri untuk satu media: simpan gambar dengan nama website-nya, misalnya kompas.com.png (tanpa www; .jpg, .webp, .svg juga bisa) di folder logos. Punyamu dipakai lebih dulu dari bawaan. Logo yang ketemu otomatis tersimpan di subfolder "auto"; salin satu ke folder di atasnya untuk menggantinya.',openLogos:'Buka folder logo',sDef:'Bawaan',mode:'Mode',sLang:'Bahasa',chg:'Ganti…',open:'Buka folder',quit:'Keluar dari News Clipper',
  failed:'Gagal',changed:'Folder simpan diganti',bye:'News Clipper sudah berhenti. Tab ini boleh ditutup.',running:'Memproses…'}};
 let L=(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||((navigator.language||'').startsWith('id')?'id':'en'),S={folder:'',mode:'logo',label:true},mode='logo',cur=null,timer=null,view='home';
 const t=k=>T[L][k],esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b||{})}).then(r=>r.json());
-const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),m.length>60?6000:1800)};
 function show(v){view=v;['home','results','settings'].forEach(x=>$('#'+x).hidden=x!==v)}
 function setSeg(id,val){$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===val||b.dataset.l===val)))}
 function applyLang(){document.documentElement.lang=L;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#links').placeholder=t('ph');$('#go').textContent=t('go');
@@ -262,7 +281,8 @@ $('#gear').onclick=()=>{loadSettings();show('settings')};$('#back').onclick=$('#
 $('#chg').onclick=async()=>{const r=await post('/api/choose-folder');if(r.folder){S.folder=r.folder;$('#folder').textContent=r.folder;toast(t('changed'))}};
 $('#openDir').onclick=()=>post('/api/open');$('#openLogos').onclick=()=>post('/api/open-logos');
 $('#quit').onclick=async()=>{await post('/api/quit');document.body.innerHTML='<p style="padding:24px;font:14px -apple-system,sans-serif">'+esc(t('bye'))+'</p>'};
-$('#go').onclick=async()=>{const j=await post('/api/run',{links:parse(),mode,label:$('#label').checked});$('#links').value='';count();watch(j.id)};
+$('#go').onclick=async()=>{const b=$('#go');b.disabled=true;let j={};try{j=await post('/api/run',{links:parse(),mode,label:$('#label').checked})}catch(e){j={error:String(e)}}
+ if(j.error){toast(j.error);count();return}if(j.cut)toast(t('cut')(j.cut));$('#links').value='';count();watch(j.id)};
 function watch(id){cur=id;clearTimeout(timer);tick(id)}
 async function tick(id){const j=await (await fetch('/api/job/'+id)).json();
  if(j.running){$('#dot').className='dot busy';$('#status').textContent=t('working')(j.rows.length,j.total);timer=setTimeout(()=>tick(id),1500)}else idle();
@@ -350,11 +370,11 @@ class H(BaseHTTPRequestHandler):
                                  {"Content-Disposition": f'attachment; filename="clippings-{parts[2]}.csv"'})
             if parts[3] == "zip":
                 buf = io.BytesIO()
-                root = Path(info.get("folder") or out_dir())
+                root = Path(info.get("folder") or out_dir()).expanduser().resolve()  # the files are stored resolved
                 with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
                     z.write(JOBS / parts[2] / "clippings.csv", "clippings.csv")
                     for r in info["rows"]:
-                        f = Path(r.get("file") or "")
+                        f = Path(r.get("file") or "").resolve()
                         if r.get("status") == "ok" and f.is_file() and root in f.parents:
                             z.write(f, str(f.relative_to(root)))
                 return self.send(200, buf.getvalue(), "application/zip",
@@ -410,11 +430,15 @@ class H(BaseHTTPRequestHandler):
             threading.Timer(0.3, lambda: os._exit(0)).start()
             return
         if self.path == "/api/run":
-            links = [l for l in data.get("links", []) if isinstance(l, str) and l.startswith(("http://", "https://"))][:500]
+            links = [l for l in data.get("links", []) if isinstance(l, str) and l.startswith(("http://", "https://"))]
             if not links:
                 return self.send(400, {"error": "no links"})
+            cut = max(0, len(links) - 500)
             mode = data.get("mode") if data.get("mode") in ("logo", "compact", "page") else "logo"
-            return self.send(200, {"id": start_job(links, mode, bool(data.get("label", True)))})
+            try:
+                return self.send(200, {"id": start_job(links[:500], mode, bool(data.get("label", True))), "cut": cut})
+            except JobError as e:
+                return self.send(400, {"error": str(e)})
         self.send(404, {"error": "not found"})
 
 
@@ -425,14 +449,27 @@ def make_server():
 
 def replace_old_instance():
     """Port busy: if the running copy is older than this one, ask it to quit so this version takes over."""
-    import urllib.request
+    import urllib.request, urllib.error
     base = f"http://127.0.0.1:{PORT}"
+    def vt(v):
+        try:
+            return tuple(int(x) for x in str(v).split("."))
+        except ValueError:
+            return (0,)
     try:
         with urllib.request.urlopen(base + "/api/version", timeout=2) as r:
-            if json.loads(r.read()).get("version") == VERSION:
-                return False  # same version already running
+            other = json.loads(r.read()).get("version")
+        if vt(other) >= vt(VERSION):
+            return False  # the same or a newer version is running: leave it alone
+    except urllib.error.HTTPError as e:
+        try:
+            if json.loads(e.read()).get("error") != "not found":
+                return False
+        except Exception:
+            return False  # something else is using the port: do not touch it
+        # a News Clipper from before /api/version existed (it answers {"error": "not found"}): older, replace it
     except Exception:
-        pass  # no /api/version: an older copy
+        return False
     try:
         urllib.request.urlopen(urllib.request.Request(base + "/api/quit", data=b"{}", method="POST"), timeout=2)
     except Exception:
