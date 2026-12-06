@@ -134,7 +134,7 @@ META_JS = r"""
     const score = words.filter(w => tw.has(w)).length + words.length / 100 - (h.closest('nav') ? 50 : 0);
     if (score > best) { best = score; top = r.top + window.scrollY; window.__klipH1 = h; }
   }
-  return {date, title, site, h1Top: top};
+  return {date, title, site, h1Top: top, h1Text: (window.__klipH1 && window.__klipH1.innerText || '').slice(0, 200)};
 }
 """
 
@@ -469,6 +469,9 @@ def shoot(page, url, args, outdir: Path):
     page.evaluate(CLEAN_JS)  # pop-ups that appear late
 
     meta = page.evaluate(META_JS)
+    # a "page not found" page that was served with status 200, or whose status was lost because the page was slow
+    if not meta.get("date") and re.search(r"(tidak ditemukan|not found|\b404\b|tidak tersedia|doesn.?t exist|tidak ada)", f"{meta.get('title') or ''} {meta.get('h1Text') or ''}", re.I):
+        raise ClipError("looks like a 'page not found' page")
     d = parse_date(meta.get("date")) or date_from_url(final_url) or date_from_url(url)
     media = media_name(final_url)
     title = clean_title((meta.get("title") or "").strip(), meta.get("site") or "", media, site_host(final_url))
