@@ -120,6 +120,9 @@ section.soft { background:var(--soft); }
 .dark .stat b { color:var(--accent-d); }
 .stat span { display:block; margin-top:12px; font-size:15px; color:var(--muted); max-width:16em; }
 
+.eng-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.eng-chips .chip { margin:0; }
+.eng-chips .chip-all { background:var(--accent); color:#fff; }
 .chip { display:inline-block; margin:6px 0 0; padding:6px 14px; border:2px solid var(--accent); color:var(--accent); border-radius:999px; font-size:14px; font-weight:800; text-decoration:none; }
 a.chip:hover { background:var(--accent); color:#fff; }
 .plain { margin:0 0 16px; padding-left:20px; font-size:18px; color:#2a2a28; }
@@ -737,6 +740,9 @@ def home(lang="en"):
     mc = "\n".join(f'    <div class="stat"><b>{b}</b><span>{l}</span></div>' for b, l in T["mc_stats"])
     work_note = f'\n  <p class="muted" style="margin:-12px 0 28px;color:var(--muted)">{T["work_note"]}</p>' if T["work_note"] else ""
     eng_p = "\n".join(f"      <p>{p}</p>" for p in T["eng_p"])
+    eng_tools = "\n".join(
+        f'        <a class="chip" href="{BASE}{t["url"]}">{e(t["name"])}</a>'
+        for slug in HOME_TOOLS for t in TOOLS if t["slug"] == slug)
     eng_li = "\n".join(f"        <li>{x}</li>" for x in T["eng_list"])
     about_p = "\n".join(f"      <p>{p}</p>" for p in T["about_p"])
     if T.get("cta"):  # fill-in-the-blank contact sentence on the blue band
@@ -798,7 +804,10 @@ def home(lang="en"):
     <div>
       <p class="label">{T['eng_label']}</p>
       <h2>{T['eng_h2']}</h2>
-      <a class="chip" href="{rel(cur, tools_file(lang))}">{T['eng_chip']} →</a>
+      <div class="eng-chips">
+{eng_tools}
+        <a class="chip chip-all" href="{rel(cur, tools_file(lang))}">{T['eng_chip']} →</a>
+      </div>
     </div>
     <div>
 {eng_p}
@@ -945,6 +954,7 @@ def guides_index(lang="en"):
     return head(C["guides_title"], C["guides_desc"], cur, ld(crumbs), None, lang, alt) + top + body + foot(cur, lang)
 
 
+HOME_TOOLS = ["file-shrinker", "news-clipper", "qr-code-generator", "metadata-cleaner"]  # shown on the home page; Meeting Minutes is left out until it is ready
 TOOL_ICONS = {  # 24px line icons, drawn in currentColor
     "pdf": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17.5h4"/>',
     "video": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
