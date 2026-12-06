@@ -31,7 +31,7 @@ CHROME = {
         "tool_guides_h": "Tool how-tos", "tool_guides_lead": "Step-by-step guides for the tools on the Tools page: what size to aim for, which settings to pick, and why.",
         "tool_guides_label": "Guides", "en_only": "", "related": "Related guides", "try_tool": "Try it free",
         # /about/: entity page, linked from the footer only
-        "profile": "Profile",
+        "profile": "Experience",
         "about_title": "About Rizky Wicaksono | Public Relations Consultant in Jakarta",
         "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) is a Public Relations Consultant in Jakarta: media relations, integrated marketing communications and brand storytelling. Profiles on LinkedIn, GitHub, Medium and more.",
         "about_lead": "Public Relations Consultant in Jakarta.",
@@ -65,7 +65,7 @@ CHROME = {
         "tool_guides_h": "Panduan alat", "tool_guides_lead": "Panduan langkah demi langkah untuk alat di halaman Tools: ukuran yang perlu dikejar, pengaturan yang dipilih, dan alasannya.",
         "tool_guides_label": "Panduan", "en_only": " (English)", "related": "Panduan terkait", "try_tool": "Coba gratis",
         # /id/about/: halaman entitas, hanya ditautkan dari footer
-        "profile": "Profil",
+        "profile": "Pengalaman",
         "about_title": "Tentang Rizky Wicaksono | Konsultan Public Relations di Jakarta",
         "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) adalah Konsultan Public Relations di Jakarta: media relations, komunikasi pemasaran terpadu, dan brand storytelling. Profil di LinkedIn, GitHub, Medium, dan lainnya.",
         "about_lead": "Konsultan Public Relations di Jakarta.",
