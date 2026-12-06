@@ -47,7 +47,7 @@ mc_stats:
     label: "People led: 36 core team and 26 volunteers"
 eng_label: Public relations engineering
 eng_h2: PR that learns to build with AI
-eng_chip: "Try the first tool: File Shrinker"
+eng_chip: See all tools
 eng_p:
   - I can’t code, and I’m not claiming to. What I do have is enough curiosity
     and skill to understand how things are built, learn more, and try, with AI
