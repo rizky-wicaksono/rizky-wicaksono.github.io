@@ -70,9 +70,9 @@ h1 > .label { display:block; line-height:1.65; letter-spacing:normal; }
 .btn.ghost:hover { border-color:#fff; background:transparent; }
 .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; }
 
-.hero { padding-block:clamp(48px, 9vw, 120px) clamp(64px, 10vw, 128px); }
+.hero { padding-block:clamp(40px, 6vw, 72px) clamp(48px, 6vw, 80px); }
 .hero .wrap { display:grid; grid-template-columns:1.35fr 1fr; gap:48px; align-items:center; }
-.hero-art { width:100%; max-width:440px; justify-self:end; }
+.hero-art { width:100%; max-width:380px; justify-self:end; }
 .hero-art .blob { display:block; position:relative; aspect-ratio:1; border-radius:50%; background:var(--accent-d); overflow:hidden; }
 .hero-art .blob img { position:absolute; left:50%; bottom:-2%; width:86%; height:auto; transform:translateX(-50%); }
 /* soft dot texture and a blue glow behind the illustration, so the hero isn't a flat black block */
@@ -123,6 +123,9 @@ section.soft { background:var(--soft); }
 .eng-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
 .eng-chips .chip { margin:0; }
 .eng-chips .chip-all { background:var(--accent); color:#fff; }
+.about-h { font-size:28px; margin:56px 0 20px; }
+.about-profiles { display:flex; flex-wrap:wrap; gap:10px; margin:0; }
+.about-profiles .chip { margin:0; }
 .chip { display:inline-block; margin:6px 0 0; padding:6px 14px; border:2px solid var(--accent); color:var(--accent); border-radius:999px; font-size:14px; font-weight:800; text-decoration:none; }
 a.chip:hover { background:var(--accent); color:#fff; }
 .plain { margin:0 0 16px; padding-left:20px; font-size:18px; color:#2a2a28; }
@@ -788,6 +791,7 @@ def home(lang="en"):
     </div>
     <div>
 {about_p}
+      <p><a class="more" href="{rel(cur, about_file(lang))}">{T['about_more']}</a></p>
     </div>
   </div>
 </div></section>
@@ -801,6 +805,20 @@ def home(lang="en"):
   </div>
   <div class="mc-stats">
 {mc}
+  </div>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+  <h2>{T['work_h2']}</h2>{work_note}
+  <div class="cards">
+{chr(10).join(cards)}
+  </div>
+</div></section>
+
+<section class="block soft" id="services"><div class="wrap">
+  <h2>{T['services_h2']}</h2>
+  <div class="services">
+{services}
   </div>
 </div></section>
 
@@ -822,28 +840,6 @@ def home(lang="en"):
       <p>{T['eng_end']}</p>
     </div>
   </div>
-</div></section>
-
-<section class="block soft" id="services"><div class="wrap">
-  <h2>{T['services_h2']}</h2>
-  <div class="services">
-{services}
-  </div>
-</div></section>
-
-<section class="block" id="work"><div class="wrap">
-  <h2>{T['work_h2']}</h2>{work_note}
-  <div class="cards">
-{chr(10).join(cards)}
-  </div>
-</div></section>
-
-<section class="block soft" id="experience"><div class="wrap">
-  <h2>{T['exp_h2']}</h2>
-  <ul class="rows">
-{rows}
-  </ul>
-  <p class="edu">{T['edu']}</p>
 </div></section>
 
 <section class="block" id="writing"><div class="wrap">
@@ -1120,7 +1116,8 @@ def about(lang="en"):
     C = CHROME[lang]
     cur = dir_of(about_file(lang))
     summary = "\n".join(f"<p>{p}</p>" for p in C["about_p"])
-    links = "\n".join(f'<li><a href="{url}" rel="me noopener">{name}</a></li>' for name, url in PROFILES)
+    links = "\n".join(f'<a class="chip" href="{url}" rel="me noopener">{name}</a>' for name, url in PROFILES)
+    exp_rows = "\n".join(f'  <li><b>{e(r)}</b><span style="color:var(--muted)">{e(w)}</span><span class="when">{e(d)}</span></li>' for r, w, d in (EXPERIENCE if lang == "en" else EXPERIENCE_ID))
     top = f"""<section class="case-hero"><div class="wrap" style="grid-template-columns:1fr">
   <div>
     <a class="crumb" href="{rel(cur, home_file(lang))}">{C['home']}</a>
@@ -1130,13 +1127,18 @@ def about(lang="en"):
 </div></section>
 </div>
 """
-    body = f"""<section class="block"><div class="wrap"><div class="prose">
+    body = f"""<section class="block"><div class="wrap">
+<div class="prose">
 {summary}
-<h2>{C['profiles_h']}</h2>
-<ul>
-{links}
+</div>
+<h2 class="about-h">{HOME[lang]['exp_h2']}</h2>
+<ul class="rows">
+{exp_rows}
 </ul>
-</div></div></section>
+<p class="edu">{HOME[lang]['edu']}</p>
+<h2 class="about-h">{C['profiles_h']}</h2>
+<p class="about-profiles">{links}</p>
+</div></section>
 </main>
 """
     page = public(about_file(lang))

@@ -102,6 +102,9 @@ content:
     - name: eng_chip
       label: 'PR engineering: tautan ke Tools / link to Tools'
       type: string
+    - name: about_more
+      label: 'Tautan ke halaman Experience / Link to the Experience page'
+      type: string
     - name: eng_p
       label: 'PR engineering: paragraf / paragraphs'
       type: text
@@ -306,6 +309,9 @@ content:
       type: string
     - name: eng_chip
       label: 'PR engineering: tautan ke Tools / link to Tools'
+      type: string
+    - name: about_more
+      label: 'Tautan ke halaman Experience / Link to the Experience page'
       type: string
     - name: eng_p
       label: 'PR engineering: paragraf / paragraphs'
