@@ -15,7 +15,7 @@ from urllib.parse import urlparse, parse_qs, quote
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, "frozen", False)  # running inside News Clipper.app
 PORT = int(os.environ.get("NEWS_CLIPPER_PORT", "8010"))
-VERSION = "1.6"  # bump when the app changes: a newer copy replaces an older one that is still running
+VERSION = "1.6.1"  # bump when the app changes: a newer copy replaces an older one that is still running
 SUPPORT = Path(os.environ.get("NEWS_CLIPPER_SUPPORT") or Path.home() / "Library" / "Application Support" / "News Clipper")  # env override is for tests
 SETTINGS_FILE = SUPPORT / "settings.json"
 JOBS = SUPPORT / "jobs"
