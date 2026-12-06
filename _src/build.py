@@ -221,6 +221,7 @@ a.cov:hover .hl { text-decoration:underline; text-decoration-color:var(--accent)
 .prose ol.steps li::before { content:counter(step); position:absolute; left:0; top:2px; width:32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; font-size:15px; font-weight:800; display:grid; place-items:center; }
 .prose ol.steps b { display:block; }
 .prose a { color:var(--accent); }
+.prose code { overflow-wrap:anywhere; }
 .tool-cta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; background:var(--ink); color:#fff; border-radius:12px; padding:22px 24px; margin:28px 0 8px; }
 .tool-cta p { color:var(--dark-muted); margin:4px 0 0; font-size:16px; line-height:1.5; }
 .tool-cta b { font-size:18px; }
@@ -309,6 +310,10 @@ button.btn { font:inherit; font-weight:800; font-size:16px; line-height:inherit;
   .hd-right { width:100%; justify-content:space-between; gap:12px; flex-wrap:nowrap; }
   nav ul { gap:4px 14px; }
   nav a { font-size:14px; }
+  /* grow the tap area to 44px without moving anything */
+  nav a, .crumb, .lang a, .clients-toggle { position:relative; }
+  nav a::after, .crumb::after { content:""; position:absolute; inset:-13px -4px; }
+  .lang a::after, .clients-toggle::after { content:""; position:absolute; inset:-6px -2px; }
   header.site.is-scrolled { padding-top:8px; }
   header.site.is-scrolled .wrap { width:calc(100% - 16px); border-radius:20px; padding:10px 14px; gap:6px; }
   html { scroll-padding-top:112px; }
@@ -734,7 +739,7 @@ def home(lang="en"):
       </a>""")
     wlist = "\n".join(
         f'    <li><a href="{rel(cur, article_file(a, lang))}"><div><h3>{e(a[lang]["title"])}</h3><p>{e(a[lang]["desc"])}</p></div><span class="when">{a[lang]["minutes"]} {C["min"]}</span></a></li>'
-        for a in arts(lang, tool=False))
+        for a in arts(lang, tool=False)[:3])  # newest three; the rest are on the Guides page
     exp = EXPERIENCE if lang == "en" else EXPERIENCE_ID
     rows = "\n".join(f'      <li><b>{e(r)}</b><span style="color:var(--muted)">{e(w)}</span><span class="when">{e(d)}</span></li>' for r, w, d in exp)
     mc = "\n".join(f'    <div class="stat"><b>{b}</b><span>{l}</span></div>' for b, l in T["mc_stats"])
