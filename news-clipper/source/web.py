@@ -122,7 +122,7 @@ $.NSApplication.sharedApplication;
 $.NSApp.setActivationPolicy($.NSApplicationActivationPolicyAccessory);
 $.NSRunningApplication.currentApplication.activateWithOptions($.NSApplicationActivateIgnoringOtherApps);
 const a = Application.currentApplication(); a.includeStandardAdditions = true;
-const opts = {withPrompt: "Where should News Clipper save screenshots?"};
+const opts = {withPrompt: "Where should Clipo save screenshots?"};
 const start = %s;
 if (start) opts.defaultLocation = Path(start);
 a.chooseFolder(opts).toString();
@@ -150,7 +150,7 @@ def choose_folder():
 
 # ------------------------------------------------------------------ page
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>News Clipper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Clipo (News Clipper)</title>
 <style>
 @font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/fonts/manrope-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(/fonts/manrope-latin-500-normal.woff2) format("woff2")}
@@ -205,7 +205,7 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:.95}
 </style></head><body>
 <header class="bar"><div class="in">
-  <span class="brand"><i aria-hidden="true"></i>News Clipper</span>
+  <span class="brand"><i aria-hidden="true"></i>Clipo (News Clipper)</span>
   <span class="status"><span class="dot" id="dot"></span><span id="status"></span></span>
   <span class="sp"></span>
   <button class="icon" id="gear" data-i="settings"></button>
@@ -250,14 +250,14 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 <dialog id="dlg"><img id="big" alt=""></dialog><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const T={en:{settings:'Settings',h1:'News Clipper',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',cut:n=>'Only the first 500 links were used ('+n+' left out). Run the rest separately.',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',logo:'Compact + logo',compact:'Compact',page:'Page',
+const T={en:{settings:'Settings',h1:'Clipo (News Clipper)',lead:'Paste news links and get a same-size screenshot of each article, filed by date and outlet, with a CSV clipping list.',made:'By',role:'public relations engineer',about:'About this tool',tools:'All tools',recent:'Recent clippings',cut:n=>'Only the first 500 links were used ('+n+' left out). Run the rest separately.',back:'Back',lbl:'Outlet · date · link line',ph:'Paste news links here, one per line',go:'Take screenshots',logo:'Compact + logo',compact:'Compact',page:'Page',
  ready:'Ready',working:(a,b)=>'Working '+a+'/'+b,links:n=>n+(n===1?' link':' links'),none:'No clippings yet. Paste some links above.',saved:(a,b)=>a+'/'+b+' saved',
  zip:'ZIP',finder:'Show in Finder',sSave:'Save location',sLogos:'Outlet logos',logosHelp:'Add your own logo for an outlet: save an image named after its website, for example kompas.com.png (no www; .jpg, .webp and .svg also work), in the logos folder. Yours is used before the built-in one. Logos found automatically are saved in its "auto" subfolder; copy one up a level to replace it.',openLogos:'Open logos folder',sDef:'Defaults',mode:'Mode',sLang:'Language',chg:'Change…',open:'Open folder',quit:'Quit News Clipper',
- failed:'Failed',changed:'Save location changed',bye:'News Clipper has stopped. You can close this tab.',running:'Working…'},
- id:{settings:'Pengaturan',h1:'News Clipper',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',cut:n=>'Hanya 500 link pertama yang dipakai ('+n+' tidak ikut). Jalankan sisanya terpisah.',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',logo:'Padat + logo',compact:'Padat',page:'Halaman',
+ failed:'Failed',changed:'Save location changed',bye:'Clipo (News Clipper) has stopped. You can close this tab.',running:'Working…'},
+ id:{settings:'Pengaturan',h1:'Clipo (News Clipper)',lead:'Paste link berita dan dapatkan screenshot tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV.',made:'By',role:'public relations engineer',about:'Tentang alat ini',tools:'Semua alat',recent:'Kliping terbaru',cut:n=>'Hanya 500 link pertama yang dipakai ('+n+' tidak ikut). Jalankan sisanya terpisah.',back:'Kembali',lbl:'Baris media · tanggal · link',ph:'Paste link berita di sini, satu per baris',go:'Ambil screenshot',logo:'Padat + logo',compact:'Padat',page:'Halaman',
  ready:'Siap',working:(a,b)=>'Memproses '+a+'/'+b,links:n=>n+' link',none:'Belum ada kliping. Paste link di atas.',saved:(a,b)=>a+'/'+b+' berhasil',
  zip:'ZIP',finder:'Tampilkan di Finder',sSave:'Folder simpan',sLogos:'Logo media',logosHelp:'Tambah logo sendiri untuk satu media: simpan gambar dengan nama website-nya, misalnya kompas.com.png (tanpa www; .jpg, .webp, .svg juga bisa) di folder logos. Punyamu dipakai lebih dulu dari bawaan. Logo yang ketemu otomatis tersimpan di subfolder "auto"; salin satu ke folder di atasnya untuk menggantinya.',openLogos:'Buka folder logo',sDef:'Bawaan',mode:'Mode',sLang:'Bahasa',chg:'Ganti…',open:'Buka folder',quit:'Keluar dari News Clipper',
- failed:'Gagal',changed:'Folder simpan diganti',bye:'News Clipper sudah berhenti. Tab ini boleh ditutup.',running:'Memproses…'}};
+ failed:'Gagal',changed:'Folder simpan diganti',bye:'Clipo (News Clipper) sudah berhenti. Tab ini boleh ditutup.',running:'Memproses…'}};
 let L=(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||((navigator.language||'').startsWith('id')?'id':'en'),S={folder:'',mode:'logo',label:true},mode='logo',cur=null,timer=null,view='home';
 const t=k=>T[L][k],esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b||{})}).then(r=>r.json());
@@ -500,7 +500,7 @@ def main():
     if srv is None:
         webbrowser.open(url)
         return
-    print(f"News Clipper is running at {url}  (Ctrl+C to stop)")
+    print(f"Clipo (News Clipper) is running at {url}  (Ctrl+C to stop)")
     if "--no-open" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

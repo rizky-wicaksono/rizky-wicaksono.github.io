@@ -547,7 +547,7 @@ def install_chromium():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="News Clipper: same-size screenshots of news articles from a list of links.")
+    ap = argparse.ArgumentParser(description="Clipo (News Clipper): same-size screenshots of news articles from a list of links.")
     ap.add_argument("links", type=Path, help=".txt (one link per line) or .csv (url column)")
     ap.add_argument("--out", type=Path, default=HERE / "output", help="output folder (default: ./output)")
     ap.add_argument("--mode", choices=["logo", "compact", "page", "padat", "halaman"], default="logo",
