@@ -44,8 +44,8 @@ faq:
 <h2>What I have built so far, and how far it goes</h2>
 <p>I want to be honest here, because “engineer” can sound bigger than it is. These are small tools, built by a PR consultant, still improving:</p>
 <ul>
-<li><a href="https://rizky-wicaksono.github.io/file-shrinker/">File Shrinker</a> compresses PDF, video and audio in your browser so files fit in an email. Nothing is uploaded. It solves a very ordinary problem: the deck that bounces back.</li>
-<li><a href="https://rizky-wicaksono.github.io/meeting-minutes/">Minutes of Meeting</a> turns a transcript into a structured draft of minutes. It runs in the browser with no AI and no upload, so the output is a draft that needs checking against the recording.</li>
+<li><a href="https://rizky-wicaksono.github.io/file-shrinker/">Shrinko (File Shrinker)</a> compresses PDF, video and audio in your browser so files fit in an email. Nothing is uploaded. It solves a very ordinary problem: the deck that bounces back.</li>
+<li><a href="https://rizky-wicaksono.github.io/meeting-minutes/">Minuto (Minutes of Meeting)</a> turns a transcript into a structured draft of minutes. It runs in the browser with no AI and no upload, so the output is a draft that needs checking against the recording.</li>
 <li>A <strong>media monitor</strong> for my own use: it collects news from public sources into one searchable place. It is early, and it is a personal tool, not a product.</li>
 </ul>
 <p>None of these “do PR”. They remove small frictions around it. That is the honest scale of where things are today, and I would rather say so than oversell it.</p>
