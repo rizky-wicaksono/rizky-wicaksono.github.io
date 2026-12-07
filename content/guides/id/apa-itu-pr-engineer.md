@@ -44,8 +44,8 @@ faq:
 <h2>Yang sudah saya bangun, dan seberapa jauh</h2>
 <p>Saya ingin jujur di sini, karena kata “engineer” bisa terdengar lebih besar dari kenyataannya. Ini alat-alat kecil, dibuat seorang konsultan PR, dan masih terus diperbaiki:</p>
 <ul>
-<li><a href="https://rizky-wicaksono.github.io/file-shrinker/?lang=id">File Shrinker</a> mengecilkan PDF, video, dan audio di browser agar muat dikirim lewat email. Tidak ada yang diunggah. Masalahnya sangat sehari-hari: deck yang mental dari email.</li>
-<li><a href="https://rizky-wicaksono.github.io/meeting-minutes/?lang=id">Pembuat Notulen Rapat</a> mengubah transkrip menjadi draf notulen terstruktur. Berjalan di browser tanpa AI dan tanpa unggahan, jadi hasilnya adalah draf yang tetap perlu dicek dengan rekaman.</li>
+<li><a href="https://rizky-wicaksono.github.io/file-shrinker/?lang=id">Shrinko (File Shrinker)</a> mengecilkan PDF, video, dan audio di browser agar muat dikirim lewat email. Tidak ada yang diunggah. Masalahnya sangat sehari-hari: deck yang mental dari email.</li>
+<li><a href="https://rizky-wicaksono.github.io/meeting-minutes/?lang=id">Minuto (Pembuat Notulen Rapat)</a> mengubah transkrip menjadi draf notulen terstruktur. Berjalan di browser tanpa AI dan tanpa unggahan, jadi hasilnya adalah draf yang tetap perlu dicek dengan rekaman.</li>
 <li><strong>Media monitor</strong> untuk pemakaian pribadi: mengumpulkan berita dari sumber publik ke satu tempat yang bisa dicari. Masih awal, dan ini alat pribadi, bukan produk.</li>
 </ul>
 <p>Tidak satu pun dari ini “mengerjakan PR”. Semuanya mengurangi gesekan kecil di sekitarnya. Itulah skala yang jujur untuk saat ini, dan saya lebih memilih mengatakannya daripada melebih-lebihkan.</p>

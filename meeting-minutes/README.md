@@ -1,4 +1,6 @@
-# Meeting Minutes Maker
+# Minuto (Meeting Minutes Maker)
+
+Minuto is the new name of the Meeting Minutes Maker: the tool names now end in "o", after Wicaksono. The address stays `/meeting-minutes/`.
 
 **Turn a meeting transcript into minutes of meeting or a client contact report, right in your browser. Free, no sign-up, no AI, and your transcript never leaves your computer.**
 

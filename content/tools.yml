@@ -1,6 +1,6 @@
 # Tools page cards. Edited with Pages CMS; read by _src/content.py.
 tools:
-- name: File Shrinker
+- name: Shrinko (File Shrinker)
   url: /file-shrinker/
   slug: file-shrinker
   icons:
@@ -26,7 +26,7 @@ tools:
     tags:
     - Gratis
     - Jalan di browser
-- name: Meeting Minutes Maker
+- name: Minuto (Minutes of Meeting)
   url: /meeting-minutes/
   slug: meeting-minutes
   icons:
@@ -49,7 +49,7 @@ tools:
     - Gratis
     - Jalan di browser
     - Tanpa AI
-- name: QR Code Generator
+- name: Scano (QR Code Generator)
   url: /qr-code-generator/
   slug: qr-code-generator
   icons:
@@ -72,7 +72,7 @@ tools:
     - Gratis
     - Jalan di browser
     - Tanpa watermark
-- name: Metadata Cleaner
+- name: Scrubo (Metadata Cleaner)
   url: /metadata-cleaner/
   slug: metadata-cleaner
   icons:
@@ -92,7 +92,7 @@ tools:
     - Gratis
     - Jalan di browser
     - Sebelum dan sesudah
-- name: News Clipper
+- name: Clipo (News Clipper)
   url: /news-clipper/
   slug: news-clipper
   icons:

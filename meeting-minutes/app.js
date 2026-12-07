@@ -13,7 +13,7 @@
   const U = {
     en: {
       skip: "Skip to the tool", navTools: "Tools", navWork: "Work", navGuides: "PR Guides", navContact: "Contact", crumb: "← All tools",
-      h1: "Meeting Minutes Maker",
+      h1: "Minuto (Minutes of Meeting)",
       lead: "Turn a meeting transcript into minutes or a client contact report: agenda, discussion, decisions and action items. You pick what goes in; the tool only suggests.",
       trust1: "Free, no sign-up", trust2: "Nothing is uploaded", trust3: "No AI: simple word rules you can check",
       sTranscript: "Transcript", loadFile: "Open .txt / .srt / .vtt file", sampleLabel: "Load a sample transcript",
@@ -34,7 +34,7 @@
       priv2: "Nothing is saved unless you click “Save draft in this browser”. That keeps one draft in this browser’s local storage on this device only, until you clear it. Do not use it on a shared computer.",
       saveDraft: "Save draft in this browser", loadDraft: "Restore saved draft", clearAll: "Clear everything",
       guideLead: "How to write minutes people can trust, and why the recording still matters:", guideLink: "read the guide",
-      foot: "Meeting Minutes Maker is made by Rizky Wicaksono, public relations engineer. Free to use. Your transcript never leaves this browser.",
+      foot: "Minuto (Meeting Minutes Maker) is made by Rizky Wicaksono, public relations engineer. Free to use. Your transcript never leaves this browser.",
       footTools: "All tools", footHome: "Portfolio", footSrc: "Source on GitHub",
       // dynamic
       fmt: { srt: "SRT subtitles", vtt: "WebVTT subtitles", range: "[start - end] timestamps", "speaker-time": "speaker with timestamp", meet: "Google Meet / Gemini style", "speaker-block": "speaker blocks (Otter / MacWhisper style)", time: "[time] timestamps", speaker: "“Name: text” lines", plain: "plain text, no timestamps" },
@@ -56,7 +56,7 @@
     },
     id: {
       skip: "Lompat ke alat", navTools: "Tools", navWork: "Karya", navGuides: "Panduan PR", navContact: "Kontak", crumb: "← Semua alat",
-      h1: "Pembuat Notulen Rapat",
+      h1: "Minuto (Notulen Rapat)",
       lead: "Ubah transkrip rapat menjadi notulen atau contact report untuk klien: agenda, pembahasan, keputusan, dan tindak lanjut. Anda yang memilih isinya; alat ini hanya memberi saran.",
       trust1: "Gratis, tanpa daftar", trust2: "Tidak ada yang diunggah", trust3: "Tanpa AI: aturan kata sederhana yang bisa dicek",
       sTranscript: "Transkrip", loadFile: "Buka file .txt / .srt / .vtt", sampleLabel: "Muat contoh transkrip",
@@ -77,7 +77,7 @@
       priv2: "Tidak ada yang disimpan kecuali Anda mengklik “Simpan draf di browser ini”. Itu menyimpan satu draf di penyimpanan lokal browser ini, hanya di perangkat ini, sampai Anda menghapusnya. Jangan dipakai di komputer bersama.",
       saveDraft: "Simpan draf di browser ini", loadDraft: "Pulihkan draf tersimpan", clearAll: "Hapus semuanya",
       guideLead: "Cara menulis notulen yang bisa dipercaya, dan kenapa rekaman tetap penting:", guideLink: "baca panduannya",
-      foot: "Pembuat Notulen Rapat dibuat oleh Rizky Wicaksono, public relations engineer. Gratis. Transkrip Anda tidak pernah keluar dari browser ini.",
+      foot: "Minuto (Pembuat Notulen Rapat) dibuat oleh Rizky Wicaksono, public relations engineer. Gratis. Transkrip Anda tidak pernah keluar dari browser ini.",
       footTools: "Semua alat", footHome: "Portofolio", footSrc: "Kode sumber di GitHub",
       fmt: { srt: "subtitle SRT", vtt: "subtitle WebVTT", range: "timestamp [mulai - selesai]", "speaker-time": "pembicara dengan timestamp", meet: "gaya Google Meet / Gemini", "speaker-block": "blok per pembicara (gaya Otter / MacWhisper)", time: "timestamp [waktu]", speaker: "baris “Nama: teks”", plain: "teks biasa, tanpa timestamp" },
       parsed: (f, n, s, k) => `Terbaca sebagai <b>${f}</b>: ${n} bagian${s ? `, ${s} pembicara` : ""}. <b>${k}</b> saran di bawah.`,
@@ -140,7 +140,7 @@
     const hrefs = { home: `${SITE}${pre}/`, tools: `${SITE}${pre}/tools/`, work: `${SITE}${pre}/#work`, guides: `${SITE}${pre}/guides/`, contact: `${SITE}${pre}/#contact` };
     $$("[data-href]").forEach((a) => { a.href = hrefs[a.dataset.href]; });
     $("#guideLink").href = ui === "id" ? `${SITE}/id/guides/cara-membuat-notulen-rapat-dari-transkrip/` : `${SITE}/guides/how-to-write-meeting-minutes-from-a-transcript/`;
-    document.title = ui === "id" ? "Pembuat Notulen Rapat: ubah transkrip jadi notulen atau contact report" : "Meeting Minutes Maker: turn a transcript into minutes or a contact report";
+    document.title = ui === "id" ? "Minuto (Pembuat Notulen Rapat): ubah transkrip jadi notulen atau contact report" : "Minuto (Meeting Minutes Maker): turn a transcript into minutes or a contact report";
     $("#outLang").value = outL();
     renderFilters(); renderCands(); renderSections(); renderPreview(); parseInfo(); draftInfo();
   }
