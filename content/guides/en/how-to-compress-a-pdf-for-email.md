@@ -45,7 +45,7 @@ faq:
 - q: Will compressing a PDF make the text blurry?
   a: Not in Keep text mode. Only the pictures are re-saved; text, fonts and vector graphics are copied unchanged. In Pages as pictures mode, text becomes part of an image.
 - q: Can I compress a PowerPoint file?
-  a: Export it to PDF first, then compress the PDF. Shrinking pictures inside .pptx files directly is on the tool’s list of ideas but not built yet.
+  a: Yes. To keep it as a PowerPoint, use the PowerPoint Compressor, which resizes the pictures inside the .pptx. If the reader only needs to read it, export to PDF and compress the PDF.
 - q: Why did my PDF barely get smaller?
   a: It may be mostly text and vector graphics already, or its pictures may use CMYK or other less common formats, which the tool leaves as they are for now.
 ---

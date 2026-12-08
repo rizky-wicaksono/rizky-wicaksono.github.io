@@ -45,7 +45,7 @@ faq:
 - q: Apakah kompres PDF membuat teks jadi buram?
   a: Tidak di mode Keep text. Hanya gambar yang disimpan ulang; teks, font, dan grafik vektor disalin tanpa perubahan. Di mode Pages as pictures, teks menjadi bagian dari gambar.
 - q: Bisakah saya mengompres file PowerPoint?
-  a: Ekspor dulu ke PDF, lalu kompres PDF-nya. Mengecilkan gambar langsung di file .pptx ada di daftar ide alat ini, tetapi belum dibuat.
+  a: Bisa. Kalau tetap ingin berbentuk PowerPoint, pakai PowerPoint Compressor, yang mengecilkan gambar di dalam file .pptx. Kalau penerima hanya perlu membaca, ekspor ke PDF lalu kompres PDF-nya.
 - q: Kenapa PDF saya hampir tidak mengecil?
   a: Mungkin isinya sebagian besar sudah teks dan grafik vektor, atau gambarnya memakai CMYK atau format lain yang kurang umum, yang untuk saat ini dibiarkan apa adanya.
 ---
