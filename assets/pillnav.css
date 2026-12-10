@@ -1,0 +1,23 @@
+/* Floating pill nav (same look as the Home page). Loaded after style.css on every page except Home. */
+header.site.psp,header.site.psp.is-scrolled{position:static;height:64px;padding:0;background:var(--dark);transition:none}
+html{scroll-padding-top:72px}
+.pillnav{position:fixed;z-index:100;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);height:48px;background:#202020;border-radius:999px;display:flex;align-items:center;gap:18px;padding:0 6px 0 14px;color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.pillnav .pb{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.pillnav .pr{width:24px;height:24px;flex:none;transform:rotate(-90deg)}.pillnav .pr circle{fill:none;stroke-width:4}.pillnav .pr .tk{stroke:#3a3a3a}.pillnav .pr .bar{stroke:#6cc4ff;stroke-linecap:round;stroke-dasharray:62.83;stroke-dashoffset:62.83}
+.pillnav .pl{display:flex;align-items:center;gap:4px}
+.pillnav ul{display:flex;gap:2px;list-style:none;margin:0 8px 0 0;padding:0}
+.pillnav ul a{display:block;color:#bdbdbd;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;transition:color .2s,background .2s}
+.pillnav ul a:hover{color:#fff}.pillnav ul a.on{color:#fff;background:rgba(255,255,255,.12)}
+.pillnav .lg{display:flex;gap:3px}.pillnav .lg a{font-weight:800;font-size:12px;text-decoration:none;padding:8px 11px;border-radius:999px;background:transparent;color:#9a9a9a}.pillnav .lg a.on{background:#fff;color:#0a0a0a}
+.pillnav .mb{display:none;border:0;background:#2f2f2f;color:#fff;font:800 13px Manrope;border-radius:999px;padding:8px 12px;cursor:pointer}
+@media (max-width:760px){.pillnav{gap:10px;height:44px;padding:0 5px 0 12px}.pillnav .pb{font-size:15px}.pillnav ul{display:none;position:absolute;left:0;right:0;top:54px;flex-direction:column;background:#202020;border-radius:24px;padding:8px;margin:0;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}.pillnav.open ul{display:flex}.pillnav ul a{font-size:17px;padding:12px 16px}.pillnav .mb{display:block}.pillnav .lg a{padding:7px 9px}}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pillnav .pr .dt{fill:#6cc4ff;stroke:none}
+.pillnav{height:38px;gap:24px;padding:0 4px 0 14px;top:12px;min-width:min(760px,calc(100% - 20px));justify-content:space-between}
+.pillnav .pb{font-size:14px;gap:8px}.pillnav .pr{width:20px;height:20px}.pillnav .pr circle{stroke-width:3.4}
+.pillnav ul{gap:0;margin-right:8px}.pillnav ul a{font-size:13px;padding:6px 12px}
+.pillnav .lg a{font-size:11px;padding:6px 10px}
+@media (max-width:760px){.pillnav{height:38px;gap:12px;padding:0 4px 0 11px}.pillnav .pb{font-size:14px}.pillnav .mb{font-size:12px;padding:6px 11px}.pillnav ul{top:46px}.pillnav ul a{font-size:16px}}
+.pillnav .lg a{padding:9px 12px}.pillnav .mb{padding:9px 14px}
+.pillnav ul a.on{color:#fff;background:rgba(255,255,255,.12)}.pillnav ul a{text-decoration:none!important}

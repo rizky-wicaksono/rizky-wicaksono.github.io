@@ -518,6 +518,13 @@ def nice_date(iso, lang="en"):
     return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
 
 
+NAV_DOT = '<svg class="pr" viewBox="0 0 24 24" aria-hidden="true"><circle class="tk" cx="12" cy="12" r="10"/><circle class="bar" id="pbar" cx="12" cy="12" r="10"/><circle class="dt" cx="12" cy="12" r="4.2"/></svg>'
+
+
+def pill_on(path, file):
+    return ' class="on" aria-current="page"' if path == dir_of(file) else ""
+
+
 def cur_attr(path, file):
     return ' aria-current="page"' if path == dir_of(file) else ""
 
@@ -544,7 +551,7 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
     sw = []
     for l in LANGS:
         if l == lang:
-            sw.append(f'<span lang="{l}" aria-current="true">{l.upper()}</span>')
+            sw.append(f'<a class="on" lang="{l}" aria-current="true" href="{rel(path, target(l))}">{l.upper()}</a>')
         else:
             sw.append(f'<a lang="{l}" hreflang="{l}" href="{rel(path, target(l))}" aria-label="{"Bahasa Indonesia" if l == "id" else "English"}">{l.upper()}</a>')
     home = home_file(lang)
@@ -572,22 +579,18 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 {fonts(pre)}<link rel="stylesheet" href="{pre}style.css">
+<link rel="stylesheet" href="{pre}assets/pillnav.css">
 <script src="{pre}assets/site.js" defer></script>
+<script src="{pre}assets/pillnav.js" defer></script>
 {SPECULATION}{extra}{GOATCOUNTER}</head>
 <body>
 <a class="skip" href="#main">{C['skip']}</a>
-<header class="site"><div class="wrap">
-  <a class="brand" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a>
-  <div class="hd-right">
-    <nav aria-label="Main"><ul>
+<header class="site psp"><nav class="pillnav" id="pillnav" aria-label="Main"><a class="pb" href="{rel(path, home)}">{NAV_DOT}Rizky Wicaksono</a><div class="pl"><ul id="pnl">
       <li><a href="{rel(path, home + '#work')}">{N['work']}</a></li>
-      <li><a href="{rel(path, tools_file(lang))}"{cur_attr(path, tools_file(lang))}>{N['tools']}</a></li>
-      <li><a href="{rel(path, guides_file(lang))}"{cur_attr(path, guides_file(lang))}>{N['guides']}</a></li>
+      <li><a href="{rel(path, tools_file(lang))}"{pill_on(path, tools_file(lang))}>{N['tools']}</a></li>
+      <li><a href="{rel(path, guides_file(lang))}"{pill_on(path, guides_file(lang))}>{N['guides']}</a></li>
       <li><a href="{rel(path, home + '#contact')}">{N['contact']}</a></li>
-    </ul></nav>
-    <div class="lang" role="group" aria-label="Language">{''.join(sw)}</div>
-  </div>
-</div></header>
+    </ul><div class="lg" role="group" aria-label="Language">{''.join(sw)}</div><button class="mb" type="button" id="pmb" aria-expanded="false">Menu</button></div></nav></header>
 <main id="main">
 <div class="dark">
 """
