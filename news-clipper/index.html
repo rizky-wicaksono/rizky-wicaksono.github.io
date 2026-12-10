@@ -18,6 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="/assets/pillnav.css">
+<style>:root{--accent-d:#6cc4ff}</style>
 <meta name="theme-color" content="#0a0a0a">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Clipo (News Clipper)", "url": "https://rizky-wicaksono.github.io/news-clipper/",
@@ -66,15 +68,12 @@ code { font-family: ui-monospace, Menlo, monospace; }
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to the tool</a>
-<header class="sitebar"><div class="wrap">
-  <a class="brand" href="https://rizky-wicaksono.github.io/" data-href="home"><i aria-hidden="true"></i>Rizky Wicaksono</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="navTools">Tools</a></li>
+<header class="site psp" id="top"><nav class="pillnav" id="pillnav" aria-label="Main"><a class="pb" href="https://rizky-wicaksono.github.io/" data-href="home"><svg class="pr" viewBox="0 0 24 24" aria-hidden="true"><circle class="tk" cx="12" cy="12" r="10"/><circle class="bar" id="pbar" cx="12" cy="12" r="10"/><circle class="dt" cx="12" cy="12" r="4.2"/></svg>Rizky Wicaksono</a><div class="pl"><ul id="pnl">
     <li><a href="https://rizky-wicaksono.github.io/#work" data-href="work" data-i="navWork">Work</a></li>
+    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="navTools" class="on" aria-current="page">Tools</a></li>
     <li><a href="https://rizky-wicaksono.github.io/guides/" data-href="guides" data-i="navGuides">PR Guides</a></li>
     <li><a href="https://rizky-wicaksono.github.io/#contact" data-href="contact" data-i="navContact">Contact</a></li>
-  </ul></nav>
-</div></header>
+  </ul><button class="mb" type="button" id="pmb" aria-expanded="false">Menu</button></div></nav></header>
 <div class="hero"><div class="wrap">
   <div class="hero-top">
     <a class="crumb" href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="crumb">← All tools</a>
@@ -144,15 +143,13 @@ code { font-family: ui-monospace, Menlo, monospace; }
   </section>
 </main>
 
-<footer class="sitefoot"><div class="wrap">
-  <p data-i="foot">Clipo (News Clipper) is made by Rizky Wicaksono, public relations engineer. Free to use.</p>
-  <ul>
-    <li><a href="https://rizky-wicaksono.github.io/tools/" data-href="tools" data-i="footTools">All tools</a></li>
-    <li><a href="https://rizky-wicaksono.github.io/" data-href="home" data-i="footHome">Portfolio</a></li>
-    <li><a href="https://github.com/rizky-wicaksono/rizky-wicaksono.github.io/tree/main/news-clipper/source" data-i="footSrc">Source on GitHub</a></li>
-  </ul>
-</div></footer>
+<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="https://rizky-wicaksono.github.io/" data-href="home"><i aria-hidden="true"></i>Rizky Wicaksono</a><p data-i="fTag">Public relations consultant in Jakarta.</p><p style="font-size:13px;color:#6f6f6a" data-i="foot">Clipo (News Clipper) is made by Rizky Wicaksono, public relations engineer. Free to use.</p></div>
+<div><h4 data-i="fSite">Site</h4><ul><li><a href="https://rizky-wicaksono.github.io/#about" data-href="about" data-i="fAbout">About</a></li><li><a href="https://rizky-wicaksono.github.io/#work" data-href="work" data-i="fWork">Selected work</a></li><li><a href="https://rizky-wicaksono.github.io/#guides" data-href="hguides" data-i="fGuides">PR Guides</a></li><li><a href="https://rizky-wicaksono.github.io/about/" data-href="exp" data-i="fExp">Experience</a></li></ul></div>
+<div><h4 data-i="fTools">Tools</h4><ul><li><a href="/file-shrinker/">Shrinko</a></li><li><a href="/qr-code-generator/">Scano</a></li><li><a href="/news-clipper/">Clipo</a></li><li><a href="/metadata-cleaner/">Scrubo</a></li><li><a href="/meeting-minutes/">Minuto</a></li></ul></div>
+<div><h4 data-i="fElse">Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/rizky-wicaksono" rel="me noopener">LinkedIn</a></li><li><a href="mailto:rizky.wcaksono@gmail.com" data-i="fEmail">Email</a></li><li><a href="https://rizkywcaksono.notion.site/Rizky-Wicaksono-Selected-Works-in-Communications-289a1011ab8a80149838f9cf12a1e07d" rel="noopener">Notion</a></li><li><a href="https://github.com/rizky-wicaksono/rizky-wicaksono.github.io/tree/main/news-clipper/source" data-i="footSrc">Source on GitHub</a></li></ul></div></div>
+<div class="fb"><span>&copy; 2026 Rizky Wicaksono</span><span class="tm"><i aria-hidden="true"></i><span id="jkt" data-c="Jakarta" data-loc="en-GB">Jakarta</span></span><a href="#top" data-i="fTop">Back to top ↑</a></div></div></footer>
 
 <script src="app.js"></script>
+<script src="/assets/pillnav.js"></script>
 </body>
 </html>

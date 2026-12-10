@@ -3,7 +3,7 @@ key: what-is-a-pr-engineer
 order: 11
 title: 'Apa itu PR engineer? Kenapa PR butuh orang yang membangun alat, bukan hanya memakainya'
 short: Apa itu PR engineer?
-desc: 'Definisi dari sudut pandang praktisi tentang “PR engineer”: orang di bidang public relations yang mengubah pekerjaan PR berulang menjadi alat kecil yang andal, sementara penilaian dan hubungan tetap dipegang manusia. Apa itu, apa bukan, dan di mana batasnya.'
+desc: "Apa itu “PR engineer”: praktisi public relations yang mengubah pekerjaan PR berulang menjadi alat kecil yang andal, sementara penilaian dan hubungan tetap di tangan manusia."
 summary: PR engineer adalah praktisi PR yang membangun alat dan alur kerja kecil untuk bagian pekerjaan PR yang berulang (pemantauan media, draf pertama, daftar media, pelaporan) supaya lebih banyak waktu untuk penilaian dan hubungan. Ini pandangan praktisi, bukan jabatan resmi. Tujuannya bukan mengotomatiskan PR, tetapi pekerjaan rutin di sekitarnya, secara jujur dan dengan manusia yang memeriksa hasilnya.
 date: '2026-12-03'
 minutes: 6

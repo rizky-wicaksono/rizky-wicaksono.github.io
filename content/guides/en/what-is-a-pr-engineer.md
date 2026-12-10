@@ -3,7 +3,7 @@ key: what-is-a-pr-engineer
 order: 11
 title: 'What is a PR engineer? Why PR needs people who build tools, not just people who use them'
 short: What is a PR engineer?
-desc: 'A practitioner’s definition of a “PR engineer”: someone in public relations who turns repetitive PR work into small, reliable tools, while keeping judgment and relationships human. What it is, what it is not, and where the limits are.'
+desc: "What a “PR engineer” is: someone in PR who turns repetitive work into small, reliable tools while keeping judgment and relationships human. What it is, is not, and its limits."
 summary: A PR engineer is a PR practitioner who builds small tools and workflows for the repetitive parts of PR work (monitoring, first drafts, media lists, reporting) so more time goes to judgment and relationships. It is a practitioner’s view, not an official job title. The goal is not to automate PR, but to automate the chores around it, honestly and with a human checking the result.
 date: '2026-12-03'
 minutes: 6
