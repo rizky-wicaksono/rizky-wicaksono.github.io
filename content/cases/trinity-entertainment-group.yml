@@ -1,7 +1,7 @@
 # Case study: Trinity Entertainment Group. The file name is the page address (/work/trinity-entertainment-group/).
 order: 8
 name: Trinity Entertainment Group
-industry: Music and entertainment
+industry: Music & entertainment
 year: '2023'
 role: PR and communication
 teaser: Artist visibility and a youth orchestra’s debut concert
@@ -33,6 +33,6 @@ coverage:
   url: https://www.youtube.com/watch?v=gxWv0mHgcrs&feature=youtu.be
   image: https://i.ytimg.com/vi/gxWv0mHgcrs/maxresdefault.jpg
 card_id:
-  industry: Musik dan hiburan
+  industry: Musik & hiburan
   year: '2023'
   teaser: Visibilitas artis dan konser perdana orkestra muda

@@ -1,7 +1,7 @@
 # Case study: CropLife Indonesia. The file name is the page address (/work/croplife-indonesia/).
 order: 9
 name: CropLife Indonesia
-industry: Agriculture and biotechnology
+industry: Agriculture & biotechnology
 year: '2023'
 role: Communication strategy
 teaser: Annual content plan on agricultural biotechnology
@@ -36,6 +36,6 @@ coverage:
   url: https://bisnis.tempo.co/read/1898143/ketahanan-pangan-kian-rapuh-indonesia-berpotensi-menjadi-importir-beras-terbesar-di-dunia
   image: ''
 card_id:
-  industry: Pertanian dan bioteknologi
+  industry: Pertanian & bioteknologi
   year: '2023'
   teaser: Rencana konten tahunan tentang bioteknologi pertanian
