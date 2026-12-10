@@ -14,3 +14,11 @@
   addEventListener('resize', prog);
   prog();
 })();
+// Jakarta clock in the footer.
+(function () {
+  var el = document.getElementById('jkt');
+  if (!el) return;
+  var t = function () { el.textContent = (el.dataset.c || 'Jakarta') + ' \u00b7 ' + new Intl.DateTimeFormat(el.dataset.loc || 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).format(new Date()); };
+  t();
+  setInterval(t, 30000);
+})();

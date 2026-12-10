@@ -585,7 +585,7 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
 {SPECULATION}{extra}{GOATCOUNTER}</head>
 <body>
 <a class="skip" href="#main">{C['skip']}</a>
-<header class="site psp"><nav class="pillnav" id="pillnav" aria-label="Main"><a class="pb" href="{rel(path, home)}">{NAV_DOT}Rizky Wicaksono</a><div class="pl"><ul id="pnl">
+<header class="site psp" id="top"><nav class="pillnav" id="pillnav" aria-label="Main"><a class="pb" href="{rel(path, home)}">{NAV_DOT}Rizky Wicaksono</a><div class="pl"><ul id="pnl">
       <li><a href="{rel(path, home + '#work')}">{N['work']}</a></li>
       <li><a href="{rel(path, tools_file(lang))}"{pill_on(path, tools_file(lang))}>{N['tools']}</a></li>
       <li><a href="{rel(path, guides_file(lang))}"{pill_on(path, guides_file(lang))}>{N['guides']}</a></li>
@@ -597,29 +597,18 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
 
 
 def foot(path, lang="en"):
-    C = CHROME[lang]
+    """Same footer as the Home page (styles in assets/pillnav.css, clock in assets/pillnav.js)."""
+    C, T = CHROME[lang], HOME[lang]
     home = home_file(lang)
-    return f"""<footer class="site"><div class="wrap">
-  <div class="cols3">
-    <div>
-      <img class="avatar" src="{rel(path, '/assets/img/rizky-wicaksono.jpg')}" alt="Rizky Wicaksono" width="48" height="48" loading="lazy" style="width:48px;height:48px;margin-bottom:14px">
-      <a class="brand" href="{rel(path, home)}" style="color:#fff"><i aria-hidden="true"></i>Rizky Wicaksono</a>
-      <p style="margin-top:14px">{C['tag']}</p>
-      <p class="note">{C['note']}</p>
-    </div>
-    <div><h4>{C['site']}</h4><ul>
-      <li><a href="{rel(path, home + '#about')}">{C['about']}</a></li>
-      <li><a href="{rel(path, home + '#work')}">{C['work']}</a></li>
-      <li><a href="{rel(path, tools_file(lang))}">{C['tools']}</a></li>
-      <li><a href="{rel(path, guides_file(lang))}">{C['guides']}</a></li>
-      <li><a href="{rel(path, home + '#contact')}">{C['contact']}</a></li>
-      <li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
-    <div><h4>{C['elsewhere']}</h4><ul>
-      <li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li>
-      <li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li></ul></div>
-  </div>
-  <p style="margin:28px 0 0"><small>&copy; 2026 Rizky Wicaksono</small></p>
-</div></footer>
+    order = {s: i for i, s in enumerate(HOME_TOOLS)}
+    tool_links = "".join(f'<li><a href="{e(t["url"])}">{e(re.sub(r" *[(].*", "", t["name"]))}</a></li>'
+                         for t in sorted(TOOLS, key=lambda t: order.get(t["slug"], 99)))
+    loc = {"en": "en-GB", "id": "id-ID"}[lang]
+    return f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{C['tag']}</p><p style="font-size:13px;color:#6f6f6a">{C['note']}</p></div>
+<div><h4>{C['site']}</h4><ul><li><a href="{rel(path, home + '#about')}">{C['about']}</a></li><li><a href="{rel(path, home + '#work')}">{C['work']}</a></li><li><a href="{rel(path, home + '#guides')}">{C['guides']}</a></li><li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
+<div><h4>{C['tools']}</h4><ul>{tool_links}</ul></div>
+<div><h4>{C['elsewhere']}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
+<div class="fb"><span>&copy; 2026 Rizky Wicaksono</span><span class="tm"><i aria-hidden="true"></i><span id="jkt" data-c="{e(T['h_badge_loc'])}" data-loc="{loc}">{e(T['h_badge_loc'])}</span></span><a href="#top">{e(T['h_top'])}</a></div></div></footer>
 </body>
 </html>
 """
