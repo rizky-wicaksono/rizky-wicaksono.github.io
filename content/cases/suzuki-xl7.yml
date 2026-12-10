@@ -1,0 +1,56 @@
+# Case study: Suzuki XL7. The file name is the page address (/work/suzuki-xl7/).
+order: 2
+name: Suzuki XL7
+industry: Automotive
+year: '2026'
+role: Public Relations
+teaser: Public relations for the Suzuki XL7 launch, from first impression to first delivery
+desc: 'Case study: 712 coverage pieces across the Suzuki XL7 launch at GIIAS 2026, a media test drive and the first-delivery handover ceremony.'
+stats:
+- number: '712'
+  label: Coverage pieces
+- number: '297'
+  label: Articles on the GIIAS launch
+- number: '109'
+  label: Articles on the handover ceremony
+background: 'In 2026 I supported Suzuki Indonesia on the launch of the new XL7, with GIIAS 2026 as the main stage. Instead of treating the launch as a single announcement, we planned it as one story that unfolds in four moments: an exclusive media first impression, the launch at GIIAS 2026, a media test drive at the show, and the first-delivery handover ceremony on 15 August. Each moment had its own job in the buying journey. The first impression built curiosity, the launch put the car on the record, the test drive moved media from reading about the XL7 to experiencing it, and the handover showed that real customers were buying it. My part was the communications content that kept every stage consistent, from press releases to supporting materials.'
+challenge: 'GIIAS is one of the busiest weeks of the auto calendar, with many brands competing for the same journalists, the same news cycle and the same headlines. A launch announcement alone fades within a day. The challenge was to keep the XL7 in the conversation before, during and after the show, to give media a different reason to cover it at each step rather than repeat one message, and to carry the technology features that matter to buyers (360 View Camera and DVR, an updated head unit, TPMS) into coverage without turning every release into a spec sheet.'
+result: 'The staged approach kept the XL7 in the news from launch to first delivery, with 712 coverage pieces in total. By the handover ceremony, orders had reached 1,300 units, as reported by Bisnis.com.'
+bullets:
+- 'GIIAS launch: 297 articles.'
+- 'Media test drive at GIIAS: 51 articles.'
+- 'Handover ceremony: 109 articles (100 from the ceremony itself, 9 organic from doorstop interviews and similar).'
+- 'Follow-up press releases on the 360 View Camera and DVR, head unit update, TPMS and the launch in 12 cities: 194 articles.'
+- 'Social: 61 XL7 review content pieces from media.'
+- 'Total: 712 coverage pieces (651 articles and 61 social).'
+coverage:
+- outlet: Kontan
+  headline: Suzuki targets 2,200 orders at GIIAS 2026, counting on the new XL7 to lift sales
+  url: https://industri.kontan.co.id/news/suzuki-targetkan-2200-spk-di-giias-2026-andalkan-xl7-baru-untuk-dongkrak-penjualan
+  image: assets/img/suzuki-kontan.jpg
+- outlet: Okezone
+  headline: The new Suzuki XL7 launches at GIIAS 2026
+  url: https://ototekno.okezone.com/read/2026/07/29/15/3232984/suzuki-xl7-baru-meluncur-di-giias-2026-harga-mulai-rp274-juta
+  image: assets/img/suzuki-okezone.jpg
+- outlet: Viva
+  headline: Suzuki XL7 Hybrid 2026 gets smarter, with a 360 camera and TPMS
+  url: https://www.viva.co.id/otomotif/1917235-suzuki-xl7-hybrid-2026-makin-canggih-kini-punya-360-camera-hingga-tpms
+  image: assets/img/suzuki-viva.jpg
+- outlet: Marketeers
+  headline: Test drive of the Suzuki XL7 New Alpha Hybrid, more comfortable with new technology
+  url: https://marketeers.com/test-drive-suzuki-xl7-new-alpha-hybrid-tambah-nyaman-dengan-teknologi-baru/
+  image: assets/img/suzuki-marketeers.jpg
+- outlet: Suara.com
+  headline: GIIAS 2026 visitors try the technology features of the latest Suzuki XL7
+  url: https://www.suara.com/otomotif/2026/08/07/101500/antusiasme-pengunjung-giias-2026-jajal-fitur-teknologi-suzuki-xl7-terbaru
+  image: assets/img/suzuki-suara.jpg
+- outlet: Autonet Magz
+  headline: Suzuki hands over the XL7 facelift to its first customers
+  url: https://autonetmagz.com/suzuki-serahterimakan-xl-7-facelift-kepada-konsumen-pertamanya/147609/
+- outlet: Bisnis.com
+  headline: Suzuki hands over the first new XL7 units, with orders passing 1,300
+  url: https://otomotif.bisnis.com/read/20260815/46/1996619/suzuki-serahkan-perdana-xl7-terbaru-pesanan-tembus-1300-unit
+card_id:
+  industry: Otomotif
+  year: '2026'
+  teaser: Public relations untuk peluncuran Suzuki XL7, dari first impression sampai serah terima perdana
