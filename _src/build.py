@@ -375,7 +375,7 @@ def cover_of(c):
 
 
 MARKS = {"JAFF Market": "JM", "DAIKIN Indonesia": "DAIKIN", "PT DFI Retail Nusantara Tbk": "DFI", "Guardian Indonesia": "G",
-         "PT CRIF Lembaga Informasi Keuangan (CLIK)": "CLIK", "Trinity Entertainment Group": "TEG", "CropLife Indonesia": "CLID", "Netflix Indonesia": "N"}
+         "PT CRIF Lembaga Informasi Keuangan (CLIK)": "CLIK", "Trinity Entertainment Group": "TEG", "CropLife Indonesia": "CLID", "Netflix Indonesia": "N", "Shell Indonesia": "SHELL"}
 
 
 def initials(name):

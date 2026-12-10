@@ -1,0 +1,55 @@
+# Case study: Shell Indonesia. The file name is the page address (/work/shell-indonesia/).
+order: 2
+name: Shell Indonesia
+industry: Energy & Manufacturing
+year: '2026'
+role: Public Relations, Media Relations
+teaser: Public relations for the inauguration of Shell’s first grease plant in Indonesia
+desc: 'Case study: 186 coverage pieces, including 41 Tier 1 articles, for the inauguration of Shell Lubricants’ Grease Manufacturing Plant in Marunda, Indonesia.'
+stats:
+- number: '186'
+  label: Coverage pieces
+- number: '41'
+  label: Tier 1 articles
+- number: '36'
+  label: Media in attendance
+background: 'I handled communications for the inauguration of Shell Lubricants’ Grease Manufacturing Plant (GMP) in Marunda, Shell’s first grease plant in Indonesia and one of its five largest grease plants worldwide. The day started with the opening ceremony at the plant site with the Minister of Industry, then moved to Pondok Indah for a joint inauguration with the Deputy Minister of Trade, followed by a media conference with Shell’s management and exclusive interviews. The aim was to amplify the milestone and show Shell Lubricants’ long-term commitment to investing in Indonesia.'
+challenge: 'This was a technical story from an industry that is new to most journalists and readers: how industrial grease is made and what the plant means for Shell’s lubricants business. The task was to turn those details into a story that makes sense for media and audiences, and to get the right outlets in the room. We curated top-tier outlets for the exclusive interviews and invited a wider group of media to the conference.'
+result: The milestone drew strong, high-quality media visibility across a one-day, multi-venue programme, and reinforced Shell Lubricants’ long-term commitment to investing in Indonesia.
+bullets:
+- 'Conventional media: 167 pieces (41 Tier 1, 40 Tier 2, 86 Tier 3).'
+- 'Social: 19 posts from media outlets.'
+- 'Total: 186 coverage pieces.'
+- 'Attendance: 36 media across two venues (13 at Marunda, 23 at the media conference), plus 3 exclusive interviews with top-tier outlets.'
+coverage:
+- outlet: Katadata
+  headline: Shell starts operating grease manufacturing plant in Marunda, 12 kiloton capacity
+  url: https://katadata.co.id/berita/industri/6aa9352dc744d/shell-mulai-operasikan-pabrik-manufaktur-gemuk-di-marunda-kapasitas-12-kiloton
+  image: assets/img/shell-katadata.jpg
+- outlet: Bisnis.com
+  headline: Shell inaugurates 12 kiloton grease plant, focused on domestic demand
+  url: https://ekonomi.bisnis.com/read/20260915/44/2004458/shell-resmikan-pabrik-gemuk-kapasitas-12-kiloton-fokus-penuhi-kebutuhan-domestik
+- outlet: Liputan6
+  headline: Shell inaugurates grease plant in Marunda, and its production capacity
+  url: https://www.liputan6.com/otomotif/read/8292319/shell-resmikan-pabrik-grease-di-marunda-segini-kapasitas-produksinya
+  image: assets/img/shell-liputan6.jpg
+- outlet: Fortune Indonesia
+  headline: Shell inaugurates grease plant with 12 kiloton annual capacity
+  url: https://www.fortuneidn.com/business/shell-resmikan-pabrik-gemuk-berkapasitas-12-kiloton-per-tahun-00-4vfn9-jc09ls
+  image: assets/img/shell-fortune.jpg
+- outlet: Tribunnews
+  headline: Shell adds manufacturing investment in Indonesia with a 12 kiloton grease plant
+  url: https://www.tribunnews.com/bisnis/7882855/shell-tambah-investasi-manufaktur-di-indonesia-bangun-pabrik-gemuk-berkapasitas-12-kiloton
+  image: assets/img/shell-tribunnews.jpg
+- outlet: CNN Indonesia
+  headline: Shell Indonesia sees the lubricants business still promising in the EV era
+  url: https://www.cnnindonesia.com/otomotif/20260916111217-579-1404512/shell-indonesia-anggap-bisnis-pelumas-masih-menjanjikan-di-era-ev
+  image: assets/img/shell-cnn.jpg
+- outlet: The Jakarta Globe
+  headline: Shell inaugurates first Indonesian grease plant
+  url: https://jakartaglobe.id/business/shell-inaugurates-first-indonesian-grease-plant-in-bekasi
+  image: assets/img/shell-globe.jpg
+card_id:
+  industry: Energi & Manufaktur
+  year: '2026'
+  teaser: Public relations untuk peresmian pabrik gemuk pertama Shell di Indonesia
