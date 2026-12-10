@@ -2,7 +2,7 @@
 """Builds the static site into _site/ (or the folder given as the first argument).
 
 All editable text lives in content/ (home page, case studies, tools, guides; edited with Pages CMS) and is read by
-content.py. Interface labels are in i18n.py, layout and CSS here. Static files (assets/, share-v3.png) are copied from the repo root."""
+content.py. Interface labels are in i18n.py, layout and CSS here. Static files (assets/, share-v4.png) are copied from the repo root."""
 import html, json, os, re, shutil
 from data import *  # noqa: F401,F403  (ROOT, BASE, LINKEDIN, NOTION, CASES, EXPERIENCE, e, logo_tile ...)
 
@@ -571,11 +571,11 @@ def head(title, desc, path, extra="", pre=None, lang="en", alt=None, gsv=False):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Rizky Wicaksono">
 <meta property="og:locale" content="{C['locale']}">
-{locale_alt}<meta property="og:image" content="{BASE}/share-v3.png">
+{locale_alt}<meta property="og:image" content="{BASE}/share-v4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{BASE}/share-v3.png">
+<meta name="twitter:image" content="{BASE}/share-v4.png">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 {fonts(pre)}<link rel="stylesheet" href="{pre}style.css">
