@@ -18,7 +18,7 @@ ARIA = {
            "wave": "Balas lambaian", "prev": "Panduan sebelumnya", "next": "Panduan berikutnya", "lang": "Bahasa", "photo": "Rizky Wicaksono"},
 }
 LOCALE = {"en": "en-GB", "id": "id-ID"}
-FEATURED_ABOVE = {"jaff-market"}  # has its own section (the numbers), so it is not repeated in Selected work
+FEATURED_ABOVE = set()  # cases with their own home section that are left out of Selected work (none: JAFF Market shows in both)
 
 
 def count_attrs(text):
