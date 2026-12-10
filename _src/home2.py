@@ -280,6 +280,7 @@ def render(lang, env):
     head = head[: head.index('<a class="skip"')]  # the shared header and <main> are replaced by this page's own
     head = head.replace(f'<link rel="stylesheet" href="{pre}style.css">', f'<link rel="stylesheet" href="{pre}assets/home.css">')
     head = head.replace(f'<script src="{pre}assets/site.js" defer></script>', f'<script src="{pre}assets/home.js" defer></script>')
+    head = head.replace(f'<link rel="stylesheet" href="{pre}assets/pillnav.css">\n', "").replace(f'<script src="{pre}assets/pillnav.js" defer></script>\n', "")
     head = head.replace("manrope-latin-400-normal", "manrope-latin-500-normal")
     body_tag = '<body data-bg="dots" data-wave="corner" data-jaff="bento" data-bc="blue" data-eng="e" data-sw="desk">'
     head = head.replace("<body>", body_tag, 1) if "<body>" in head else head + body_tag + "\n"
