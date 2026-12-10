@@ -1,7 +1,7 @@
 # Case study: Shell Indonesia. The file name is the page address (/work/shell-indonesia/).
 order: 2
 name: Shell Indonesia
-industry: Energy & Manufacturing
+industry: Energy and manufacturing
 year: '2026'
 role: Public Relations, Media Relations
 teaser: Public relations for the inauguration of Shell’s first grease plant in Indonesia
@@ -51,6 +51,6 @@ coverage:
   url: https://jakartaglobe.id/business/shell-inaugurates-first-indonesian-grease-plant-in-bekasi
   image: assets/img/shell-globe.jpg
 card_id:
-  industry: Energi & Manufaktur
+  industry: Energi dan manufaktur
   year: '2026'
   teaser: Public relations untuk peresmian pabrik gemuk pertama Shell di Indonesia

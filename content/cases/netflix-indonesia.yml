@@ -1,7 +1,7 @@
 # Case study: Netflix Indonesia. The file name is the page address (/work/netflix-indonesia/).
 order: 1
 name: Netflix Indonesia
-industry: Entertainment & Streaming
+industry: Entertainment and streaming
 year: '2026'
 role: Communications, Media Relations
 teaser: Communications for Netflix’s first family activation in Indonesia
@@ -51,6 +51,6 @@ coverage:
   url: https://www.suara.com/tekno/2026/07/11/153836/pp-tunas-mulai-diterapkan-komdigi-apresiasi-netflix-hadirkan-konten-anak-yang-aman
   image: assets/img/netflix-suara.jpg
 card_id:
-  industry: Hiburan & Streaming
+  industry: Hiburan dan streaming
   year: '2026'
   teaser: Komunikasi untuk aktivasi keluarga pertama Netflix di Indonesia
