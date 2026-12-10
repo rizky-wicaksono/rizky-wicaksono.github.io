@@ -25,24 +25,30 @@ coverage:
 - outlet: CNN Indonesia (video)
   headline: Netflix Family Festival 2026 coverage on CNN Indonesia
   url: https://www.youtube.com/watch?v=ogJEnutAnJU
+  image: assets/img/netflix-cnn.jpg
 - outlet: Antara
   headline: Netflix Family Festival 2026 brings a range of entertainment for families
   url: https://www.antaranews.com/berita/5645449/netflix-family-festival-2026-hadirkan-beragam-hiburan-bagi-keluarga
+  image: assets/img/netflix-antara.jpg
 - outlet: Media Indonesia
   headline: Netflix Family Festival 2026 celebrates children’s stories and digital safety in Indonesia
   url: https://mediaindonesia.com/hiburan/909922/netflix-family-festival-2026-rayakan-cerita-anak-dan-keamanan-digital-di-indonesia
 - outlet: detikcom
   headline: Children’s content makes up 22 percent of Netflix viewing globally
   url: https://20.detik.com/detikupdate/20260712-260712005/video-konten-anak-sumbang-22-persen-total-penonton-netflix-secara-global
+  image: assets/img/netflix-detik.jpg
 - outlet: Metro TV (video)
   headline: Netflix Family Festival 2026 coverage on Metro TV
   url: https://www.youtube.com/watch?v=jqq1qfhLaws
+  image: assets/img/netflix-metro.jpg
 - outlet: Kompas
   headline: Andrew Guerdat on what drives writing stories for children’s shows
   url: https://entertainment.kompas.com/read/2026/07/11/133801366/andrew-guerdat-ungkap-kunci-di-balik-menulis-cerita-tontonan-anak-anak
+  image: assets/img/netflix-kompas.jpg
 - outlet: Suara.com
   headline: PP TUNAS takes effect, Komdigi appreciates Netflix for offering safe children’s content
   url: https://www.suara.com/tekno/2026/07/11/153836/pp-tunas-mulai-diterapkan-komdigi-apresiasi-netflix-hadirkan-konten-anak-yang-aman
+  image: assets/img/netflix-suara.jpg
 card_id:
   industry: Hiburan & Streaming
   year: '2026'
