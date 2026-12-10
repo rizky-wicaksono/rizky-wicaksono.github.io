@@ -432,8 +432,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
 .pj .tx{padding:14px 16px 0}.pj em{padding-inline:16px;font-size:14px}.pj .go{padding:6px 16px 14px}
 .sw2 .pjs{gap:12px}
 .pillnav .lg a{padding:9px 12px}.pillnav .mb{padding:9px 14px}
-.ft li{margin-bottom:2px}.ft li a{padding:8px 0;font-size:16px}
+.ft li{margin-bottom:0}.ft li a{padding:10px 0;font-size:16px}.ft .fb a{padding:11px 0}.ft .bd{padding:6px 0}
 }
+a.more{display:inline-block;padding:10px 0;margin:-10px 0}
 /* preview controls */
 
 /* real photos in the big-picture wall (content/home/*.yml `wall`) */

@@ -19,7 +19,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
 .pillnav ul{gap:0;margin-right:8px}.pillnav ul a{font-size:13px;padding:6px 12px}
 .pillnav .lg a{font-size:11px;padding:6px 10px}
 @media (max-width:760px){.pillnav{height:38px;gap:12px;padding:0 4px 0 11px}.pillnav .pb{font-size:14px}.pillnav .mb{font-size:12px;padding:6px 11px}.pillnav ul{top:46px}.pillnav ul a{font-size:16px}}
-.pillnav .lg a{padding:9px 12px}.pillnav .mb{padding:9px 14px}
+@media (max-width:860px){.pillnav .lg a{padding:9px 12px}.pillnav .mb{padding:9px 14px}}
 .pillnav ul a.on{color:#fff;background:rgba(255,255,255,.12)}.pillnav ul a{text-decoration:none!important}
 /* footer (same as Home) */
 .ft{background:#0a0a0a;color:#fff;padding:clamp(36px,4vw,52px) 0 22px}
@@ -34,4 +34,4 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
 @media (prefers-reduced-motion:reduce){.fill input:placeholder-shown,.ft .tm i{animation:none}}
 .ft li a{display:inline-block;padding:4px 0}
 .ft .fb a{display:inline-block;padding:6px 0}
-.ft li{margin-bottom:2px}.ft li a{padding:8px 0;font-size:16px}
+@media (max-width:860px){.ft li{margin-bottom:0}.ft li a{padding:10px 0;font-size:16px}.ft .fb a{padding:11px 0}.ft .bd{padding:6px 0}}

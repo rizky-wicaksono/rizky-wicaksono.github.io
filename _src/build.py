@@ -682,7 +682,7 @@ def fill_cta(X, pre, sid="contact", nowrap=False):
               .replace("{linkedin}", f'<a href="{LINKEDIN}" rel="me noopener">LinkedIn</a>'))
     msgs = {k: X[k].replace("{address}", EMAIL) for k in ("opening", "copied", "copy_failed", "name_error", "email_error", "email_invalid")}
     data = e(json.dumps({"to": EMAIL, "sentence": X["sentence"], "subject": X["subject"], **msgs}, ensure_ascii=False))
-    return f"""<form class="fill-cta" action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate data-cta="{data}">
+    return f"""<form class="fill-cta" novalidate data-cta="{data}">
     <p class="fill-sentence">{sentence}</p>
     <p class="fill-status" id="{sid}-status" role="status" aria-live="polite"></p>
     <div class="fill-actions">
@@ -882,7 +882,7 @@ def tools_index(lang="en"):
   <div class="tools-more">
     <h2>{C['tools_more_h']}</h2>
     <p>{C['tools_more_p']}</p>
-    <p><a class="more" href="{rel(cur, home_file(lang) + '#engineering')}">{C['tools_why']}</a></p>
+    <p><a class="more" href="{rel(cur, home_file(lang) + '#eng')}">{C['tools_why']}</a></p>
   </div>
 </div></section>
 </main>
@@ -1033,6 +1033,38 @@ def redirect_page(target_file):
 """
 
 
+def not_found():
+    """404.html: GitHub Pages serves it for any unknown path, so every link is root-absolute. Both languages are in
+    the page; a tiny inline script shows the Indonesian one on /id/... paths."""
+    cur = "/"
+    h = head("Page not found | Rizky Wicaksono", "This page does not exist.", cur,
+             '<meta name="robots" content="noindex">\n', "/", "en", None)
+    h = re.sub(r'<link rel="canonical"[^>]*>\n?', "", h)
+    en, idl = CHROME["en"], CHROME["id"]
+    body = f"""<section class="case-hero nf"><div class="wrap" style="grid-template-columns:1fr">
+  <div class="t-en">
+    <h1>Page not found</h1>
+    <p class="lead">The page you are looking for does not exist or has moved.</p>
+    <p class="actions"><a class="btn" href="/">Back to home</a> <a class="btn ghost" href="/tools/">Tools</a> <a class="btn ghost" href="/guides/">PR Guides</a></p>
+  </div>
+  <div class="t-id" lang="id">
+    <h1>Halaman tidak ditemukan</h1>
+    <p class="lead">Halaman yang kamu cari tidak ada atau sudah pindah.</p>
+    <p class="actions"><a class="btn" href="/id/">Kembali ke beranda</a> <a class="btn ghost" href="/id/tools/">Tools</a> <a class="btn ghost" href="/id/guides/">Panduan PR</a></p>
+  </div>
+</div></section>
+</div>
+<style>.nf{{min-height:46vh}}.t-id{{display:none}}html.id .t-id{{display:block}}html.id .t-en{{display:none}}</style>
+<script>if(location.pathname.indexOf("/id/")===0){{document.documentElement.classList.add("id");document.documentElement.lang="id"}}</script>
+</main>
+"""
+    out = h + body + foot(cur, "en")
+    # the shared header and footer build relative links from the page path; this page lives at any depth, so make them root-absolute
+    out = re.sub(r'href="(?:\./)?(?:#(work|contact|about|guides))"', lambda m: f'href="/#{m.group(1)}"', out)
+    out = re.sub(r'href="(?!https?:|mailto:|tel:|/|#)([^"]*)"', lambda m: 'href="/' + (m.group(1) if m.group(1) not in ("./", ".") else "") + '"', out)
+    return out
+
+
 # relative links written by hand in guide bodies (../x/index.html) point at the folder instead, like rel() does
 CLEAN_LINK = re.compile(r'href="((?:\.\./)*[\w./-]*/)index\.html(?=["#])')
 
@@ -1066,6 +1098,7 @@ for lang in LANGS:
     for a in arts(lang):
         write(article_file(a, lang).lstrip("/"), article(a, lang))
 # the first version of the guides lived under /writing/: keep those addresses working
+write("404.html", not_found())
 write("writing/index.html", redirect_page(guides_file("en")))
 for a in arts("en", tool=False):
     write(f"writing/{a['slug']['en']}/index.html", redirect_page(article_file(a, "en")))
