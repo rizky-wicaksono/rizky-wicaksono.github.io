@@ -117,7 +117,7 @@ def guide_cards(lang, T, cur, env):
     arts, rel, article_file = env["arts"], env["rel"], env["article_file"]
     pre = env["rel_raw"](cur, "/index.html")[: -len("index.html")]
     names = list(ART.GUIDE_ART)
-    picks = list(reversed(arts(lang, tool=False)))[:5]  # newest first
+    picks = list(reversed(arts(lang)))  # every guide (PR guides and tool how-tos), newest first
     out = []
     for i, a in enumerate(picks):
         x = a[lang]
@@ -174,8 +174,9 @@ def render(lang, env):
     alt = {"en": home_file("en"), "id": home_file("id")}
     sw = (f'<a class="on" lang="{lang}" href="{rel(cur, alt[lang])}" aria-current="true">{lang.upper()}</a>'
           f'<a lang="{other}" hreflang="{other}" href="{rel(cur, alt[other])}" aria-label="{"Bahasa Indonesia" if other == "id" else "English"}">{other.upper()}</a>')
-    nav_items = [("#work", N["work"]), ("#eng", N["tools"]), ("#guides", N["guides"]), ("#contact", N["contact"])]
-    island = "".join(f'<li><a href="{h}">{e(l)}</a></li>' for h, l in nav_items)
+    # Tools and PR Guides go to their pages; data-spy keeps the highlight on that section while it is on screen
+    nav_items = [("#work", N["work"], ""), (rel(cur, tools_file(lang)), N["tools"], "eng"), (rel(cur, guides_file(lang)), N["guides"], "guides"), ("#contact", N["contact"], "")]
+    island = "".join(f'<li><a href="{h}"{f" data-spy={chr(34)}{sp}{chr(34)}" if sp else ""}>{e(l)}</a></li>' for h, l, sp in nav_items)
     top_nav = (f'<li><a href="#work">{e(N["work"])}</a></li><li><a href="{rel(cur, tools_file(lang))}">{e(N["tools"])}</a></li>'
                f'<li><a href="{rel(cur, guides_file(lang))}">{e(N["guides"])}</a></li><li><a href="#contact">{e(N["contact"])}</a></li>')
 
@@ -271,7 +272,7 @@ def render(lang, env):
     footer = f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="#top"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{e(C['tag'])}</p><p style="font-size:13px;color:#6f6f6a">{e(C['note'])}</p></div>
 <div><h4>{e(C['site'])}</h4><ul><li><a href="#about">{e(C['about'])}</a></li><li><a href="#work">{e(T['work_h2'])}</a></li><li><a href="#guides">{e(C['guides'])}</a></li><li><a href="{rel(cur, about_file(lang))}">{e(C['profile'])}</a></li></ul></div>
 <div><h4>{e(C['tools'])}</h4><ul>{tool_links}</ul></div>
-<div><h4>{e(C['elsewhere'])}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="mailto:{EMAIL}">{e(C['email'])}</a></li><li><a href="{NOTION}" rel="noopener">{e(env['HOME'][lang]['notion_card'][1] or 'Notion')} (Notion)</a></li></ul></div></div>
+<div><h4>{e(C['elsewhere'])}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="mailto:{EMAIL}">{e(C['email'])}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
 <div class="fb"><span>&copy; 2026 Rizky Wicaksono</span><span class="tm"><i aria-hidden="true"></i><span id="jkt" data-c="{e(T['h_badge_loc'])}" data-loc="{LOCALE[lang]}">{e(T['h_badge_loc'])}</span></span><a href="#top">{e(T['h_top'])}</a></div></div></footer>
 """
 

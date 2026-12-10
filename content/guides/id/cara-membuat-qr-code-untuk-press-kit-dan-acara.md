@@ -7,6 +7,8 @@ desc: QR code yang dicetak hidup lebih lama dari kampanyenya. Cara membuat QR co
 summary: 'Arahkan QR code ke halaman di domain yang Anda kendalikan, bukan ke tautan “QR dinamis” versi uji coba atau file yang bisa dipindahkan orang. Pakai kode gelap di atas latar terang, sisakan zona kosong selebar empat modul di sekelilingnya, dan cetak minimal 2 cm untuk dipindai dari dekat, atau sekitar sepersepuluh jarak pindai untuk spanduk. Pakai koreksi kesalahan H kalau menambahkan logo. Cetak alamat web pendek di bawah kode supaya orang tahu ke mana kode itu mengarah, dan pindai file finalnya dengan dua ponsel sebelum dikirim ke percetakan.'
 date: '2026-12-07'
 minutes: 7
+cover_title: QR code
+cover_art: qr
 tool:
   name: Pembuat QR Code
   url: https://rizky-wicaksono.github.io/qr-code-generator/?lang=id

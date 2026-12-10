@@ -7,6 +7,8 @@ desc: Gmail dan Outlook.com membatasi lampiran 25 MB. Ini alasan sebaiknya menar
 summary: 'Gmail dan Outlook.com sama-sama membatasi lampiran 25 MB, dan proses encoding email membuat file sekitar sepertiga lebih besar saat dikirim, jadi targetkan sekitar 18 MB atau kurang. Untuk deck presentasi, kecilkan gambarnya saja dan biarkan teks tetap berupa teks: pada deck yang berat, bobotnya biasanya ada di foto, dan slide tetap tajam serta bisa dicari.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Deck kegedean?
+cover_art: pdf
 tool:
   name: PDF Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/pdf.html

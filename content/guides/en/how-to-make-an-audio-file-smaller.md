@@ -7,6 +7,8 @@ desc: Audio size is bitrate times length. For speech, 64 kbps M4A keeps a 30-min
 summary: 'An audio file’s size is its bitrate multiplied by its length. For speech, AAC audio in an M4A file at 64 kbps is clear and small: one hour is about 29 MB, so a 30-minute interview is about 14 MB and fits in an email. Use mono for a single microphone. Music needs more, around 128 kbps.'
 date: '2026-11-25'
 minutes: 6
+cover_title: Audio too big?
+cover_art: audio
 tool:
   name: M4A Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/audio.html

@@ -7,6 +7,8 @@ desc: A printed QR code outlives the campaign. How to make one that scans, where
 summary: 'Point the QR code at a page on a domain you control, not at a trial “dynamic QR” link or a file someone can move. Use a dark code on a light background, keep a quiet zone of four modules around it, and print it at least 2 cm wide for close scanning, or about a tenth of the scanning distance for banners. Use error correction H if you add a logo. Print the short web address under the code so people can see where it goes, and scan the final file with two phones before anything goes to the printer.'
 date: '2026-12-07'
 minutes: 7
+cover_title: QR code
+cover_art: qr
 tool:
   name: QR Code Generator
   url: https://rizky-wicaksono.github.io/qr-code-generator/

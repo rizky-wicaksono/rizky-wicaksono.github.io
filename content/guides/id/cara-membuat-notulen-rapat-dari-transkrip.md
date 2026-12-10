@@ -7,6 +7,8 @@ desc: Notulen yang baik mencatat apa yang diputuskan, siapa mengerjakan apa, dan
 summary: 'Notulen adalah catatan keputusan dan tindak lanjut, bukan transkrip. Dari transkrip, ambil empat hal: agenda, keputusan, poin yang belum diputuskan, dan tindak lanjut lengkap dengan siapa, apa, dan kapan. Lalu cek setiap keputusan dan tenggat dengan rekamannya, karena transkrip bisa kehilangan satu kata (“belum”, “tidak”) yang membalik sebuah keputusan. Kirim notulen dalam satu hari dan minta pihak lain menandai bagian yang berbeda.'
 date: '2026-11-27'
 minutes: 7
+cover_title: Notulen cepat
+cover_art: notes
 tool:
   name: Pembuat Notulen Rapat
   url: https://rizky-wicaksono.github.io/meeting-minutes/?lang=id

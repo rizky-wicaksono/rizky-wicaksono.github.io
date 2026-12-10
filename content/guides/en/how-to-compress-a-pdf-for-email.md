@@ -7,6 +7,8 @@ desc: Gmail and Outlook.com cap attachments at 25 MB. Here is why you should aim
 summary: 'Gmail and Outlook.com both limit attachments to 25 MB, and email encoding makes a file about a third bigger on its way out, so aim for about 18 MB or less. For a slide deck, shrink only the pictures and leave the text as text: in a heavy deck the weight is usually in the photos, and the slides stay sharp and searchable.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Heavy deck?
+cover_art: pdf
 tool:
   name: PDF Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/pdf.html

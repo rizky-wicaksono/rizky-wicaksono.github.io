@@ -7,6 +7,8 @@ desc: Email caps attachments at 25 MB; WhatsApp Web lists 100 MB at 720p for vid
 summary: 'For email, a video has to fit the same 25 MB attachment limit as any file, so aim for about 18 MB. For WhatsApp, the help center lists a default video limit of 100 MB at 720p on WhatsApp Web (64 MB at 480p on slower connections). Video size is roughly bitrate times length, so the two levers that matter are resolution and length: 720p is plenty for a phone screen, and a one-minute clip fits in 18 MB at about 2.4 Mbps.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Video too big?
+cover_art: video
 tool:
   name: MP4 Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/video.html
