@@ -7,6 +7,8 @@ desc: Which PR metrics are worth tracking, from coverage quality and message pul
 summary: Count coverage, but judge it. Track the quality of outlets, whether your key messages appear, the traffic and actions that follow, and tie everything to a business goal. Use AMEC’s framework as a guide, and if you still report AVE, label it clearly and show it next to outcome metrics.
 date: '2026-11-25'
 minutes: 5
+cover_title: Beyond coverage
+cover_art: chart
 sources:
 - title: 'AMEC: Barcelona Principles 4.0'
   url: https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/

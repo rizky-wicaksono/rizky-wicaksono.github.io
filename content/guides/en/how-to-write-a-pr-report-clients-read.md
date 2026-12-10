@@ -7,6 +7,8 @@ desc: Replace the thick clipping report with one page of insight. What to measur
 summary: A clipping book proves you were busy. A one-page report shows what changed. Open with the goal, then give three or four numbers that connect to it, the two or three best articles, one thing you learned and one thing you will change. Keep the clippings in an appendix for whoever wants them, and say plainly what each number can and cannot tell you.
 date: '2026-11-29'
 minutes: 5
+cover_title: 1-page report
+cover_art: report
 sources:
 - title: 'AMEC: Barcelona Principles 4.0'
   url: https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/

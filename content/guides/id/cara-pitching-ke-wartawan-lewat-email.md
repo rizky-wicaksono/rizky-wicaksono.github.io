@@ -7,6 +7,8 @@ desc: 'Cara menulis email pitching yang singkat dan relevan untuk media Indonesi
 summary: Pitch yang baik itu singkat, personal, dan relevan. Ia menjelaskan ceritanya dalam dua atau tiga kalimat, menyebut mengapa cocok dengan liputan wartawan itu, dan mempermudah mereka berkata ya. Follow-up satu kali dengan sopan, terima jawaban tidak, dan jangan pernah menawarkan imbalan.
 date: '2026-11-25'
 minutes: 5
+cover_title: Pitching
+cover_art: mail
 sources:
 - title: 'Muck Rack: State of Journalism 2025, webinar FAQs'
   url: https://muckrack.com/blog/2025/07/09/state-of-journalism-2025-webinar-faqs

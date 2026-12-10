@@ -7,6 +7,8 @@ desc: 'Definisi dari sudut pandang praktisi tentang “PR engineer”: orang di 
 summary: PR engineer adalah praktisi PR yang membangun alat dan alur kerja kecil untuk bagian pekerjaan PR yang berulang (pemantauan media, draf pertama, daftar media, pelaporan) supaya lebih banyak waktu untuk penilaian dan hubungan. Ini pandangan praktisi, bukan jabatan resmi. Tujuannya bukan mengotomatiskan PR, tetapi pekerjaan rutin di sekitarnya, secara jujur dan dengan manusia yang memeriksa hasilnya.
 date: '2026-12-03'
 minutes: 6
+cover_title: PR engineer?
+cover_art: engineer
 faq:
 - q: Apakah “PR engineer” jabatan resmi?
   a: Setahu saya bukan. Ini definisi kerja dari satu praktisi. Di marketing sudah ada peran hibrida seperti marketing engineer, growth engineer, atau marketing technologist, dan menurut saya PR punya kebutuhan yang sama tapi belum punya namanya.

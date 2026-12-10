@@ -7,6 +7,8 @@ desc: What GEO means for PR. Google says optimizing for its AI features is still
 summary: 'Google says optimizing for its generative AI features is still SEO: be indexed, be eligible for a snippet, and publish helpful, people-first content, with no special markup or AI files. Some studies suggest AI search tools lean on earned, third-party sources, which is where PR helps, but that evidence is early and partly vendor research. Treat the rest as good practice, not a guarantee.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Found by AI?
+cover_art: search
 sources:
 - title: 'Google Search Central: Optimizing your website for generative AI features'
   url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

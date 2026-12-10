@@ -7,6 +7,8 @@ desc: Aturan sederhana memakai AI dalam kerja PR. Materi mana yang aman ditempel
 summary: Sebelum menempel apa pun ke alat AI, tanyakan siapa lagi yang bisa melihatnya dan apakah klien akan nyaman dengan itu. Materi publik umumnya aman. Data klien, berita embargo, siaran pers yang belum rilis, rencana krisis, dan data pribadi tidak, kecuali klien dan perjanjian Anda mengizinkan dan ketentuan alatnya diketahui. Kalau ragu, hapus nama dan angka, pakai alat yang berjalan di perangkat Anda sendiri, atau jangan ditempel.
 date: '2026-11-29'
 minutes: 5
+cover_title: Ditempel ke AI?
+cover_art: shield
 sources:
 - title: 'PRSA Code of Ethics (see “Safeguarding Confidences”)'
   url: https://www.prsa.org/about/prsa-code-of-ethics

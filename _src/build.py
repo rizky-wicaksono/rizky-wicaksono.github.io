@@ -651,7 +651,7 @@ def ld(obj):
     return '<script type="application/ld+json">\n' + json.dumps(obj, indent=2, ensure_ascii=False) + "\n</script>\n"
 
 
-def fill_cta(X, pre, sid="contact"):
+def fill_cta(X, pre, sid="contact", nowrap=False):
     """Fill-in-the-blank contact sentence ("Hi, I'm [name]. I'd like to [intent] [topic]. Reach me at [email].").
     X is a `cta` block from the content files; the send button opens an email to EMAIL with the blanks filled in,
     the copy button copies the same message. Behaviour is in assets/fill-cta.js. Reusable on any page."""
@@ -671,7 +671,21 @@ def fill_cta(X, pre, sid="contact"):
         if not X.get(k):
             raise SystemExit(f"content: the contact sentence needs at least one {k} option")
     parts = re.split(r"\[(name|intent|topic|email)\]", X["sentence"])
-    sentence = "".join(control(p) if i % 2 else e(p) for i, p in enumerate(parts))
+    if nowrap:  # keep a blank and the full stop right after it on one line, so a line never starts with a lone "."
+        pieces = []
+        for i, p in enumerate(parts):
+            if i % 2:
+                nxt = parts[i + 1] if i + 1 < len(parts) else ""
+                if nxt.startswith("."):
+                    parts[i + 1] = nxt[1:]
+                    pieces.append(f'<span class="nw">{control(p)}.</span>')
+                else:
+                    pieces.append(control(p))
+            else:
+                pieces.append(e(p))
+        sentence = "".join(pieces)
+    else:
+        sentence = "".join(control(p) if i % 2 else e(p) for i, p in enumerate(parts))
     direct = (e(X["direct"]).replace("{address}", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
               .replace("{linkedin}", f'<a href="{LINKEDIN}" rel="me noopener">LinkedIn</a>'))
     msgs = {k: X[k].replace("{address}", EMAIL) for k in ("opening", "copied", "copy_failed", "name_error", "email_error", "email_invalid")}
@@ -716,146 +730,9 @@ def clients_strip(lang, pre):
 
 
 def home(lang="en"):
-    T = HOME[lang]
-    C = CHROME[lang]
-    cur = dir_of(home_file(lang))
-    pre = rel_raw(cur, "/index.html")[: -len("index.html")]
-    by_slug = {c["slug"]: c for c in CASES}
-    link_case = lambda slug: rel(cur, f"/work/{slug}/index.html")
-    services = "\n".join(
-        f"""    <article class="service">
-      <svg viewBox="0 0 72 72" aria-hidden="true">{ICONS[k]}</svg>
-      <h3>{e(t)}</h3>
-      <p>{e(d)}</p>
-      <a class="more" href="{link_case(s)}">{T['see']}{e(by_slug[s]['name'])}</a>
-    </article>""" for k, t, d, s in T["services"])
-    cards = []
-    for c in CASES:
-        x = CASE_ID[c["slug"]] if lang == "id" else {"industry": c["industry"], "year": c["year"], "teaser": c["teaser"]}
-        cards.append(f"""      <a class="card" href="{link_case(c['slug'])}">
-        {logo_thumb(c, pre)}
-        <span class="body"><span class="meta">{e(x['industry'])} · {e(x['year'])}</span><span class="name">{e(c['name'])}</span><span class="teaser">{e(x['teaser'])}</span><span class="go">{T['case_go']}</span></span>
-      </a>""")
-    n = T["notion_card"]
-    cards.append(f"""      <a class="card notion" href="{NOTION}" rel="noopener">
-        <span class="body"><span class="meta">{n[0]}</span><span class="name">{n[1]}</span><span class="teaser">{n[2]}</span><span class="go">{n[3]}</span></span>
-      </a>""")
-    wlist = "\n".join(
-        f'    <li><a href="{rel(cur, article_file(a, lang))}"><div><h3>{e(a[lang]["title"])}</h3><p>{e(a[lang]["desc"])}</p></div><span class="when">{a[lang]["minutes"]} {C["min"]}</span></a></li>'
-        for a in arts(lang, tool=False)[:3])  # newest three; the rest are on the Guides page
-    exp = EXPERIENCE if lang == "en" else EXPERIENCE_ID
-    rows = "\n".join(f'      <li><b>{e(r)}</b><span style="color:var(--muted)">{e(w)}</span><span class="when">{e(d)}</span></li>' for r, w, d in exp)
-    mc = "\n".join(f'    <div class="stat"><b>{b}</b><span>{l}</span></div>' for b, l in T["mc_stats"])
-    work_note = f'\n  <p class="muted" style="margin:-12px 0 28px;color:var(--muted)">{T["work_note"]}</p>' if T["work_note"] else ""
-    eng_p = "\n".join(f"      <p>{p}</p>" for p in T["eng_p"])
-    eng_tools = "\n".join(
-        f'        <a class="chip" href="{BASE}{t["url"]}">{e(t["name"])}</a>'
-        for slug in HOME_TOOLS for t in TOOLS if t["slug"] == slug)
-    eng_li = "\n".join(f"        <li>{x}</li>" for x in T["eng_list"])
-    about_p = "\n".join(f"      <p>{p}</p>" for p in T["about_p"])
-    if T.get("cta"):  # fill-in-the-blank contact sentence on the blue band
-        talk = f"""<section class="talk blue" id="contact"><div class="wrap">
-  <h2 class="fill-label">{T['talk_h2']}</h2>
-  {fill_cta(T['cta'], pre)}
-</div></section>"""
-    else:
-        talk = f"""<section class="talk dark" id="contact"><div class="wrap">
-  <h2>{T['talk_h2']}</h2>
-  <p class="lead">{T['talk_lead']}</p>
-  <div class="actions">
-    <a class="btn" href="{LINKEDIN}" rel="me noopener">{T['talk_li']}</a>
-    <a class="btn ghost" href="mailto:rizky.wcaksono@gmail.com">{T['talk_mail']}</a>
-  </div>
-</div></section>"""
-    hero = f"""<section class="hero"><div class="wrap">
-  <div>
-    <h1><span class="label">Rizky Wicaksono<span class="sr">, </span></span>{T['h1']}</h1>
-    <p class="lead">{T['lead']}</p>
-    <div class="actions">
-      <a class="btn" href="#contact">{T['btn_cta']}</a>
-      <a class="btn ghost" href="#work">{T['btn_work']}</a>
-    </div>
-  </div>
-  <div class="hero-art"><span class="blob"><img src="{pre}assets/hero-peep.svg" alt="{T['hero_alt']}"{img_size("assets/hero-peep.svg")}></span></div>
-</div></section>
-</div>
-"""
-    body = f"""
-<section class="block" id="about"><div class="wrap">
-  <div class="about">
-    <div><p class="label">{T['about_label']}</p><h2><span aria-hidden="true">👋</span> {T['about_h2']}</h2>
-      <div class="stats">
-          <div class="stat"><b>{T['stat_years_value']}</b><span>{T['stat_years']}</span></div>
-          <div class="stat"><b>{T['stat_clients_value']}</b><span>{T['stat_clients']}</span></div>
-        </div>
-    </div>
-    <div>
-{about_p}
-      <p><a class="more" href="{rel(cur, about_file(lang))}">{T['about_more']}</a></p>
-    </div>
-  </div>
-</div></section>
-
-<section class="block dark" id="marcomm"><div class="wrap marcomm">
-  <div>
-    <p class="label" style="color:var(--dark-muted)">{T['mc_label']}</p>
-    <h2>{T['mc_h2']}</h2>
-    <p class="lead">{T['mc_lead']}</p>
-    <div class="actions"><a class="btn" href="{link_case('jaff-market')}">{T['mc_btn']}</a></div>
-  </div>
-  <div class="mc-stats">
-{mc}
-  </div>
-</div></section>
-
-<section class="block" id="work"><div class="wrap">
-  <h2>{T['work_h2']}</h2>{work_note}
-  <div class="cards">
-{chr(10).join(cards)}
-  </div>
-</div></section>
-
-<section class="block soft" id="services"><div class="wrap">
-  <h2>{T['services_h2']}</h2>
-  <div class="services">
-{services}
-  </div>
-</div></section>
-
-<section class="block" id="engineering"><div class="wrap">
-  <div class="about">
-    <div>
-      <p class="label">{T['eng_label']}</p>
-      <h2>{T['eng_h2']}</h2>
-      <div class="eng-chips">
-{eng_tools}
-        <a class="chip chip-all" href="{rel(cur, tools_file(lang))}">{T['eng_chip']} →</a>
-      </div>
-    </div>
-    <div>
-{eng_p}
-      <ul class="plain">
-{eng_li}
-      </ul>
-      <p>{T['eng_end']}</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="block" id="writing"><div class="wrap">
-  <h2>{T['guides_h2']}</h2>
-  <ul class="wlist">
-{wlist}
-  </ul>
-  <p style="margin-top:24px"><a class="more" href="{rel(cur, guides_file(lang))}">{T['guides_all']}</a></p>
-</div></section>
-
-{talk}
-</main>
-"""
-    extra = ld(PERSON)
-    alt = {"en": home_file("en"), "id": home_file("id")}
-    return head(T["title"], T["desc"], cur, extra, None, lang, alt, gsv=(lang == "en")) + hero + clients_strip(lang, pre) + body + foot(cur, lang)
+    """The home page is drawn by _src/home2.py (text from content/home/<lang>.yml, look in assets/home.css)."""
+    import home2
+    return home2.render(lang, globals())
 
 
 def case(i):
@@ -955,7 +832,7 @@ def guides_index(lang="en"):
     return head(C["guides_title"], C["guides_desc"], cur, ld(crumbs), None, lang, alt) + top + body + foot(cur, lang)
 
 
-HOME_TOOLS = ["file-shrinker", "news-clipper", "qr-code-generator", "metadata-cleaner"]  # shown on the home page; Meeting Minutes is left out until it is ready
+HOME_TOOLS = ["file-shrinker", "qr-code-generator", "news-clipper", "metadata-cleaner", "meeting-minutes"]  # tool cards on the home page, in this order; tools not listed come last
 TOOL_ICONS = {  # 24px line icons, drawn in currentColor
     "pdf": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17.5h4"/>',
     "video": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',

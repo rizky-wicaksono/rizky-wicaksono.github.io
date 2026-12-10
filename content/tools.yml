@@ -16,12 +16,14 @@ tools:
     guide: how-to-make-an-audio-file-smaller
   english:
     kinds: PDF · Video · Audio
+    tagline: Smaller PDFs, video and audio that actually send
     desc: Make PDFs, videos and audio small enough to email or upload, right in your browser. Files are never uploaded.
     tags:
     - Free
     - Runs in your browser
   indonesian:
     kinds: PDF · Video · Audio
+    tagline: PDF, video, dan audio yang lebih kecil dan benar-benar terkirim
     desc: Kecilkan PDF, video, dan audio supaya muat dikirim lewat email atau diunggah, langsung di browser. File tidak pernah diunggah.
     tags:
     - Gratis
@@ -37,6 +39,7 @@ tools:
     guide: how-to-write-meeting-minutes-from-a-transcript
   english:
     kinds: Minutes · Contact report
+    tagline: Meeting notes into clean minutes
     desc: Turn a meeting transcript into minutes or a client contact report, with decisions and action items you pick and check. Export to Word or Markdown. Nothing is uploaded.
     tags:
     - Free
@@ -44,6 +47,7 @@ tools:
     - No AI
   indonesian:
     kinds: Notulen · Contact report
+    tagline: Catatan rapat jadi notulen yang rapi
     desc: Ubah transkrip rapat jadi notulen atau contact report untuk klien, dengan keputusan dan tindak lanjut yang Anda pilih dan cek sendiri. Ekspor ke Word atau Markdown. Tidak ada yang diunggah.
     tags:
     - Gratis
@@ -60,6 +64,7 @@ tools:
     guide: how-to-make-a-qr-code-for-press-kits-and-events
   english:
     kinds: PNG · SVG · Logo
+    tagline: QR codes with your own look and logo
     desc: Make a QR code for a press kit, event banner or business card, with your colours and logo, and download PNG or SVG for print. No watermark, no expiry, nothing uploaded.
     tags:
     - Free
@@ -67,6 +72,7 @@ tools:
     - No watermark
   indonesian:
     kinds: PNG · SVG · Logo
+    tagline: Kode QR dengan tampilan dan logo sendiri
     desc: Buat QR code untuk press kit, spanduk acara, atau kartu nama, dengan warna dan logo Anda, lalu unduh PNG atau SVG untuk dicetak. Tanpa watermark, tidak kedaluwarsa, tidak ada yang diunggah.
     tags:
     - Gratis
@@ -80,6 +86,7 @@ tools:
   - eraser
   english:
     kinds: PDF · Word
+    tagline: Strip hidden data from Word and PDF files
     desc: See and remove hidden author names, comments, tracked changes and earlier versions from a press release or press kit before it goes out. Nothing is uploaded.
     tags:
     - Free
@@ -87,6 +94,7 @@ tools:
     - Before and after
   indonesian:
     kinds: PDF · Word
+    tagline: Hapus data tersembunyi dari file Word dan PDF
     desc: Lihat dan hapus nama penulis, komentar, lacak perubahan, dan versi lama yang tersembunyi di siaran pers atau press kit sebelum dikirim. Tidak ada yang diunggah.
     tags:
     - Gratis
@@ -100,6 +108,7 @@ tools:
   - camera
   english:
     kinds: News clippings · PNG · CSV
+    tagline: Uniform news clippings in one go
     desc: Paste a list of news links and get a same-size screenshot of each article's headline and main photo, filed by date and outlet, plus a CSV clipping list. A free download that runs on your Mac.
     tags:
     - Free
@@ -107,6 +116,7 @@ tools:
     - No AI
   indonesian:
     kinds: Kliping berita · PNG · CSV
+    tagline: Kliping berita seragam sekali jalan
     desc: Paste daftar link berita, lalu dapatkan screenshot judul dan foto utama tiap artikel dengan ukuran sama, tersusun per tanggal dan media, plus daftar kliping CSV. Unduhan gratis yang jalan di Mac Anda.
     tags:
     - Gratis

@@ -102,6 +102,76 @@ content:
     - name: eng_chip
       label: 'PR engineering: tautan ke Tools / link to Tools'
       type: string
+    - name: cta
+      label: 'Kontak: kalimat isian / Contact: fill-in sentence'
+      type: object
+      description: 'Kalimat isian di bagian Kontak beranda (Inggris dan Indonesia). / Fill-in sentence in the Contact section of the home page (English and Indonesian).'
+      fields:
+      - name: sentence
+        label: 'Kalimat / Sentence'
+        type: string
+        description: 'Wajib berisi [name], [intent], [topic] dan [email]. / Must contain [name], [intent], [topic] and [email].'
+      - name: intent
+        label: 'Pilihan [intent] / [intent] options'
+        type: string
+        list: true
+      - name: topic
+        label: 'Pilihan [topic] / [topic] options'
+        type: string
+        list: true
+      - name: name_label
+        label: 'Label nama untuk pembaca layar / Name label (screen readers)'
+        type: string
+      - name: name_hint
+        label: 'Teks contoh nama / Name placeholder'
+        type: string
+      - name: intent_label
+        label: 'Label [intent] untuk pembaca layar / [intent] label (screen readers)'
+        type: string
+      - name: topic_label
+        label: 'Label [topic] untuk pembaca layar / [topic] label (screen readers)'
+        type: string
+      - name: email_label
+        label: 'Label email untuk pembaca layar / Email label (screen readers)'
+        type: string
+      - name: email_hint
+        label: 'Teks contoh email / Email placeholder'
+        type: string
+      - name: send
+        label: 'Tombol kirim / Send button'
+        type: string
+      - name: copy
+        label: 'Tombol salin / Copy button'
+        type: string
+      - name: opening
+        label: 'Pesan setelah tombol kirim / After the send button'
+        type: string
+        description: 'Muncul kalau aplikasi email tidak terbuka. {address} = alamat email / Shown in case no email app opens. {address} = email address'
+      - name: copied
+        label: 'Pesan setelah disalin / After copying'
+        type: string
+        description: '{address} = alamat email / email address'
+      - name: copy_failed
+        label: 'Pesan jika gagal menyalin / If copying fails'
+        type: string
+        description: '{address} = alamat email / email address'
+      - name: direct
+        label: 'Baris email langsung / Direct email line'
+        type: string
+        description: '{address} = email, {linkedin} = tautan LinkedIn / LinkedIn link'
+      - name: subject
+        label: 'Subjek email / Email subject'
+        type: string
+        description: 'Boleh pakai / You can use {name}, {intent}, {topic}'
+      - name: name_error
+        label: 'Error: nama kosong / Name missing'
+        type: string
+      - name: email_error
+        label: 'Error: email kosong / Email missing'
+        type: string
+      - name: email_invalid
+        label: 'Error: email salah format / Email looks wrong'
+        type: string
     - name: about_more
       label: 'Tautan ke halaman Experience / Link to the Experience page'
       type: string
@@ -117,6 +187,82 @@ content:
     - name: eng_end
       label: 'PR engineering: kalimat penutup / closing line'
       type: text
+    - name: h_lead1
+      label: 'Hero: kalimat pembuka (sebelum kata yang diketik) / Hero: first part of the typed line'
+      type: string
+    - name: h_words
+      label: 'Hero: kata yang diketik bergantian / Hero: words that get typed'
+      type: string
+      list: true
+    - name: h_badge_role
+      label: 'Badge: jabatan / Badge: role'
+      type: string
+    - name: h_badge_back
+      label: 'Badge: teks sisi belakang / Badge: back-side text'
+      type: text
+    - name: h_badge_loc
+      label: 'Badge: kota / Badge: city'
+      type: string
+    - name: h_tip
+      label: 'Hero: petunjuk di bawah badge / Hero: hint under the badge'
+      type: string
+    - name: h_menu
+      label: 'Navigasi: tombol Menu (HP) / Nav: Menu button (mobile)'
+      type: string
+    - name: h_mani
+      label: 'Big picture: kalimat besar (HTML: hl, hl2) / Big picture: manifesto (HTML: hl, hl2)'
+      type: text
+    - name: wall
+      label: 'Big picture: foto dinding (opsional; kosong = placeholder) / Big picture: photo wall (optional; empty = placeholders)'
+      type: image
+      list: true
+      options:
+        path: assets/img
+    - name: h_lit
+      label: 'Tentang: kalimat besar / About: big sentence'
+      type: text
+    - name: h_lit_hl
+      label: 'Tentang: kata yang disorot, pisahkan dengan | / About: words to highlight, separated by |'
+      type: string
+    - name: h_about_c1
+      label: 'Tentang: paragraf kiri / About: left paragraph'
+      type: text
+    - name: h_see_tools
+      label: 'Tentang: tautan ke tools / About: link to tools'
+      type: string
+    - name: h_wave_note
+      label: 'Tentang: catatan di bawah emoji 👋 / About: note under the 👋 emoji'
+      type: string
+    - name: h_eng_es
+      label: 'Tools: kalimat pembuka (HTML: span.cur) / Tools: intro sentence (HTML: span.cur)'
+      type: text
+    - name: h_hint
+      label: 'Karya pilihan: petunjuk geser / Selected work: drag hint'
+      type: string
+    - name: h_tidy
+      label: 'Karya pilihan: tombol rapikan / Selected work: tidy button'
+      type: string
+    - name: h_guide_meta
+      label: 'Panduan: label kartu, {n} = menit / Guides: card label, {n} = minutes'
+      type: string
+    - name: h_top
+      label: 'Footer: kembali ke atas / Footer: back to top'
+      type: string
+    - name: h_scan
+      label: 'Tools: teks contoh QR / Tools: QR sample text'
+      type: string
+    - name: h_author
+      label: 'Tools: contoh metadata, penulis / Tools: metadata sample, author'
+      type: string
+    - name: h_company
+      label: 'Tools: contoh metadata, perusahaan / Tools: metadata sample, company'
+      type: string
+    - name: h_history
+      label: 'Tools: contoh metadata, riwayat edit / Tools: metadata sample, edit history'
+      type: string
+    - name: h_removed
+      label: 'Tools: contoh metadata, dihapus / Tools: metadata sample, removed'
+      type: string
     - name: services_h2
       label: 'Layanan: judul / Services: heading'
       type: string
@@ -325,6 +471,82 @@ content:
     - name: eng_end
       label: 'PR engineering: kalimat penutup / closing line'
       type: text
+    - name: h_lead1
+      label: 'Hero: kalimat pembuka (sebelum kata yang diketik) / Hero: first part of the typed line'
+      type: string
+    - name: h_words
+      label: 'Hero: kata yang diketik bergantian / Hero: words that get typed'
+      type: string
+      list: true
+    - name: h_badge_role
+      label: 'Badge: jabatan / Badge: role'
+      type: string
+    - name: h_badge_back
+      label: 'Badge: teks sisi belakang / Badge: back-side text'
+      type: text
+    - name: h_badge_loc
+      label: 'Badge: kota / Badge: city'
+      type: string
+    - name: h_tip
+      label: 'Hero: petunjuk di bawah badge / Hero: hint under the badge'
+      type: string
+    - name: h_menu
+      label: 'Navigasi: tombol Menu (HP) / Nav: Menu button (mobile)'
+      type: string
+    - name: h_mani
+      label: 'Big picture: kalimat besar (HTML: hl, hl2) / Big picture: manifesto (HTML: hl, hl2)'
+      type: text
+    - name: wall
+      label: 'Big picture: foto dinding (opsional; kosong = placeholder) / Big picture: photo wall (optional; empty = placeholders)'
+      type: image
+      list: true
+      options:
+        path: assets/img
+    - name: h_lit
+      label: 'Tentang: kalimat besar / About: big sentence'
+      type: text
+    - name: h_lit_hl
+      label: 'Tentang: kata yang disorot, pisahkan dengan | / About: words to highlight, separated by |'
+      type: string
+    - name: h_about_c1
+      label: 'Tentang: paragraf kiri / About: left paragraph'
+      type: text
+    - name: h_see_tools
+      label: 'Tentang: tautan ke tools / About: link to tools'
+      type: string
+    - name: h_wave_note
+      label: 'Tentang: catatan di bawah emoji 👋 / About: note under the 👋 emoji'
+      type: string
+    - name: h_eng_es
+      label: 'Tools: kalimat pembuka (HTML: span.cur) / Tools: intro sentence (HTML: span.cur)'
+      type: text
+    - name: h_hint
+      label: 'Karya pilihan: petunjuk geser / Selected work: drag hint'
+      type: string
+    - name: h_tidy
+      label: 'Karya pilihan: tombol rapikan / Selected work: tidy button'
+      type: string
+    - name: h_guide_meta
+      label: 'Panduan: label kartu, {n} = menit / Guides: card label, {n} = minutes'
+      type: string
+    - name: h_top
+      label: 'Footer: kembali ke atas / Footer: back to top'
+      type: string
+    - name: h_scan
+      label: 'Tools: teks contoh QR / Tools: QR sample text'
+      type: string
+    - name: h_author
+      label: 'Tools: contoh metadata, penulis / Tools: metadata sample, author'
+      type: string
+    - name: h_company
+      label: 'Tools: contoh metadata, perusahaan / Tools: metadata sample, company'
+      type: string
+    - name: h_history
+      label: 'Tools: contoh metadata, riwayat edit / Tools: metadata sample, edit history'
+      type: string
+    - name: h_removed
+      label: 'Tools: contoh metadata, dihapus / Tools: metadata sample, removed'
+      type: string
     - name: services_h2
       label: 'Layanan: judul / Services: heading'
       type: string
@@ -432,7 +654,7 @@ content:
     - name: cta
       label: 'Kontak: kalimat isian / Contact: fill-in sentence'
       type: object
-      description: 'Menggantikan teks & tombol kontak di atas pada halaman Inggris. / Replaces the contact text and buttons above on the English page.'
+      description: 'Kalimat isian di bagian Kontak beranda (Inggris dan Indonesia). / Fill-in sentence in the Contact section of the home page (English and Indonesian).'
       fields:
       - name: sentence
         label: 'Kalimat / Sentence'
@@ -694,6 +916,9 @@ content:
         - name: kinds
           label: Jenis file / File types
           type: string
+        - name: tagline
+          label: Satu baris untuk kartu di beranda / One line for the home page card
+          type: string
         - name: desc
           label: Penjelasan / Description
           type: text
@@ -707,6 +932,9 @@ content:
         fields:
         - name: kinds
           label: Jenis file
+          type: string
+        - name: tagline
+          label: Satu baris untuk kartu di beranda
           type: string
         - name: desc
           label: Penjelasan
@@ -755,6 +983,17 @@ content:
         label: Reading time (minutes)
         type: number
         required: true
+      - name: cover_title
+        label: Cover on the home page, short hook (a few words)
+        type: string
+      - name: cover_art
+        label: Cover on the home page, drawing (engineer, shield, report, chart, mail, search, doc)
+        type: string
+      - name: cover_image
+        label: Cover on the home page, own image (optional, replaces the drawing)
+        type: image
+        options:
+          path: assets/img
       - name: body
         label: Article
         description: "Each section starts with a Heading 2. A paragraph with only [[steps]] marks where the numbered steps go."
@@ -874,6 +1113,17 @@ content:
         label: Reading time (minutes)
         type: number
         required: true
+      - name: cover_title
+        label: Cover on the home page, short hook (a few words)
+        type: string
+      - name: cover_art
+        label: Cover on the home page, drawing (engineer, shield, report, chart, mail, search, doc)
+        type: string
+      - name: cover_image
+        label: Cover on the home page, own image (optional, replaces the drawing)
+        type: image
+        options:
+          path: assets/img
       - name: body
         label: Article
         description: "Each section starts with a Heading 2. A paragraph with only [[steps]] marks where the numbered steps go."

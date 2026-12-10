@@ -7,6 +7,8 @@ desc: 'How to write a short, relevant pitch email for Indonesian media: research
 summary: A good pitch is short, personal and relevant. It explains the story in two or three sentences, says why it fits this journalist’s beat, and makes it easy to say yes. Follow up once, politely, accept a no, and never offer inducements.
 date: '2026-11-25'
 minutes: 5
+cover_title: Pitch
+cover_art: mail
 sources:
 - title: 'Muck Rack: State of Journalism 2025, webinar FAQs'
   url: https://muckrack.com/blog/2025/07/09/state-of-journalism-2025-webinar-faqs

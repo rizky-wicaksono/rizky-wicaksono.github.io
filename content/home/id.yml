@@ -116,3 +116,62 @@ experience:
   where: Thamrin Group
   when: Jun sampai Jul 2021
 about_more: Pengalaman lengkap →
+# Home page baru (hero, big picture, Tentang, tools, panduan). Diedit lewat Pages CMS.
+h_lead1: Rizky Wicaksono membantu brand di industri apa pun lewat
+h_words:
+- media relations
+- komunikasi pemasaran terpadu
+- brand storytelling
+- alat AI yang memangkas kerja PR berulang
+h_badge_role: Konsultan Public Relations
+h_badge_back: Media relations, brand storytelling & PR engineering
+h_badge_loc: Jakarta
+h_tip: Seret aku · klik untuk membalik
+h_menu: Menu
+h_mani: Seorang <span class="hl">pencerita sejati</span> sekaligus <span class="hl">ahli strategi</span>, membantu brand <span class="hl2">mengembangkan suaranya.</span>
+h_lit: Lima tahun di public relations, sekarang dengan alat yang mengurus bagian yang membosankan.
+h_lit_hl: alat|membosankan
+h_about_c1: "Saat ini saya menangani Netflix Indonesia, Suzuki Indonesia, dan Shell Indonesia. Sebelumnya: hiburan, teknologi, otomotif, transportasi, manufaktur, ritel, dan brand konsumen. Terbuka untuk industri apa pun."
+h_see_tools: Lihat tools-nya →
+h_wave_note: Klik aku
+h_eng_es: Saya tidak bisa coding, dan saya tidak mengklaim demikian. Yang saya miliki adalah <span class="cur">rasa ingin tahu dan kemampuan untuk memahami cara sesuatu dibangun</span>, belajar lebih jauh, dan mencoba, dengan AI yang mengerjakan bagian beratnya.
+h_hint: Seret kartunya
+h_tidy: Rapikan
+h_guide_meta: Panduan PR · {n} menit baca
+h_top: Kembali ke atas ↑
+h_scan: Pindai aku
+h_author: Penulis
+h_company: Perusahaan
+h_history: Riwayat edit
+h_removed: dihapus
+wall: []
+
+cta:
+  sentence: Halo, saya [name]. Saya ingin [intent] [topic]. Hubungi saya di [email].
+  intent:
+  - menyewa Anda untuk
+  - bekerja sama dengan Anda soal
+  - berkolaborasi soal
+  - bertanya tentang
+  topic:
+  - posisi PR
+  - alat AI untuk PR
+  - undangan berbicara
+  - kampanye PR
+  - hal lain
+  name_label: Nama Anda
+  name_hint: nama Anda
+  intent_label: Yang ingin Anda lakukan
+  topic_label: Topik
+  email_label: Alamat email Anda
+  email_hint: email Anda
+  send: Kirim pesan
+  copy: Salin pesan
+  opening: "Membuka aplikasi email Anda… Tidak terbuka? Ketuk Salin pesan dan kirim ke {address}."
+  copied: "Tersalin. Tempel ke email untuk {address}."
+  copy_failed: "Gagal menyalin otomatis. Silakan tulis ke {address}."
+  direct: "Atau tulis langsung ke {address}, atau kirim pesan lewat {linkedin}."
+  subject: "{name} ingin {intent} {topic}"
+  name_error: Mohon isi nama Anda.
+  email_error: Mohon isi email agar saya bisa membalas.
+  email_invalid: Email itu tampaknya kurang tepat. Mohon dicek lagi ya?

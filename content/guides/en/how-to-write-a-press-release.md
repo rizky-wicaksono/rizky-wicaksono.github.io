@@ -7,6 +7,8 @@ desc: 'A practical press release structure for Indonesia: headline, first paragr
 summary: A good press release is short and built around one piece of news. Answer who, what, when, where and why in the first paragraph, add one or two useful quotes, attach ready-to-use assets, and give a contact who will actually pick up. Never offer money or gifts to influence coverage.
 date: '2026-11-25'
 minutes: 6
+cover_title: Press release
+cover_art: doc
 sources:
 - title: 'Roberts, J.: Press release structure and format (LibreTexts)'
   url: https://socialsci.libretexts.org/Bookshelves/Communication/Intercultural_Communication/Writing_for_Strategic_Communication_Industries_(Roberts)/09%3A_Public_Relations_Writing/9.5%3A_Press_release_structure_and_format

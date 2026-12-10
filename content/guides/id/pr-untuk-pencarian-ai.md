@@ -7,6 +7,8 @@ desc: Apa arti GEO bagi PR. Google menyebut mengoptimalkan fitur AI-nya tetap SE
 summary: 'Google menyatakan mengoptimalkan fitur AI generatifnya tetap SEO: pastikan terindeks, memenuhi syarat tampil dengan cuplikan, dan terbitkan konten yang bermanfaat serta mengutamakan manusia, tanpa markup atau berkas AI khusus. Beberapa studi menunjukkan alat pencarian AI cenderung bersandar pada sumber pihak ketiga (earned), di sinilah PR membantu, tapi buktinya masih awal dan sebagian berupa riset vendor. Anggap sisanya praktik yang baik, bukan jaminan.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Ketemu AI?
+cover_art: search
 sources:
 - title: 'Google Search Central: Optimizing your website for generative AI features'
   url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

@@ -171,3 +171,32 @@ cta:
   email_error: Please add your email so I can reply.
   email_invalid: That email doesn’t look quite right. Mind checking it?
 about_more: Full experience →
+# New home page (hero, big picture, About, tools, guides). Edited with Pages CMS.
+h_lead1: Rizky Wicaksono helps brands in any industry with
+h_words:
+- media relations
+- integrated marketing communications
+- brand storytelling
+- AI tools that cut repetitive PR work
+h_badge_role: Public Relations Consultant
+h_badge_back: Media relations, brand storytelling & PR engineering
+h_badge_loc: Jakarta
+h_tip: Drag me · click to flip
+h_menu: Menu
+h_mani: A <span class="hl">storyteller at heart</span> and a <span class="hl">strategist</span> by trade, helping brands <span class="hl2">grow their voice.</span>
+h_lit: Five years of public relations, now with tools that take care of the boring parts.
+h_lit_hl: tools|boring
+h_about_c1: "Right now I’m handling Netflix Indonesia, Suzuki Indonesia and Shell Indonesia. Before that: entertainment, technology, automotive, transportation, manufacturing, retail and consumer brands. Open to any industry."
+h_see_tools: See the tools →
+h_wave_note: Click me
+h_eng_es: I can’t code, and I’m not claiming to. What I do have is enough <span class="cur">curiosity and skill to understand how things are built</span>, learn more, and try, with AI doing the heavy lifting.
+h_hint: Drag the cards around
+h_tidy: Tidy up
+h_guide_meta: PR Guide · {n} min read
+h_top: Back to top ↑
+h_scan: Scan me
+h_author: Author
+h_company: Company
+h_history: Edit history
+h_removed: removed
+wall: []
