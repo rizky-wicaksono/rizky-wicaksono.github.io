@@ -224,6 +224,7 @@ def render(lang, env):
   <div class="side">
     <div class="c1">
       <p>{e(T['h_about_c1'])}</p>
+      <p><a class="more" href="{rel(cur, about_file(lang))}">{e(T['about_more'])}</a></p>
     </div>
     <div class="c2">
       <div class="ea"><p>{T['eng_p'][1] if len(T['eng_p']) > 1 else ''}</p>
