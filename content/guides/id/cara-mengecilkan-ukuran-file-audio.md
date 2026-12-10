@@ -7,6 +7,8 @@ desc: Ukuran audio adalah bitrate dikali durasi. Untuk suara, M4A 64 kbps membua
 summary: 'Ukuran file audio adalah bitrate dikali durasinya. Untuk suara, audio AAC dalam file M4A pada 64 kbps sudah jernih dan kecil: satu jam sekitar 29 MB, jadi wawancara 30 menit sekitar 14 MB dan muat di email. Gunakan mono untuk satu mikrofon. Musik butuh lebih, sekitar 128 kbps.'
 date: '2026-11-25'
 minutes: 6
+cover_title: Audio kegedean?
+cover_art: audio
 tool:
   name: M4A Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/audio.html

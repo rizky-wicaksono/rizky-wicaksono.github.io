@@ -7,6 +7,8 @@ desc: Lampiran email dibatasi 25 MB; WhatsApp Web mencantumkan 100 MB pada 720p 
 summary: 'Untuk email, video harus muat dalam batas lampiran 25 MB seperti file lain, jadi targetkan sekitar 18 MB. Untuk WhatsApp, pusat bantuannya mencantumkan batas video bawaan 100 MB pada 720p di WhatsApp Web (64 MB pada 480p untuk koneksi lebih lambat). Ukuran video kira-kira sama dengan bitrate dikali durasi, jadi dua hal yang paling menentukan adalah resolusi dan durasi: 720p sudah cukup untuk layar ponsel, dan klip satu menit muat dalam 18 MB pada sekitar 2,4 Mbps.'
 date: '2026-11-25'
 minutes: 7
+cover_title: Video kegedean?
+cover_art: video
 tool:
   name: MP4 Compressor
   url: https://rizky-wicaksono.github.io/file-shrinker/video.html

@@ -7,6 +7,8 @@ desc: Good minutes record what was decided, who does what and by when, not every
 summary: 'Minutes are a record of decisions and actions, not a transcript. From a transcript, pull out four things: the agenda, the decisions, the open points and the action items, each with who, what and when. Then check every decision and deadline against the recording, because a transcript can drop the one word (“not”, “belum”) that flips a decision. Send the minutes within a day and ask the other side to flag anything that differs.'
 date: '2026-11-27'
 minutes: 7
+cover_title: Minutes in minutes
+cover_art: notes
 tool:
   name: Meeting Minutes Maker
   url: https://rizky-wicaksono.github.io/meeting-minutes/

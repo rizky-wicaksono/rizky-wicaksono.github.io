@@ -117,7 +117,7 @@ def guide_cards(lang, T, cur, env):
     arts, rel, article_file = env["arts"], env["rel"], env["article_file"]
     pre = env["rel_raw"](cur, "/index.html")[: -len("index.html")]
     names = list(ART.GUIDE_ART)
-    picks = list(reversed(arts(lang, tool=False)))  # every PR guide, newest first
+    picks = list(reversed(arts(lang)))  # every guide (PR guides and tool how-tos), newest first
     out = []
     for i, a in enumerate(picks):
         x = a[lang]
@@ -224,7 +224,6 @@ def render(lang, env):
   <div class="side">
     <div class="c1">
       <p>{e(T['h_about_c1'])}</p>
-      <p><a class="more" href="{rel(cur, about_file(lang))}">{e(T['about_more'])}</a></p>
     </div>
     <div class="c2">
       <div class="ea"><p>{T['eng_p'][1] if len(T['eng_p']) > 1 else ''}</p>
