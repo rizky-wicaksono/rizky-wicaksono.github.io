@@ -36,6 +36,7 @@
       l3: "Use it for your own clipping and monitoring archive. Respect each outlet's terms, and do not republish their articles or photos.",
       foot: "Clipo (News Clipper) is made by Rizky Wicaksono, public relations engineer. Free to use.",
       footTools: "All tools", footHome: "Portfolio", footSrc: "Source on GitHub",
+      fTag: "Public relations consultant in Jakarta.", fSite: "Site", fAbout: "About", fWork: "Selected work", fGuides: "PR Guides", fExp: "Experience", fTools: "Tools", fElse: "Elsewhere", fEmail: "Email", fTop: "Back to top ↑",
       title: "Clipo (News Clipper): same-size news screenshots and a clipping list",
     },
     id: {
@@ -68,6 +69,7 @@
       l3: "Pakai untuk arsip kliping dan pemantauan Anda sendiri. Hormati aturan tiap media, dan jangan menerbitkan ulang artikel atau foto mereka.",
       foot: "Clipo (News Clipper) dibuat oleh Rizky Wicaksono, public relations engineer. Gratis dipakai.",
       footTools: "Semua alat", footHome: "Portofolio", footSrc: "Kode di GitHub",
+      fTag: "Konsultan public relations di Jakarta.", fSite: "Situs", fAbout: "Tentang", fWork: "Karya pilihan", fGuides: "Panduan PR", fExp: "Pengalaman", fTools: "Tools", fElse: "Di tempat lain", fEmail: "Email", fTop: "Kembali ke atas ↑",
       title: "Clipo (News Clipper): kliping berita dengan screenshot ukuran seragam",
     },
   };
@@ -91,8 +93,9 @@
     $$("[data-i]").forEach((el) => { const v = U[ui][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
     $$("[data-ui-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.uiLang === ui)));
     const pre = ui === "id" ? "/id" : "";
-    const hrefs = { home: `${SITE}${pre}/`, tools: `${SITE}${pre}/tools/`, work: `${SITE}${pre}/#work`, guides: `${SITE}${pre}/guides/`, contact: `${SITE}${pre}/#contact` };
+    const hrefs = { home: `${SITE}${pre}/`, tools: `${SITE}${pre}/tools/`, work: `${SITE}${pre}/#work`, guides: `${SITE}${pre}/guides/`, contact: `${SITE}${pre}/#contact`, about: `${SITE}${pre}/#about`, hguides: `${SITE}${pre}/#guides`, exp: `${SITE}${pre}/about/` };
     $$("[data-href]").forEach((a) => { a.href = hrefs[a.dataset.href]; });
+    const jk = document.getElementById("jkt"); if (jk) jk.dataset.loc = ui === "id" ? "id-ID" : "en-GB";
     document.title = t("title");
     showEx();
   }

@@ -1041,6 +1041,18 @@ def not_found():
              '<meta name="robots" content="noindex">\n', "/", "en", None)
     h = re.sub(r'<link rel="canonical"[^>]*>\n?', "", h)
     en, idl = CHROME["en"], CHROME["id"]
+    # on /id/ paths the shell (nav labels, footer text, links) switches to Indonesian too
+    en_n, id_n, en_h, id_h = NAV["en"], NAV["id"], HOME["en"], HOME["id"]
+    tr = {en_n[k]: id_n[k] for k in ("work", "guides", "contact")}
+    for k in ("tag", "note", "site", "about", "work", "guides", "profile", "tools", "elsewhere", "email"):
+        tr[en[k]] = idl[k]
+    tr[en_h["h_top"]] = id_h["h_top"]
+    id_script = ("(function(){if(location.pathname.indexOf('/id/')!==0)return;var d=document;d.documentElement.classList.add('id');d.documentElement.lang='id';addEventListener('DOMContentLoaded',function(){var T=" + json.dumps(tr, ensure_ascii=False)
+                 + ";"
+                 + "d.querySelectorAll('header a,footer a,footer h4,footer p').forEach(function(e){var t=e.textContent.trim();if(!e.children.length&&T[t])e.textContent=T[t]});"
+                 + "d.querySelectorAll('header a[href],footer a[href]').forEach(function(a){if(a.closest('.lg'))return;var h=a.getAttribute('href');if(h==='/'||h.indexOf('/#')===0||/^\\/(about|tools|guides)\\/$/.test(h))a.setAttribute('href','/id'+h)});"
+                 + "var l=d.querySelectorAll('.pillnav .lg a');if(l.length==2){l[0].className='';l[0].removeAttribute('aria-current');l[1].className='on';l[1].setAttribute('aria-current','true')}"
+                 + "var j=d.getElementById('jkt');if(j)j.dataset.loc='id-ID'})})()")
     body = f"""<section class="case-hero nf"><div class="wrap" style="grid-template-columns:1fr">
   <div class="t-en">
     <h1>Page not found</h1>
@@ -1055,7 +1067,7 @@ def not_found():
 </div></section>
 </div>
 <style>.nf{{min-height:46vh}}.t-id{{display:none}}html.id .t-id{{display:block}}html.id .t-en{{display:none}}</style>
-<script>if(location.pathname.indexOf("/id/")===0){{document.documentElement.classList.add("id");document.documentElement.lang="id"}}</script>
+<script>{id_script}</script>
 </main>
 """
     out = h + body + foot(cur, "en")

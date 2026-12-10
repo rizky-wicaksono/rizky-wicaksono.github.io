@@ -21,6 +21,8 @@ nav a{text-decoration:none;font-size:16px;font-weight:600;color:#d8d8d3}nav a:ho
 .hero{position:relative;overflow:hidden;min-height:var(--hh);background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,var(--dark);color:#fff}
 .hero .wrap{position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;min-height:var(--hh);padding-block:40px}
 .hero .txt{max-width:760px}
+/* between phone and wide desktop the headline would run under the ID badge: stop the text column 32px before the badge (centred at 79% of the width) */
+@media (min-width:861px) and (max-width:1180px){.hero .txt{max-width:calc(79vw - 173px)}}
 .hero a,.hero .btn{pointer-events:auto}
 .hero .btn{padding:12px 24px;font-size:15px}
 h1{font-size:clamp(42px,6.6vw,96px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}

@@ -23,7 +23,7 @@ CHROME = {
         "bc_guides": "PR Guides",
         "tools": "Tools", "bc_tools": "Tools", "tool_open": "Open tool",
         "tools_title": "Tools for PR work | Rizky Wicaksono",
-        "tools_desc": "Free tools for everyday PR work, built by Rizky Wicaksono with AI. Shrinko (File Shrinker) makes PDFs, videos and audio small enough to email; Minuto (Meeting Minutes Maker) turns transcripts into minutes.",
+        "tools_desc": "Free tools for everyday PR work, built with AI: Shrinko makes PDFs, videos and audio small enough to email; Minuto turns transcripts into meeting minutes.",
         "tools_lead": "Small, free tools that take the repetitive parts out of PR work. Built with AI as part of my public relations engineering work.",
         "tools_more_h": "More tools are on the way",
         "tools_more_p": "Next on the list are tools for media lists and pitching. They will appear here as each one is ready.",
@@ -33,7 +33,7 @@ CHROME = {
         # /about/: entity page, linked from the footer only
         "profile": "Experience",
         "about_title": "About Rizky Wicaksono | Public Relations Consultant in Jakarta",
-        "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) is a Public Relations Consultant in Jakarta: media relations, integrated marketing communications and brand storytelling. Profiles on LinkedIn, GitHub, Medium and more.",
+        "about_desc": "Rizky Wicaksono is a Public Relations Consultant in Jakarta: media relations, integrated marketing communications and brand storytelling. Profiles on LinkedIn, GitHub and more.",
         "about_lead": "Public Relations Consultant in Jakarta.",
         "about_p": [
             "Rizky Wicaksono is a Public Relations Consultant in Jakarta with 5+ years in public relations, working on media relations, integrated marketing communications and brand storytelling.",
@@ -57,7 +57,7 @@ CHROME = {
         "bc_guides": "Panduan PR",
         "tools": "Tools", "bc_tools": "Tools", "tool_open": "Buka alat",
         "tools_title": "Tools untuk kerja PR | Rizky Wicaksono",
-        "tools_desc": "Alat gratis untuk kerja PR sehari-hari, dibuat Rizky Wicaksono dengan AI. Shrinko (File Shrinker) mengecilkan PDF, video, dan audio supaya muat dikirim lewat email; Minuto (Pembuat Notulen Rapat) mengubah transkrip jadi notulen.",
+        "tools_desc": "Alat gratis untuk kerja PR sehari-hari, dibuat dengan AI: Shrinko mengecilkan PDF, video, dan audio agar muat dikirim lewat email; Minuto mengubah transkrip jadi notulen.",
         "tools_lead": "Alat kecil dan gratis yang memangkas bagian repetitif dari kerja PR. Dibuat dengan AI sebagai bagian dari kerja public relations engineering saya.",
         "tools_more_h": "Alat lain menyusul",
         "tools_more_p": "Berikutnya adalah alat untuk daftar media dan pitching. Semuanya akan muncul di sini begitu siap.",
@@ -67,7 +67,7 @@ CHROME = {
         # /id/about/: halaman entitas, hanya ditautkan dari footer
         "profile": "Pengalaman",
         "about_title": "Tentang Rizky Wicaksono | Konsultan Public Relations di Jakarta",
-        "about_desc": "Rizky Wicaksono (Muhammad Rizky Wicaksono) adalah Konsultan Public Relations di Jakarta: media relations, komunikasi pemasaran terpadu, dan brand storytelling. Profil di LinkedIn, GitHub, Medium, dan lainnya.",
+        "about_desc": "Rizky Wicaksono adalah Konsultan Public Relations di Jakarta: media relations, komunikasi pemasaran terpadu, dan brand storytelling. Profil di LinkedIn, GitHub, dan lainnya.",
         "about_lead": "Konsultan Public Relations di Jakarta.",
         "about_p": [
             "Rizky Wicaksono adalah Konsultan Public Relations di Jakarta dengan pengalaman 5+ tahun di bidang public relations, menangani media relations, komunikasi pemasaran terpadu, dan brand storytelling.",

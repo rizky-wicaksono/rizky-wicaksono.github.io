@@ -3,7 +3,7 @@ key: how-to-make-a-qr-code-for-press-kits-and-events
 order: 12
 title: Cara membuat QR code untuk press kit atau acara, dan kenapa itu janji yang Anda cetak
 short: Cara membuat QR code untuk press kit atau acara
-desc: QR code yang dicetak hidup lebih lama dari kampanyenya. Cara membuat QR code yang terbaca, ke mana mengarahkannya, seberapa besar mencetaknya, dan kenapa tautan di baliknya lebih penting dari polanya.
+desc: "QR code yang dicetak hidup lebih lama dari kampanyenya. Cara membuat QR yang terbaca, ke mana mengarahkannya, seberapa besar mencetaknya, dan kenapa tautannya lebih penting."
 summary: 'Arahkan QR code ke halaman di domain yang Anda kendalikan, bukan ke tautan “QR dinamis” versi uji coba atau file yang bisa dipindahkan orang. Pakai kode gelap di atas latar terang, sisakan zona kosong selebar empat modul di sekelilingnya, dan cetak minimal 2 cm untuk dipindai dari dekat, atau sekitar sepersepuluh jarak pindai untuk spanduk. Pakai koreksi kesalahan H kalau menambahkan logo. Cetak alamat web pendek di bawah kode supaya orang tahu ke mana kode itu mengarah, dan pindai file finalnya dengan dua ponsel sebelum dikirim ke percetakan.'
 date: '2026-12-07'
 minutes: 7

@@ -36,6 +36,7 @@
       guideLead: "How to write minutes people can trust, and why the recording still matters:", guideLink: "read the guide",
       foot: "Minuto (Meeting Minutes Maker) is made by Rizky Wicaksono, public relations engineer. Free to use. Your transcript never leaves this browser.",
       footTools: "All tools", footHome: "Portfolio", footSrc: "Source on GitHub",
+      fTag: "Public relations consultant in Jakarta.", fSite: "Site", fAbout: "About", fWork: "Selected work", fGuides: "PR Guides", fExp: "Experience", fTools: "Tools", fElse: "Elsewhere", fEmail: "Email", fTop: "Back to top ↑",
       // dynamic
       fmt: { srt: "SRT subtitles", vtt: "WebVTT subtitles", range: "[start - end] timestamps", "speaker-time": "speaker with timestamp", meet: "Google Meet / Gemini style", "speaker-block": "speaker blocks (Otter / MacWhisper style)", time: "[time] timestamps", speaker: "“Name: text” lines", plain: "plain text, no timestamps" },
       parsed: (f, n, s, k) => `Read as <b>${f}</b>: ${n} ${n === 1 ? "passage" : "passages"}${s ? `, ${s} ${s === 1 ? "speaker" : "speakers"}` : ""}. <b>${k}</b> ${k === 1 ? "suggestion" : "suggestions"} below.`,
@@ -79,6 +80,7 @@
       guideLead: "Cara menulis notulen yang bisa dipercaya, dan kenapa rekaman tetap penting:", guideLink: "baca panduannya",
       foot: "Minuto (Pembuat Notulen Rapat) dibuat oleh Rizky Wicaksono, public relations engineer. Gratis. Transkrip Anda tidak pernah keluar dari browser ini.",
       footTools: "Semua alat", footHome: "Portofolio", footSrc: "Kode sumber di GitHub",
+      fTag: "Konsultan public relations di Jakarta.", fSite: "Situs", fAbout: "Tentang", fWork: "Karya pilihan", fGuides: "Panduan PR", fExp: "Pengalaman", fTools: "Tools", fElse: "Di tempat lain", fEmail: "Email", fTop: "Kembali ke atas ↑",
       fmt: { srt: "subtitle SRT", vtt: "subtitle WebVTT", range: "timestamp [mulai - selesai]", "speaker-time": "pembicara dengan timestamp", meet: "gaya Google Meet / Gemini", "speaker-block": "blok per pembicara (gaya Otter / MacWhisper)", time: "timestamp [waktu]", speaker: "baris “Nama: teks”", plain: "teks biasa, tanpa timestamp" },
       parsed: (f, n, s, k) => `Terbaca sebagai <b>${f}</b>: ${n} bagian${s ? `, ${s} pembicara` : ""}. <b>${k}</b> saran di bawah.`,
       noText: "Tempel transkrip atau coba contoh untuk melihat saran.",
@@ -137,8 +139,9 @@
     $$("[data-i-ph]").forEach((el) => { el.placeholder = U[ui][el.dataset.iPh]; });
     $$("[data-ui-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.uiLang === ui)));
     const pre = ui === "id" ? "/id" : "";
-    const hrefs = { home: `${SITE}${pre}/`, tools: `${SITE}${pre}/tools/`, work: `${SITE}${pre}/#work`, guides: `${SITE}${pre}/guides/`, contact: `${SITE}${pre}/#contact` };
+    const hrefs = { home: `${SITE}${pre}/`, tools: `${SITE}${pre}/tools/`, work: `${SITE}${pre}/#work`, guides: `${SITE}${pre}/guides/`, contact: `${SITE}${pre}/#contact`, about: `${SITE}${pre}/#about`, hguides: `${SITE}${pre}/#guides`, exp: `${SITE}${pre}/about/` };
     $$("[data-href]").forEach((a) => { a.href = hrefs[a.dataset.href]; });
+    const jk = document.getElementById("jkt"); if (jk) jk.dataset.loc = ui === "id" ? "id-ID" : "en-GB";
     $("#guideLink").href = ui === "id" ? `${SITE}/id/guides/cara-membuat-notulen-rapat-dari-transkrip/` : `${SITE}/guides/how-to-write-meeting-minutes-from-a-transcript/`;
     document.title = ui === "id" ? "Minuto (Pembuat Notulen Rapat): ubah transkrip jadi notulen atau contact report" : "Minuto (Meeting Minutes Maker): turn a transcript into minutes or a contact report";
     $("#outLang").value = outL();
