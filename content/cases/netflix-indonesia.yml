@@ -1,0 +1,49 @@
+# Case study: Netflix Indonesia. The file name is the page address (/work/netflix-indonesia/).
+order: 1
+name: Netflix Indonesia
+industry: Entertainment & Streaming
+year: '2026'
+role: Public Relations, Media Relations
+teaser: Public relations for Netflix’s first family activation in Indonesia
+desc: 'Case study: 130 earned media and social pieces and 43 journalists from 37 outlets for the Netflix Family Festival 2026: World of Wonder in Jakarta.'
+stats:
+- number: '130'
+  label: Earned media & social pieces
+- number: '43'
+  label: Journalists from 37 outlets
+- number: 81%
+  label: Positive event coverage
+background: 'I worked on Netflix’s first family activation in Indonesia, the Netflix Family Festival 2026: World of Wonder, held in Jakarta on 11 July and timed to Hari Anak Nasional. It landed just as PP TUNAS, Indonesia’s first comprehensive online child safety regulation, came into force and asked every digital platform to put safeguards for children in place. Netflix wanted to show families, government and media that it is a safe, family-first choice, and that it invests in local kids and family content. The Festival brought government, industry, parent influencers, media and the public together through interactive booths, panel discussions and a creator masterclass.'
+challenge: The timing was sensitive. With child safety under regulatory scrutiny, the story had to show Netflix’s commitment to safe viewing for families without sounding defensive, and still be fun enough for journalists and parents to want to come and cover it.
+result: The Festival went ahead as Netflix’s first family activation in Indonesia, with all key stakeholders in the room. Government cited it as an example of how a digital platform can apply PP TUNAS creatively while supporting the national creative industry.
+bullets:
+- 'Pre-event: 25 stories, 100% positive, led by the Festival announcement and the KPop Demon Hunters sing-along.'
+- 'Event and post-event: 43 journalists from 37 outlets attended, with 86 stories (81% positive, 19% neutral).'
+- 'Social: 19 posts from media outlets.'
+- 'Total: 130 earned media and social coverage pieces.'
+coverage:
+- outlet: CNN Indonesia (video)
+  headline: Netflix Family Festival 2026 coverage on CNN Indonesia
+  url: https://www.youtube.com/watch?v=ogJEnutAnJU
+- outlet: Antara
+  headline: Netflix Family Festival 2026 brings a range of entertainment for families
+  url: https://www.antaranews.com/berita/5645449/netflix-family-festival-2026-hadirkan-beragam-hiburan-bagi-keluarga
+- outlet: Media Indonesia
+  headline: Netflix Family Festival 2026 celebrates children’s stories and digital safety in Indonesia
+  url: https://mediaindonesia.com/hiburan/909922/netflix-family-festival-2026-rayakan-cerita-anak-dan-keamanan-digital-di-indonesia
+- outlet: detikcom
+  headline: Children’s content makes up 22 percent of Netflix viewing globally
+  url: https://20.detik.com/detikupdate/20260712-260712005/video-konten-anak-sumbang-22-persen-total-penonton-netflix-secara-global
+- outlet: Metro TV (video)
+  headline: Netflix Family Festival 2026 coverage on Metro TV
+  url: https://www.youtube.com/watch?v=jqq1qfhLaws
+- outlet: Kompas
+  headline: Andrew Guerdat on what drives writing stories for children’s shows
+  url: https://entertainment.kompas.com/read/2026/07/11/133801366/andrew-guerdat-ungkap-kunci-di-balik-menulis-cerita-tontonan-anak-anak
+- outlet: Suara.com
+  headline: PP TUNAS takes effect, Komdigi appreciates Netflix for offering safe children’s content
+  url: https://www.suara.com/tekno/2026/07/11/153836/pp-tunas-mulai-diterapkan-komdigi-apresiasi-netflix-hadirkan-konten-anak-yang-aman
+card_id:
+  industry: Hiburan & Streaming
+  year: '2026'
+  teaser: Public relations untuk aktivasi keluarga pertama Netflix di Indonesia
