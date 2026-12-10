@@ -1,0 +1,34 @@
+# Rizky Wicaksono
+
+> Rizky Wicaksono (also written Muhammad Rizky Wicaksono) is a Public Relations Consultant in Jakarta, Indonesia, at Image Dynamics PR. This site is his portfolio. It also publishes practical PR guides and small free tools for PR work (a "PR engineer" approach: people in PR who build their own tools).
+
+The site is available in English and Bahasa Indonesia. Indonesian pages are under /id/.
+
+## Main pages
+
+- [Home](https://rizky-wicaksono.github.io/): services, selected work and experience
+- [About](https://rizky-wicaksono.github.io/about/): who Rizky Wicaksono is, with his profiles elsewhere
+- [PR Guides](https://rizky-wicaksono.github.io/guides/): practical guides on PR work
+- [Tools](https://rizky-wicaksono.github.io/tools/): free tools for PR work
+
+## Guides
+
+- [What is a PR engineer?](https://rizky-wicaksono.github.io/guides/what-is-a-pr-engineer/)
+- [PR for AI search: how to get your brand mentioned in AI answers](https://rizky-wicaksono.github.io/guides/pr-for-ai-search/)
+- [How to measure PR results beyond counting coverage](https://rizky-wicaksono.github.io/guides/how-to-measure-pr-results/)
+- [How to write a press release journalists will actually read](https://rizky-wicaksono.github.io/guides/how-to-write-a-press-release/)
+- [How to pitch a journalist by email](https://rizky-wicaksono.github.io/guides/how-to-pitch-a-journalist-by-email/)
+
+## Tools
+
+- [Shrinko (File Shrinker)](https://rizky-wicaksono.github.io/file-shrinker/): make files smaller
+- [Scano (QR Code Generator)](https://rizky-wicaksono.github.io/qr-code-generator/): make QR codes
+- [Clipo (News Clipper)](https://rizky-wicaksono.github.io/news-clipper/): news screenshots for media clippings (Mac)
+- [Scrubo (Metadata Cleaner)](https://rizky-wicaksono.github.io/metadata-cleaner/): remove metadata from files
+- [Minuto (Meeting Minutes Maker)](https://rizky-wicaksono.github.io/meeting-minutes/): write meeting minutes
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/rizky-wicaksono)
+- [GitHub](https://github.com/rizky-wicaksono)
+- [Medium](https://rizky-wicaksono.medium.com/)

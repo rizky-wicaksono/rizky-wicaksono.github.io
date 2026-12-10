@@ -607,7 +607,7 @@ def foot(path, lang="en"):
     return f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{C['tag']}</p><p style="font-size:13px;color:#6f6f6a">{C['note']}</p></div>
 <div><h4>{C['site']}</h4><ul><li><a href="{rel(path, home + '#about')}">{C['about']}</a></li><li><a href="{rel(path, home + '#work')}">{C['work']}</a></li><li><a href="{rel(path, home + '#guides')}">{C['guides']}</a></li><li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
 <div><h4>{C['tools']}</h4><ul>{tool_links}</ul></div>
-<div><h4>{C['elsewhere']}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
+<div><h4>{C['elsewhere']}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/rizky-wicaksono" rel="me noopener">GitHub</a></li><li><a href="https://rizky-wicaksono.medium.com/" rel="me noopener">Medium</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
 <div class="fb"><span>&copy; 2026 Rizky Wicaksono</span><span class="tm"><i aria-hidden="true"></i><span id="jkt" data-c="{e(T['h_badge_loc'])}" data-loc="{loc}">{e(T['h_badge_loc'])}</span></span><a href="#top">{e(T['h_top'])}</a></div></div></footer>
 </body>
 </html>
@@ -619,12 +619,15 @@ PROFILES = [  # profile links on /about/, in display order
     ("LinkedIn", LINKEDIN), ("GitHub", "https://github.com/rizky-wicaksono"), ("Medium", "https://rizky-wicaksono.medium.com/"),
     ("Instagram", "https://www.instagram.com/rizkyow_"), ("Jobstreet", JOBSTREET), ("Notion", NOTION)]
 
+# the Home pages change when a guide is published or updated, so use the newest article date (same rule as the sitemap lastmod)
+HOME_MODIFIED = max(a[l].get("updated") or a[l]["date"] for a in ARTICLES for l in LANGS if l in a)
+
 PERSON = {
     "@context": "https://schema.org",
     "@graph": [
         {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Rizky Wicaksono", "inLanguage": ["en", "id"]},
-        {"@type": "ProfilePage", "@id": BASE + "/#profilepage", "url": BASE + "/", "inLanguage": "en", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": "2026-11-25"},
-        {"@type": "ProfilePage", "@id": BASE + "/id/#profilepage", "url": BASE + "/id/", "inLanguage": "id", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": "2026-11-25"},
+        {"@type": "ProfilePage", "@id": BASE + "/#profilepage", "url": BASE + "/", "inLanguage": "en", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": HOME_MODIFIED},
+        {"@type": "ProfilePage", "@id": BASE + "/id/#profilepage", "url": BASE + "/id/", "inLanguage": "id", "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": BASE + "/#person"}, "dateModified": HOME_MODIFIED},
         {"@type": "Person", "@id": BASE + "/#person", "name": "Rizky Wicaksono", "givenName": "Rizky", "familyName": "Wicaksono",
          "alternateName": ["Muhammad Rizky Wicaksono", "Rizky Wicaksono PR Consultant"],
          "jobTitle": "Public Relations Consultant",
