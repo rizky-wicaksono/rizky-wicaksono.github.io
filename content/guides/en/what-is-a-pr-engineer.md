@@ -7,6 +7,8 @@ desc: 'A practitioner’s definition of a “PR engineer”: someone in public r
 summary: A PR engineer is a PR practitioner who builds small tools and workflows for the repetitive parts of PR work (monitoring, first drafts, media lists, reporting) so more time goes to judgment and relationships. It is a practitioner’s view, not an official job title. The goal is not to automate PR, but to automate the chores around it, honestly and with a human checking the result.
 date: '2026-12-03'
 minutes: 6
+cover_title: PR engineer?
+cover_art: engineer
 faq:
 - q: Is “PR engineer” an official job title?
   a: Not as far as I know. It is a working definition from one practitioner. Marketing has similar hybrid roles, such as marketing engineer, growth engineer or marketing technologist, and I think PR has the same need without a name for it yet.

@@ -7,6 +7,8 @@ desc: 'Struktur siaran pers yang praktis: judul, paragraf pembuka, kutipan, boil
 summary: Siaran pers yang baik itu singkat dan berpusat pada satu berita. Jawab siapa, apa, kapan, di mana, dan mengapa di paragraf pertama, tambahkan satu atau dua kutipan yang berguna, sertakan aset siap pakai, dan cantumkan narahubung yang benar-benar menjawab. Jangan pernah menawarkan uang atau hadiah untuk memengaruhi pemberitaan.
 date: '2026-11-25'
 minutes: 6
+cover_title: Siaran pers
+cover_art: doc
 sources:
 - title: 'Roberts, J.: Press release structure and format (LibreTexts)'
   url: https://socialsci.libretexts.org/Bookshelves/Communication/Intercultural_Communication/Writing_for_Strategic_Communication_Industries_(Roberts)/09%3A_Public_Relations_Writing/9.5%3A_Press_release_structure_and_format

@@ -53,6 +53,8 @@ def _parse(path):
         X["steps"] = (fm.get("steps_title") or "", [(s["title"], s["text"]) for s in fm["steps"]])
     if len(parts) > 1:
         X["after_steps"] = _sections(parts[1])
+    # cover on the home page PR Guides carousel: a short hook, a drawing name (see _src/home_art.py) or an image path
+    X["cover"] = {k: _s(fm.get("cover_" + k)) for k in ("title", "art", "image")}
     tool = fm.get("tool") or {}
     if tool.get("name"):  # the CMS may save an empty tool box on PR guides; only a named tool counts
         X["tool"] = {k: tool.get(k) or "" for k in ("name", "url", "kind", "pitch")}
@@ -162,11 +164,12 @@ def load_tools():
     out = []
     for t in _yaml("tools.yml").get("tools") or []:
         x = {"slug": _s(t.get("slug")), "url": _s(t["url"]), "name": _s(t["name"]),
-             "kinds": {}, "desc": {}, "tags": {}, "icons": [_s(i) for i in t.get("icons") or []]}
+             "kinds": {}, "desc": {}, "tags": {}, "tagline": {}, "icons": [_s(i) for i in t.get("icons") or []]}
         for lang, key in (("en", "english"), ("id", "indonesian")):
             L = t.get(key) or {}
             x["kinds"][lang] = _s(L.get("kinds"))
             x["desc"][lang] = _s(L.get("desc"))
+            x["tagline"][lang] = _s(L.get("tagline"))  # one short line for the home page tool card
             x["tags"][lang] = [_s(g) for g in L.get("tags") or []]
         if t.get("guides"):
             x["guides"] = [(_s(g["label"]), _s(g["guide"])) for g in t["guides"]]

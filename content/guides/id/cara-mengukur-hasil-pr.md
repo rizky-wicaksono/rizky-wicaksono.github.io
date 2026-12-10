@@ -7,6 +7,8 @@ desc: Metrik PR yang layak dilacak, dari kualitas pemberitaan dan pesan yang ter
 summary: Hitung pemberitaan, tapi nilai juga kualitasnya. Lacak kualitas media, apakah pesan utama Anda muncul, lalu lintas dan tindakan yang menyusul, dan kaitkan semuanya dengan tujuan bisnis. Jadikan kerangka AMEC sebagai pegangan, dan kalau Anda masih melaporkan AVE, beri label yang jelas dan sandingkan dengan metrik hasil.
 date: '2026-11-25'
 minutes: 5
+cover_title: Lebih dari liputan
+cover_art: chart
 sources:
 - title: 'AMEC: Barcelona Principles 4.0'
   url: https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/

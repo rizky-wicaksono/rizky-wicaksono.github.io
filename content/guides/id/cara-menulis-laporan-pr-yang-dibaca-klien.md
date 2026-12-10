@@ -7,6 +7,8 @@ desc: Ganti laporan kliping yang tebal dengan satu halaman insight. Apa yang per
 summary: Buku kliping membuktikan Anda sibuk. Laporan satu halaman menunjukkan apa yang berubah. Buka dengan tujuan, lalu tiga atau empat angka yang terkait dengannya, dua atau tiga artikel terbaik, satu hal yang dipelajari, dan satu hal yang akan diubah. Simpan kliping di lampiran untuk yang membutuhkannya, dan jelaskan apa yang bisa dan tidak bisa dikatakan tiap angka.
 date: '2026-11-29'
 minutes: 5
+cover_title: Laporan 1 halaman
+cover_art: report
 sources:
 - title: 'AMEC: Barcelona Principles 4.0'
   url: https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/

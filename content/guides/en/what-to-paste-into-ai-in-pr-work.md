@@ -7,6 +7,8 @@ desc: A simple rule of thumb for using AI tools in PR work. Which material is sa
 summary: Before pasting anything into an AI tool, ask who else could see it and whether the client would be comfortable with that. Public material is generally fine. Client data, embargoed news, unreleased press releases, crisis plans and personal data are not, unless the client and your agreement allow it and the tool’s terms are known. When in doubt, remove names and numbers, use a tool that runs on your own device, or leave it out.
 date: '2026-11-29'
 minutes: 5
+cover_title: Paste into AI?
+cover_art: shield
 sources:
 - title: 'PRSA Code of Ethics (see “Safeguarding Confidences”)'
   url: https://www.prsa.org/about/prsa-code-of-ethics
