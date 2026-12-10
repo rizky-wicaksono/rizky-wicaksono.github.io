@@ -313,7 +313,7 @@
   function toHtml(M, forClipboard) {
     const cs = forClipboard ? { th: ' style="border:1px solid #a6a6a6;padding:4px 8px;background:#e7e6e2;text-align:left"', td: ' style="border:1px solid #a6a6a6;padding:4px 8px;vertical-align:top"', tb: ' style="border-collapse:collapse"', note: ' style="color:#6b6b6b;font-style:italic"' } : { th: "", td: "", tb: "", note: ' class="note"' };
     const nt = (n) => (n ? ` <span${cs.note}>${esc(n)}</span>` : "");
-    let h = (M.kicker ? `<p class="kicker">${esc(M.kicker)}</p>` : "") + `<h1>${esc(M.title)}</h1>`;
+    let h = (M.kicker ? `<p class="kicker">${esc(M.kicker)}</p>` : "") + (forClipboard ? `<h1>${esc(M.title)}</h1>` : `<h2 class="doctitle">${esc(M.title)}</h2>`);
     h += M.meta.filter(([, v]) => v).map(([l, v]) => `<p class="m"><b>${esc(l)}:</b> ${esc(v)}</p>`).join("");
     for (const s of M.sections) {
       h += `<h2>${esc(s.title)}</h2>`;
