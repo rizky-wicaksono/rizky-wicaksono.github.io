@@ -269,7 +269,7 @@ def render(lang, env):
 
     tool_links = "".join(f'<li><a href="{e(t["url"])}">{e(re.sub(r" *[(].*", "", t["name"]))}</a></li>'
                          for t in sorted(TOOLS, key=lambda t: {s: i for i, s in enumerate(env["HOME_TOOLS"])}.get(t["slug"], 99)))
-    footer = f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="#top"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{e(C['tag'])}</p><p style="font-size:13px;color:#6f6f6a">{e(C['note'])}</p></div>
+    footer = f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="#top"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{e(C['tag'])}</p><p style="font-size:13px;color:#9b9b96">{e(C['note'])}</p></div>
 <div><h4>{e(C['site'])}</h4><ul><li><a href="#about">{e(C['about'])}</a></li><li><a href="#work">{e(T['work_h2'])}</a></li><li><a href="#guides">{e(C['guides'])}</a></li><li><a href="{rel(cur, about_file(lang))}">{e(C['profile'])}</a></li></ul></div>
 <div><h4>{e(C['tools'])}</h4><ul>{tool_links}</ul></div>
 <div><h4>{e(C['elsewhere'])}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/rizky-wicaksono" rel="me noopener">GitHub</a></li><li><a href="https://rizky-wicaksono.medium.com/" rel="me noopener">Medium</a></li><li><a href="mailto:{EMAIL}">{e(C['email'])}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
