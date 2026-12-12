@@ -3,7 +3,7 @@ key: what-to-paste-into-ai-in-pr-work
 order: 10
 title: 'Apa yang boleh dan tidak boleh ditempel ke AI di kerja PR: data klien, embargo, dan siaran pers yang belum rilis'
 short: Apa yang boleh ditempel ke AI di kerja PR
-desc: Aturan sederhana memakai AI dalam kerja PR. Materi mana yang aman ditempel, mana yang tidak (data klien, berita embargo, siaran pers belum rilis), dan mengapa privasi adalah isu PR.
+desc: 'Aturan sederhana memakai AI dalam kerja PR: materi yang aman ditempel, yang tidak (data klien, berita embargo, siaran pers belum rilis), dan alasannya.'
 summary: Sebelum menempel apa pun ke alat AI, tanyakan siapa lagi yang bisa melihatnya dan apakah klien akan nyaman dengan itu. Materi publik umumnya aman. Data klien, berita embargo, siaran pers yang belum rilis, rencana krisis, dan data pribadi tidak, kecuali klien dan perjanjian Anda mengizinkan dan ketentuan alatnya diketahui. Kalau ragu, hapus nama dan angka, pakai alat yang berjalan di perangkat Anda sendiri, atau jangan ditempel.
 date: '2026-11-29'
 minutes: 5

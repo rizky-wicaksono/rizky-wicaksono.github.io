@@ -232,7 +232,7 @@ a.cov:hover .hl { text-decoration:underline; text-decoration-color:var(--accent)
 .prose .tool-cta a.btn { color:var(--btn-ink); }
 .related { margin-top:44px; padding-top:8px; border-top:1px solid var(--line); }
 .related h2 { font-size:24px; }
-.guide-links { font-size:14px; font-weight:700; margin:-10px 0 22px; color:var(--muted); }
+.guide-links { font-size:14px; font-weight:700; margin:-16px 0 22px; color:var(--muted); }
 .guide-links a { color:var(--accent); padding:6px 0; }
 .meta-line { color:var(--dark-muted); font-size:15px; margin:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .avatar { border-radius:50%; object-fit:cover; display:block; flex:none; }
@@ -605,9 +605,9 @@ def foot(path, lang="en"):
                          for t in sorted(TOOLS, key=lambda t: order.get(t["slug"], 99)))
     loc = {"en": "en-GB", "id": "id-ID"}[lang]
     return f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{C['tag']}</p><p style="font-size:13px;color:#9b9b96">{C['note']}</p></div>
-<div><h4>{C['site']}</h4><ul><li><a href="{rel(path, home + '#about')}">{C['about']}</a></li><li><a href="{rel(path, home + '#work')}">{C['work']}</a></li><li><a href="{rel(path, home + '#guides')}">{C['guides']}</a></li><li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
-<div><h4>{C['tools']}</h4><ul>{tool_links}</ul></div>
-<div><h4>{C['elsewhere']}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/rizky-wicaksono" rel="me noopener">GitHub</a></li><li><a href="https://rizky-wicaksono.medium.com/" rel="me noopener">Medium</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
+<div><p class="fh">{C['site']}</p><ul><li><a href="{rel(path, home + '#about')}">{C['about']}</a></li><li><a href="{rel(path, home + '#work')}">{C['work']}</a></li><li><a href="{rel(path, home + '#guides')}">{C['guides']}</a></li><li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
+<div><p class="fh">{C['tools']}</p><ul>{tool_links}</ul></div>
+<div><p class="fh">{C['elsewhere']}</p><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/rizky-wicaksono" rel="me noopener">GitHub</a></li><li><a href="https://rizky-wicaksono.medium.com/" rel="me noopener">Medium</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>
 <div class="fb"><span>&copy; 2026 Rizky Wicaksono</span><span class="tm"><i aria-hidden="true"></i><span id="jkt" data-c="{e(T['h_badge_loc'])}" data-loc="{loc}">{e(T['h_badge_loc'])}</span></span><a href="#top">{e(T['h_top'])}</a></div></div></footer>
 </body>
 </html>

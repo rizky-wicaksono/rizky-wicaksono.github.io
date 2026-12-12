@@ -3,7 +3,7 @@ key: how-to-write-meeting-minutes-from-a-transcript
 order: 8
 title: Cara membuat notulen rapat dari transkrip, dan kenapa rekaman tetap jadi penentu
 short: Cara membuat notulen rapat dari transkrip
-desc: Notulen yang baik mencatat apa yang diputuskan, siapa mengerjakan apa, dan kapan, bukan semua yang diucapkan. Cara mengubah transkrip jadi notulen atau contact report, lalu mengeceknya.
+desc: Notulen yang baik mencatat apa yang diputuskan, siapa mengerjakan apa, dan kapan. Cara mengubah transkrip jadi notulen atau contact report, lalu mengeceknya.
 summary: 'Notulen adalah catatan keputusan dan tindak lanjut, bukan transkrip. Dari transkrip, ambil empat hal: agenda, keputusan, poin yang belum diputuskan, dan tindak lanjut lengkap dengan siapa, apa, dan kapan. Lalu cek setiap keputusan dan tenggat dengan rekamannya, karena transkrip bisa kehilangan satu kata (“belum”, “tidak”) yang membalik sebuah keputusan. Kirim notulen dalam satu hari dan minta pihak lain menandai bagian yang berbeda.'
 date: '2026-11-27'
 minutes: 7
