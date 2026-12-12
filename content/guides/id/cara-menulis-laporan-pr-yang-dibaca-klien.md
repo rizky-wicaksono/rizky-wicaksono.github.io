@@ -3,7 +3,7 @@ key: how-to-write-a-pr-report-clients-read
 order: 9
 title: 'Laporan PR yang benar-benar dibaca klien: satu halaman insight, bukan buku kliping tebal'
 short: Laporan PR yang dibaca klien
-desc: Ganti laporan kliping yang tebal dengan satu halaman insight. Apa yang perlu diukur, vanity metrics mana yang dibuang atau diberi label, dan susunan satu halaman yang bisa dipakai tiap bulan.
+desc: 'Ganti laporan kliping yang tebal dengan satu halaman insight: apa yang diukur, vanity metrics yang dibuang, dan susunan satu halaman untuk tiap bulan.'
 summary: Buku kliping membuktikan Anda sibuk. Laporan satu halaman menunjukkan apa yang berubah. Buka dengan tujuan, lalu tiga atau empat angka yang terkait dengannya, dua atau tiga artikel terbaik, satu hal yang dipelajari, dan satu hal yang akan diubah. Simpan kliping di lampiran untuk yang membutuhkannya, dan jelaskan apa yang bisa dan tidak bisa dikatakan tiap angka.
 date: '2026-11-29'
 minutes: 5

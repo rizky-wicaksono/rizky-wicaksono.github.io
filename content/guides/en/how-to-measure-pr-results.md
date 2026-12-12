@@ -3,7 +3,7 @@ key: how-to-measure-pr-results
 order: 3
 title: How to measure PR results beyond counting coverage
 short: How to measure PR results
-desc: Which PR metrics are worth tracking, from coverage quality and message pull-through to business outcomes, and how to apply AMEC’s measurement framework in everyday reporting.
+desc: Which PR metrics are worth tracking, from coverage quality to business outcomes, and how to apply AMEC’s measurement framework in everyday reporting.
 summary: Count coverage, but judge it. Track the quality of outlets, whether your key messages appear, the traffic and actions that follow, and tie everything to a business goal. Use AMEC’s framework as a guide, and if you still report AVE, label it clearly and show it next to outcome metrics.
 date: '2026-11-25'
 minutes: 5

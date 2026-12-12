@@ -3,7 +3,7 @@ key: how-to-write-a-pr-report-clients-read
 order: 9
 title: 'A PR report clients actually read: one page of insight instead of a thick clipping book'
 short: A PR report clients read
-desc: Replace the thick clipping report with one page of insight. What to measure, which vanity metrics to drop or label, and a simple one-page layout you can reuse every month.
+desc: 'Replace the thick clipping report with one page of insight: what to measure, which vanity metrics to drop, and a one-page layout to reuse monthly.'
 summary: A clipping book proves you were busy. A one-page report shows what changed. Open with the goal, then give three or four numbers that connect to it, the two or three best articles, one thing you learned and one thing you will change. Keep the clippings in an appendix for whoever wants them, and say plainly what each number can and cannot tell you.
 date: '2026-11-29'
 minutes: 5

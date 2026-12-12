@@ -3,7 +3,7 @@ key: what-to-paste-into-ai-in-pr-work
 order: 10
 title: 'What you can and cannot paste into AI in PR work: client data, embargoes and unreleased releases'
 short: What to paste into AI in PR work
-desc: A simple rule of thumb for using AI tools in PR work. Which material is safe to paste, which is not (client data, embargoed news, unreleased press releases), and why privacy is a PR issue.
+desc: 'A simple rule for AI in PR work: what is safe to paste, what is not (client data, embargoed news, unreleased releases), and why privacy is a PR issue.'
 summary: Before pasting anything into an AI tool, ask who else could see it and whether the client would be comfortable with that. Public material is generally fine. Client data, embargoed news, unreleased press releases, crisis plans and personal data are not, unless the client and your agreement allow it and the tool’s terms are known. When in doubt, remove names and numbers, use a tool that runs on your own device, or leave it out.
 date: '2026-11-29'
 minutes: 5

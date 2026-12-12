@@ -3,7 +3,7 @@ key: how-to-write-meeting-minutes-from-a-transcript
 order: 8
 title: How to write meeting minutes from a transcript, and why the recording still decides
 short: How to write meeting minutes from a transcript
-desc: Good minutes record what was decided, who does what and by when, not everything that was said. How to turn a transcript into minutes or a client contact report, and check it.
+desc: Good minutes record what was decided, who does what and by when. How to turn a transcript into minutes or a client contact report, and check it.
 summary: 'Minutes are a record of decisions and actions, not a transcript. From a transcript, pull out four things: the agenda, the decisions, the open points and the action items, each with who, what and when. Then check every decision and deadline against the recording, because a transcript can drop the one word (“not”, “belum”) that flips a decision. Send the minutes within a day and ask the other side to flag anything that differs.'
 date: '2026-11-27'
 minutes: 7

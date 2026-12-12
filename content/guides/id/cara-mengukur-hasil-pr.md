@@ -3,7 +3,7 @@ key: how-to-measure-pr-results
 order: 3
 title: Cara mengukur hasil PR, bukan sekadar menghitung pemberitaan
 short: Cara mengukur hasil PR
-desc: Metrik PR yang layak dilacak, dari kualitas pemberitaan dan pesan yang tersampaikan hingga hasil bisnis, dan cara menerapkan kerangka pengukuran AMEC dalam laporan sehari-hari.
+desc: Metrik PR yang layak dilacak, dari kualitas pemberitaan hingga hasil bisnis, dan cara menerapkan kerangka pengukuran AMEC dalam laporan sehari-hari.
 summary: Hitung pemberitaan, tapi nilai juga kualitasnya. Lacak kualitas media, apakah pesan utama Anda muncul, lalu lintas dan tindakan yang menyusul, dan kaitkan semuanya dengan tujuan bisnis. Jadikan kerangka AMEC sebagai pegangan, dan kalau Anda masih melaporkan AVE, beri label yang jelas dan sandingkan dengan metrik hasil.
 date: '2026-11-25'
 minutes: 5
