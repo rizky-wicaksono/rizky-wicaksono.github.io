@@ -165,7 +165,11 @@ tr.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true)
 tr.querySelectorAll('a').forEach(a=>a.addEventListener('dragstart',e=>e.preventDefault()))})();
 (()=>{const t=()=>{const el=document.getElementById('jkt');if(el)el.textContent=(el.dataset.c||'Jakarta')+' · '+new Intl.DateTimeFormat(el.dataset.loc||'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(new Date())};t();setInterval(t,30000)})();
 (()=>{const n=document.getElementById('pillnav'),mb=document.getElementById('pmb'),links=[...n.querySelectorAll('ul a')];
-mb.onclick=()=>{const o=n.classList.toggle('open');mb.setAttribute('aria-expanded',o)};links.forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')));
+const shut=()=>{n.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.onclick=()=>{const o=n.classList.toggle('open');mb.setAttribute('aria-expanded',o)};links.forEach(a=>a.addEventListener('click',shut));
+// close the mobile menu on Escape or a click outside it
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){shut();mb.focus()}});
+document.addEventListener('click',e=>{if(!n.contains(e.target))shut()});
 const ids=links.map(a=>a.dataset.spy||a.getAttribute('href').slice(1)),spy=()=>{const y=innerHeight*.35;let cur=null;ids.forEach((id,i)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<y)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
 const bar=document.getElementById('pbar'),prog=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.strokeDashoffset=62.83*(1-Math.min(1,Math.max(0,scrollY/m)))};addEventListener('scroll',()=>{spy();prog()},{passive:true});addEventListener('resize',prog);spy();prog()})();
 /* client logo strip: pause / play (moving content needs a way to stop it) */

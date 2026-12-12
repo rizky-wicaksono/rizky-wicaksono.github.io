@@ -233,7 +233,7 @@ a.cov:hover .hl { text-decoration:underline; text-decoration-color:var(--accent)
 .related { margin-top:44px; padding-top:8px; border-top:1px solid var(--line); }
 .related h2 { font-size:24px; }
 .guide-links { font-size:14px; font-weight:700; margin:-10px 0 22px; color:var(--muted); }
-.guide-links a { color:var(--accent); }
+.guide-links a { color:var(--accent); padding:6px 0; }
 .meta-line { color:var(--dark-muted); font-size:15px; margin:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .avatar { border-radius:50%; object-fit:cover; display:block; flex:none; }
 .wlist { list-style:none; margin:0; padding:0; }
@@ -604,7 +604,7 @@ def foot(path, lang="en"):
     tool_links = "".join(f'<li><a href="{e(t["url"])}">{e(re.sub(r" *[(].*", "", t["name"]))}</a></li>'
                          for t in sorted(TOOLS, key=lambda t: order.get(t["slug"], 99)))
     loc = {"en": "en-GB", "id": "id-ID"}[lang]
-    return f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{C['tag']}</p><p style="font-size:13px;color:#6f6f6a">{C['note']}</p></div>
+    return f"""<footer class="ft"><div class="wrap"><div class="fg"><div><a class="bd" href="{rel(path, home)}"><i aria-hidden="true"></i>Rizky Wicaksono</a><p>{C['tag']}</p><p style="font-size:13px;color:#9b9b96">{C['note']}</p></div>
 <div><h4>{C['site']}</h4><ul><li><a href="{rel(path, home + '#about')}">{C['about']}</a></li><li><a href="{rel(path, home + '#work')}">{C['work']}</a></li><li><a href="{rel(path, home + '#guides')}">{C['guides']}</a></li><li><a href="{rel(path, about_file(lang))}">{C['profile']}</a></li></ul></div>
 <div><h4>{C['tools']}</h4><ul>{tool_links}</ul></div>
 <div><h4>{C['elsewhere']}</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/rizky-wicaksono" rel="me noopener">GitHub</a></li><li><a href="https://rizky-wicaksono.medium.com/" rel="me noopener">Medium</a></li><li><a href="mailto:rizky.wcaksono@gmail.com">{C['email']}</a></li><li><a href="{NOTION}" rel="noopener">Notion</a></li></ul></div></div>

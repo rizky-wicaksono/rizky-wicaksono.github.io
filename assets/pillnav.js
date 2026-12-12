@@ -3,8 +3,12 @@
   var n = document.getElementById('pillnav');
   if (!n) return;
   var mb = document.getElementById('pmb');
+  var shut = function () { n.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); };
   mb.addEventListener('click', function () { var o = n.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-  n.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { n.classList.remove('open'); }); });
+  n.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', shut); });
+  // Close the mobile menu on Escape or a click outside it.
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { shut(); mb.focus(); } });
+  document.addEventListener('click', function (e) { if (!n.contains(e.target)) shut(); });
   var bar = document.getElementById('pbar');
   var prog = function () {
     var m = document.documentElement.scrollHeight - innerHeight;
