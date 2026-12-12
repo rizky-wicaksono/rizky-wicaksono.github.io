@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +28,13 @@ jobs:
           cache-dependency-path: _src/requirements.txt
       - run: pip install -r _src/requirements.txt
       - run: python _src/build.py _site
+      # compare with the live site before it is replaced; a failure here must not stop the deploy
+      - id: changed
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          urls=$(python _src/indexnow.py changed _site)
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -39,3 +48,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _src/indexnow.py send
+        env:
+          URLS: ${{ needs.build.outputs.changed }}
