@@ -9,6 +9,7 @@ Personal site of Rizky Wicaksono, built from `_src/` (Python) and `content/` (al
 | Beranda (Bahasa Indonesia), Home page (English) | `content/home/id.yml`, `content/home/en.yml` | Semua teks beranda, termasuk angka, layanan, dan pengalaman / All home page text, incl. stats, services, experience |
 | Studi kasus / Case studies | `content/cases/<slug>.yml` | Satu file per klien, termasuk liputan dan teks kartu Indonesia / One file per client, incl. coverage and the Indonesian card text |
 | Tools | `content/tools.yml` | Kartu di halaman Tools / Cards on the Tools page |
+| Brand klien / Client brands | `content/clients.yml` | Daftar nama dan logo brand yang pernah ditangani, tampil di beranda / Names and logos of brands worked with, shown on the home page |
 | Guides (English), Panduan (Bahasa Indonesia) | `content/guides/<lang>/<slug>.md` | Panduan PR dan panduan alat / PR guides and tool how-tos |
 | (kode / code) | `meeting-minutes/` | Alat Minuto (Pembuat Notulen Rapat), disalin apa adanya ke `/meeting-minutes/` / The Minuto (Meeting Minutes Maker) tool, copied as-is to `/meeting-minutes/`. See its README. |
 | (kode / code) | `news-clipper/` | Halaman unduhan Clipo (News Clipper) (kliping berita: screenshot berita, jalan di Mac); skrip di `source/`, zip-nya `news-clipper.zip` / Clipo (News Clipper) download page (news screenshots, runs on a Mac); scripts in `source/`, packaged as `news-clipper.zip`. |
